@@ -6,7 +6,7 @@
 <title>linux.do 社区日报 · 2026 年 12 月 17 日</title>
 <meta name="description" content="linux.do 2026 年 12 月 17 日的 1390 条新主题日报：模型动向、社区现场、行动提示、热帖、AI 知识与涨跌。">
 <meta property="og:title" content="linux.do 社区日报 · 2026 年 12 月 17 日">
-<meta property="og:description" content="1390 条新主题，Astra 6.3 去马赛克，和一份扣光绩效的工资条。">
+<meta property="og:description" content="1390 条新主题，平台迁移、截图隐私与绩效收入。">
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23c2410c%22/%3E%3C/svg%3E">
 <style>
@@ -265,7 +265,20 @@ footer a { color: var(--ink-2); }
   html { scroll-behavior: auto; }
   * { transition-duration: 1ms !important; }
 }
-@media (max-width: 640px) { .table-wrap table { min-width: 560px; } }</style>
+@media (max-width: 640px) { .table-wrap table { min-width: 560px; } }
+#th-light:checked ~ .page {--accent:#255bbe;background:#f5f8fe}
+.hero {background:linear-gradient(135deg,transparent,color-mix(in srgb,var(--accent) 10%,transparent));padding:clamp(15px,4vw,32px);border-radius:20px}
+.hero h1 span,.hero small,.hero a{color:var(--accent)}
+.hero h1{font-size:clamp(38px,7vw,62px);line-height:1.1}
+.hero .chip{background:var(--surface);text-decoration:none}
+.hero .numcard{scroll-margin-top:18px;background:var(--surface);gap:12px;padding:16px;border-radius:12px}
+.hero small{font-size:13px;font-weight:650}
+.hero strong{margin:4px 0;font-size:17px}
+.hero article a{display:inline-block;margin:9px 12px 0 0;font-size:13px}
+.hero .more{margin:26px 0 12px;font-size:20px}
+.hero .stats{margin-bottom:0}
+@media(max-width:520px){.hero .num{width:29px;height:29px;border-radius:8px;font-size:13px}.hero .numcard{gap:9px;padding:12px}.hero .stats{display:grid;grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳转到正文</a>
@@ -277,22 +290,16 @@ footer a { color: var(--ink-2); }
 <header class="hero">
 <p class="kicker"><span class="pill-kicker">社区日报</span><span class="kicker-date">2026.12.17 周四</span></p>
 <p class="eyebrow">DAILY DIGEST</p>
-<h1>给马赛克开锁，<br>和一份扣光的绩效</h1>
-<div class="hero-rule"></div>
-<p class="hero-sub">一天 1390 条。Astra 6.3 把微信马赛克还原了，Text Arena 登顶、比上代升 66 名；同一天一条扣光绩效的工资条、一份七年的空窗自述，把另一条线顶了上来。</p>
-<div class="stats">
+<h1>Linux DO<br><span>社区日报</span></h1><div class="hero-rule"></div><nav class="chips" aria-label="重点分类"><a class="chip" href="#pick1">平台迁移</a><a class="chip" href="#pick2">隐私安全</a><a class="chip" href="#pick3">职场收入</a><a class="chip" href="#pick4">开发工具</a><a class="chip" href="#pick5">云服务</a></nav><p class="hero-sub">今天新增 1,390 条主题。模型与订阅占 39%，讨论从榜单排名延伸到截图隐私。用文心搭过智能体的读者，建议先看迁移提醒。</p><div class="numrow"><article class="numcard" id="pick1"><span class="num">01</span><div><small>平台迁移</small><strong>文心智能体用户，先核对停服时间</strong><p>据社区帖，平台将于 12 月 31 日零点停服。先查官方通知，再备份知识库、提示词和工作流配置。</p><a href="https://linux.do/t/3370538">停服消息 ↗</a> </div></article><article class="numcard" id="pick2"><span class="num">02</span><div><small>隐私安全</small><strong>截图打码后，还能认出原文吗？</strong><p>有用户称 Astra 6.3 能读出部分打码文字，也有人质疑结果。发图前直接裁掉敏感区域，或用不透明色块覆盖并导出。</p><a href="https://linux.do/t/3371827">测试帖 ↗</a> <a href="https://linux.do/t/3373279">质疑帖 ↗</a> </div></article><article class="numcard" id="pick3"><span class="num">03</span><div><small>职场收入</small><strong>绩效占六成，固定收入还剩多少？</strong><p>一位发帖人称公司连续两个月取消绩效。比较录用条件时，把固定月薪、绩效比例和发放条件分开算。</p><a href="https://linux.do/t/3369274">工资条讨论 ↗</a> <a href="https://linux.do/t/3371431">秋招复盘 ↗</a> </div></article></div><h2 class="more">工具与资源</h2><div class="numrow"><article class="numcard" id="pick4"><span class="num">04</span><div><small>开发工具</small><strong>生成的 PPT 能逐项修改吗？</strong><p>今天最高赞的 pptx-skill 帖展示了可编辑的幻灯片。试用时挑一页带图表的旧稿，分别改标题、数据和图例。</p><a href="https://linux.do/t/3373168">PPT 演示 ↗</a> <a href="https://linux.do/t/3374964">鸿蒙客户端 ↗</a> </div></article><article class="numcard" id="pick5"><span class="num">05</span><div><small>云服务</small><strong>选 VPS，先看自己常用时段的速度</strong><p>一位用户分享了晚上九点的下载体验。线路和地区会影响结果，试用时记得核对流量上限和续费价格。</p><a href="https://linux.do/t/3371495">实测体验 ↗</a> <a href="https://linux.do/t/3375461">限量试用 ↗</a> </div></article></div><div class="stats">
 <div><strong>1390</strong><span>新增主题</span></div>
 <div><strong>24.9</strong><span>小时窗口</span></div>
 <div><strong>55.9</strong><span>条每小时</span></div>
 <div><strong>481</strong><span>单帖最高赞</span></div>
 </div>
-<div class="chips"><span class="chip">马赛克识别</span><span class="chip">绩效与裁员</span><span class="chip">pptx 技能</span><span class="chip">VPS 抢购</span><span class="chip">Text Arena</span><span class="chip">AI 知识</span></div>
-<div class="numrow"><div class="numcard"><span class="num">01</span><div><strong>Astra 6.3 把马赛克去掉了</strong><p>微信、QQ 图片打码后仍能还原，还原度接近 100%；同期 Text Arena 登顶，比上代升 66 名。</p></div></div><div class="numcard"><span class="num">02</span><div><strong>一份工资里 60% 是绩效</strong><p>福州一家公司通知全年绩效超支，11、12 月绩效清零，上千人到手只剩两三千。</p></div></div><div class="numcard"><span class="num">03</span><div><strong>pptx-skill 拿到今天最高赞</strong><p>一句话提示直出可编辑原生 pptx，十分钟一份，作者即将开源。</p></div></div></div>
-<p class="hero-meta">14 张卡片 · 3 条行动建议 · 约 8 分钟看完</p>
 </header>
 
 <section id="themes">
-<div class="sec-head"><span class="sec-num">01</span><div class="sec-head-text"><h2>按主题分类</h2><p class="sec-sub">模型与订阅 · 羊毛 · 账号 · 开发 · 硬件 · 职场 · 站务</p></div></div>
+<div class="sec-head"><span class="sec-num">01</span><div class="sec-head-text"><h2>社区主题统计</h2><p class="sec-sub">模型与订阅 · 羊毛 · 账号 · 开发 · 硬件 · 职场 · 站务</p></div></div>
 <details class="card reveal">
 <summary class="card-head">
 <div class="head-row">
@@ -451,7 +458,7 @@ footer a { color: var(--ink-2); }
 <p class="act-think"><span>延伸思考</span>演示文稿的瓶颈从来不是排版，是把内容讲清楚；工具省下的时间应该花在内容上。</p>
 </div>
 <div style="height:16px"></div>
-<div class="sec-head"><span class="sec-num">3.1</span><div class="sec-head-text"><h2 style="font-size:18px;line-height:28px">今天还能领的</h2></div></div>
+<div class="sec-head"><span class="sec-num">3.1</span><div class="sec-head-text"><h2 style="font-size:18px;line-height:28px">限时活动与状态</h2></div></div>
 <div class="table-wrap"><table><thead><tr><th>项目</th><th>门槛</th><th>成本</th><th>状态</th><th>备注</th></tr></thead><tbody>
 <tr><td class="cell-name"><a href="https://linux.do/t/3371755" target="_blank" rel="noopener">Crab Ai 每日 300 次 Astra</a></td><td>注册回帖</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">12-17 截止</span></td><td class="cell-dim">官渠 5 折，回帖送 5-10 刀体验卡</td></tr>
 <tr><td class="cell-name"><a href="https://linux.do/t/3375463" target="_blank" rel="noopener">Muse 1B 词元 ×42</a></td><td>回复抢码</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">先到先得</span></td><td class="cell-dim">成品号直接给，含 2FA 密钥</td></tr>
@@ -575,7 +582,7 @@ footer a { color: var(--ink-2); }
 </section>
 
 <section id="know">
-<div class="sec-head"><span class="sec-num">05</span><div class="sec-head-text"><h2>AI 与模型知识</h2><p class="sec-sub">三条可复用的概念</p></div></div>
+<div class="sec-head"><span class="sec-num">05</span><div class="sec-head-text"><h2>知识拆解</h2><p class="sec-sub">三条可复用的概念</p></div></div>
 <p class="sec-note">今天新增的 3 条，其余收进 <a href="linux.do-AI知识库.md">AI 知识库</a>。</p>
 <details class="card reveal">
 <summary class="card-head">
@@ -653,7 +660,7 @@ footer a { color: var(--ink-2); }
 <footer>
 <p>数据源：linux.do latest.json（order=created，per_page=100）11 页 + 28 条单帖 JSON，抓取于 2026 年 12 月 17 日 10:02（北京时间）。</p>
 <p>正文覆盖 1390 条标题与 28 条首帖，热帖额外核对评论区。主题条数为标题关键词粗分类，一帖只归一类，另有 604 条闲聊未单列。</p>
-<p><a href="linux.do-AI知识库.md">AI 与模型知识库</a> · <a href="2026-12-17-linuxdo.md">Markdown 版</a></p>
+<p><a href="linux.do-AI知识库.md">知识拆解库</a> · <a href="2026-12-17-linuxdo.md">Markdown 版</a></p>
 </footer>
 <nav class="tabbar" aria-label="章节导航"><div class="tabbar-inner">
 <span class="progress" id="progress" aria-hidden="true"></span>
