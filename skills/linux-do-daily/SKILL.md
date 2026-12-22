@@ -1,6 +1,6 @@
 ---
 name: linux-do-daily
-description: 生成、改写或复核 Linux DO（linux.do、L 站）社区日报、今日新增与每日增量汇总。将帖子或已有日报整理为六栏中文日报，保留热点标题，包含行动建议、面试练习和可追溯来源。普通 Linux 系统问题不触发。
+description: 生成、改写或复核 Linux DO（linux.do、L 站）社区日报、今日新增与每日增量汇总。将帖子或已有日报整理为六栏中文 HTML 日报，保留热点标题，包含行动建议、面试练习和可追溯来源。普通 Linux 系统问题不触发。
 ---
 
 # Linux DO 社区日报
@@ -32,10 +32,10 @@ description: 生成、改写或复核 Linux DO（linux.do、L 站）社区日报
 
 ## 输出和检查
 
-默认在资料目录生成 linux.do-今日新增-YYYY-MM-DD.md 和同名 HTML。已有文件按用户要求更新，否则另加版本后缀。用户只要摘要或单一格式时按要求缩减。
+默认只生成、交付和归档 HTML 成品，文件名为 YYYY-MM-DD-linuxdo.html。若存在个人日报仓库 ~/feiy/资料/ai-daily-digest，则通过其 scripts/archive-report.py linuxdo YYYY-MM-DD <成品.html> 归档到 reports/linux-do 并刷新首页；已有同日文件时须核对内容并明确修订再覆盖。模型在其他环境使用时可输出到用户指定目录。不得在日报归档目录保留任何 .md；Markdown 只作临时渲染草稿，放在临时目录，渲染成功后清理自己创建的草稿，不删除用户原始资料。用户明确另要 Markdown 时才单独交付，不纳入默认日报归档。
 
 Markdown 用一个一级标题，日期、统计、导读和目录紧随其后。六个二级标题依次以 01 至 06 开头，在每个标题前单独放一行 <a id="news"></a> 并留空行，六个 ID 依次为 news、tech、tools、cases、todo、qa。目录用 [01 要闻](#news) 等链接。热点可同样在三级标题前放自定义英文锚点。面试题用三级标题 Q1、Q2、Q3，各题后空行再写有序列表和追问段落。
 
-在 Skill 目录执行 python3 scripts/render.py "日报.md" ，依赖 Pandoc，输出同名 HTML，已存在时另选文件名。脚本提供六色分栏、移动端目录和折叠答案。无 Pandoc 时按 assets/daily.css 的结构直接生成等价页面。
+需要 Markdown 渲染时，在临时目录准备草稿，然后执行 python3 scripts/render.py "临时草稿.md" --output "YYYY-MM-DD-linuxdo.html"；依赖 Pandoc，只输出指定 HTML，拒绝覆盖。脚本提供六色分栏、移动端目录和折叠答案。无 Pandoc 时按 assets/daily.css 的结构直接生成等价 HTML。
 
 交付前核对导读与正文热点、引用、统计口径和题目质量。检查目录、折叠、窄屏阅读和文件链接，说明未验证项。生成日报不自动设置定时任务或对外发布。

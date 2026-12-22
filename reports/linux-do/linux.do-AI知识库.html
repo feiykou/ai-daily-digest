@@ -1,0 +1,405 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linux DO AI 与模型知识库</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+
+body{max-width:870px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif}a{overflow-wrap:anywhere}table{display:block;max-width:100%;overflow-x:auto}pre{overflow:auto}</style></head><body><section id="linux.do-ai-与模型知识库" class="level1">
+<h1>linux.do AI 与模型知识库</h1>
+<blockquote>
+<p>从每日帖子总结里沉淀下来的概念，按主题归类，持续累积。日报每期只放当天新增的 2-3 条，完整内容都在这里。</p>
+</blockquote>
+<section id="索引" class="level2">
+<h2>索引</h2>
+<table>
+<thead>
+<tr>
+<th>主题</th>
+<th>条目</th>
+<th>首次出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型结构与参数</td>
+<td>35B-A3B：总参数与激活参数</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>模型结构与参数</td>
+<td>量化后缀：IQ3 / Q4_K_M / XXS</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>模型结构与参数</td>
+<td>KV cache 与上下文长度</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>使用与协作</td>
+<td>多模型分工：异构优于数量</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>使用与协作</td>
+<td>Agent 权限边界</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>账号与路由</td>
+<td>降智是请求被改写</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>账号与路由</td>
+<td>无限额度账号的三种边界</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>图像生成</td>
+<td>风格色卡与主体动作</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>网络与代理</td>
+<td>静态 IP 订阅的失效规律</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>模型结构与参数</td>
+<td>MoE 的无辅助损失负载均衡</td>
+<td>2026-12-15</td>
+</tr>
+<tr>
+<td>模型结构与参数</td>
+<td>长上下文衰减的三种症状</td>
+<td>2026-12-15</td>
+</tr>
+<tr>
+<td>模型结构与参数</td>
+<td>联合训练：英伟达 + 昇腾</td>
+<td>2026-12-15</td>
+</tr>
+<tr>
+<td>账号与路由</td>
+<td>从模型指纹看新模型上线</td>
+<td>2026-12-15</td>
+</tr>
+<tr>
+<td>Computer Use</td>
+<td>视觉路径与无障碍路径</td>
+<td>2026-12-16</td>
+</tr>
+<tr>
+<td>Computer Use</td>
+<td>harness 决定一半表现</td>
+<td>2026-12-16</td>
+</tr>
+<tr>
+<td>工程常识</td>
+<td>localStorage 不是数据库</td>
+<td>2026-12-16</td>
+</tr>
+<tr>
+<td>工程常识</td>
+<td>跨境支付被拒的四个检查点</td>
+<td>2026-12-16</td>
+</tr>
+<tr>
+<td>多模态</td>
+<td>为什么能去马赛克</td>
+<td>2026-12-17</td>
+</tr>
+<tr>
+<td>合同与平台</td>
+<td>工资构成拆绩效的风险</td>
+<td>2026-12-17</td>
+</tr>
+<tr>
+<td>合同与平台</td>
+<td>Agent 平台关停时带得走什么</td>
+<td>2026-12-17</td>
+</tr>
+<tr>
+<td>合同与平台</td>
+<td>当法定代表人，风险不在股份在签名</td>
+<td>2026-12-18</td>
+</tr>
+<tr>
+<td>平台与产出</td>
+<td>平台账号不是你的资产</td>
+<td>2026-12-18</td>
+</tr>
+<tr>
+<td>平台与产出</td>
+<td>额度无限之后，稀缺的是问题</td>
+<td>2026-12-18</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</section>
+<section id="一模型结构与参数" class="level2">
+<h2>一、模型结构与参数</h2>
+<section id="b-a3b总参数管显存激活参数管速度" class="level3">
+<h3>35B-A3B：总参数管显存，激活参数管速度</h3>
+<p><strong>一句话</strong>：名字里的两个数不是一回事，一个决定装得下吗，一个决定跑得快不快。</p>
+<p><strong>原理</strong>：35B 是总参数量，决定权重要占多少显存；A3B 的 A 是 activated，指每个 token 只激活约 3B 参数。MoE 结构里有多个专家，路由器每次只挑几个，所以算力开销接近 3B 稠密模型，但权重得全部驻留。这就是为什么 35B 的模型能跑到 300+ tok/s，却仍然吃十几 G 显存。</p>
+<p><strong>怎么用</strong>：先按总参数估显存，再按激活参数估速度。显存不够就降位宽或卸载部分层到内存，速度不够优先查是不是走了 CPU。</p>
+<p><strong>首次出现</strong>（2026-12-10）：<a href="https://linux.do/t/3334865">本地部署 Qwen4-35b-a3b 求方案</a>、<a href="https://linux.do/t/3335195">qwen4 + Colab 跑到 336 tok/s</a></p>
+<hr />
+</section>
+<section id="量化后缀怎么读iq3q4_k_mxxs-是三个维度" class="level3">
+<h3>量化后缀怎么读：IQ3、Q4_K_M、XXS 是三个维度</h3>
+<p><strong>一句话</strong>：方案名 + 位宽 + 体积档，三段拼起来才是完整标识。</p>
+<p><strong>原理</strong>：以 IQ3_XXS 为例：IQ 是 importance matrix 量化，同等体积下比传统 Q 系列质量稍好；3 是平均位宽，直接决定体积（35B 乘 3 bit 约 13GB）；XXS 是同一方案里最省的一档。位宽每降 1 bit，体积大约少四分之一，但 3 bit 以下数学和长上下文能力会明显退化。</p>
+<p><strong>怎么用</strong>：12G 显存跑 30B 级别，基本只能在 3 bit 上下选；能上 4 bit 就别省这一档，质量差距比省下的 3GB 值钱。</p>
+<p><strong>首次出现</strong>（2026-12-10）：<a href="https://linux.do/t/3332052">12G 显存跑 35B 用的是 GSQ-RCO-IQ3-XXS</a></p>
+<hr />
+</section>
+<section id="显存不是只装权重kv-cache-会随上下文线性膨胀" class="level3">
+<h3>显存不是只装权重，KV cache 会随上下文线性膨胀</h3>
+<p><strong>一句话</strong>：开到 256K 上下文，KV cache 可能比模型本身还大。</p>
+<p><strong>原理</strong>：推理时的显存 = 权重 + KV cache + 临时激活。KV cache 与上下文长度、层数、注意力头数、缓存精度都成正比，长上下文场景下它是主要开销。所以同一个模型，8K 上下文能塞进 12G 显存，128K 上下文就直接爆。</p>
+<p><strong>怎么用</strong>：本地部署先定上下文长度再定量化。真要长上下文，开 KV cache 量化（q8/q4）比降权重量化更划算。</p>
+<p><strong>首次出现</strong>（2026-12-11）：<a href="https://linux.do/t/3335195">256K 上下文 + 336 tok/s 是在 Colab 上跑的</a></p>
+<hr />
+</section>
+</section>
+<section id="二使用与协作" class="level2">
+<h2>二、使用与协作</h2>
+<section id="多模型分工的关键是异构不是数量" class="level3">
+<h3>多模型分工的关键是异构，不是数量</h3>
+<p><strong>一句话</strong>：让不同家族的模型互相审查，比让一个模型反复自省有效得多。</p>
+<p><strong>原理</strong>：不同厂商的训练数据和对齐方式不同，犯错的模式也不相关：一个容易过度防御，另一个容易过度设计。用 A 生成、B 审查，能抓到 A 自己看不见的盲区；同一个模型自审则容易确认偏差，越审越自信。站内那套「Gemini 统筹干活 + Claude 当顾问 + GPT 对抗性审查」的用法，本质就是利用这种不相关性。</p>
+<p><strong>怎么用</strong>：审查环节一定要换模型家族。同一家的小模型审大模型，只能查格式和明显错误，查不出方向性偏差。</p>
+<p><strong>首次出现</strong>（2026-12-11）：<a href="https://linux.do/t/3334153">御三家使用心得：Gemini 统筹、Claude 顾问、GPT 审查</a>、<a href="https://linux.do/t/3334585">为什么大家用第三方客户端调多厂商模型</a></p>
+<hr />
+</section>
+<section id="agent-的风险不在说错话在做错事" class="level3">
+<h3>Agent 的风险不在说错话，在做错事</h3>
+<p><strong>一句话</strong>：工具调用是真实 I/O，模型的速度远超人审查的速度。</p>
+<p><strong>原理</strong>：普通对话错了可以重来，Agent 一旦拿到 shell、API key 或文件写权限，执行就是不可逆的。站内那条公益站事件里，攻击者用 Agent 模式让模型连自己的服务器执行命令，12 分钟部署完一个钓鱼站——整个过程没有人工确认环节，所以没人来得及拦。</p>
+<p><strong>怎么用</strong>：给 Agent 的权限按最小必要给：能读不写、能单目录不整盘、危险动作（删、发、付、部署）强制人工确认。</p>
+<p><strong>首次出现</strong>（2026-12-11）：<a href="https://linux.do/t/3339618">鸟人公益站事件：12 分钟搭出钓鱼站</a></p>
+<hr />
+</section>
+</section>
+<section id="三账号与路由" class="level2">
+<h2>三、账号与路由</h2>
+<section id="降智是请求被改写不是模型变笨" class="level3">
+<h3>降智是请求被改写，不是模型变笨</h3>
+<p><strong>一句话</strong>：同一条提示词不同账号结果不同，原因通常不在模型，在路由。</p>
+<p><strong>原理</strong>：服务端对账号做风控时，会把请求里的模型标识替换成低配模型，或者把推理强度参数改成 disabled。站内的实测结论是：被降智的账号，所有 codex 模型都会被统一路由到 gpt-5.6-luna，即使选更便宜或更贵的档位也一样——所以换模型没用。检测方法要找一个只有新模型才支持的参数（例如 6.3 的 persistent 思考强度，它会向服务端传 reasoning.effort = disabled），看服务端是否真的按这个参数处理。</p>
+<p><strong>怎么用</strong>：怀疑被降智时，先用同一提示词换账号对比，再验证新参数是否生效。不要靠「感觉变笨了」下结论，也不要相信「所有用户都降智」这类说法。</p>
+<p><strong>首次出现</strong>（2026-12-14）：<a href="https://linux.do/t/3354468">【已被 O 修复】全新 GPT 降智检测方法</a>、<a href="https://linux.do/t/3351022">hub 0.01 倍率随机降智</a></p>
+<hr />
+</section>
+<section id="无限额度账号的三种边界" class="level3">
+<h3>无限额度账号的三种边界</h3>
+<p><strong>一句话</strong>：满 token 账号、0.01 倍率通道、自建号池，三种「无限」对应三种不同的失效方式。</p>
+<p><strong>原理</strong>：满 token 账号是账号额度池被充满，但额度有有效期，且与别人共用同一个上游池；0.01 倍率通道把成本压到极低，代价是号池里混入大量已被风控的账号，请求随机落到降智节点；自建号池能控制质量，但注册、养号、被封补号的成本全落在自己身上。三者的共同点是：额度不是资产，是别人随时可以收回的授权。</p>
+<p><strong>怎么用</strong>：要稳定就别用混池，要便宜就接受偶发降智，要长期就自建并把维护时间算进成本。任何「无限」都不适合放长期依赖的业务流程。</p>
+<p><strong>首次出现</strong>（2026-12-14）：<a href="https://linux.do/t/3354239">MUSE 满 token 账号抽奖</a>、<a href="https://linux.do/t/3351022">hub 0.01 倍率</a>、<a href="https://linux.do/t/3353826">自建号池加新号</a></p>
+<hr />
+</section>
+</section>
+<section id="四图像生成" class="level2">
+<h2>四、图像生成</h2>
+<section id="风格色卡把风格拆成可复用的色值" class="level3">
+<h3>风格色卡：把风格拆成可复用的色值</h3>
+<p><strong>一句话</strong>：形容词描述风格，色值锁定风格。</p>
+<p><strong>原理</strong>：模型对颜色的响应比对形容词稳定得多。「赛博朋克」在不同次生成里可能是紫也可能是青，但 #792F30 加 #101316 每次都接近。把风格拆成主色、辅助色、暗部、高光、肤色、环境反射、点缀七类色值，再配一句「主体正在进行的瞬间」，就能稳定复现同一套视觉。出图公式是：主体动作 + 风格色卡。</p>
+<p><strong>怎么用</strong>：先定色卡再定主体，别反过来。换主体不换色卡得到同系列，换色卡不换主体得到同构图的不同风格。色卡法解决风格一致性，不解决构图和叙事。</p>
+<p><strong>首次出现</strong>（2026-12-14）：<a href="https://linux.do/t/3350152">我已掌握 gpt-image 公式化出图的方法</a>、<a href="https://linux.do/t/3345888">暗红机甲色卡示例</a></p>
+<hr />
+</section>
+</section>
+<section id="五网络与代理" class="level2">
+<h2>五、网络与代理</h2>
+<section id="静态-ip-订阅的失效规律" class="level3">
+<h3>静态 IP 订阅的失效规律</h3>
+<p><strong>一句话</strong>：这类订阅的失效不是随机的，通常按「批次」整段过期。</p>
+<p><strong>原理</strong>：卖家手里的静态 IP 多是按批次采购和续费的，一批到期，同一订阅里的所有节点一起失效；另外机房 IP 被目标站点批量拉黑的概率远高于住宅 IP，所以「昨天还能用今天全挂」是常态。站内那份 63 国订阅的作者也是每个月重做一份，旧的到期就不维护了。</p>
+<p><strong>怎么用</strong>：把这类订阅当消耗品而不是资产：不要在上面绑长期账号，重要服务保留至少两条独立线路，节点数量比单个节点的质量更能扛住批量失效。</p>
+<p><strong>首次出现</strong>（2026-12-14）：<a href="https://linux.do/t/3355278">预热帖：明天下午 4 点送 800 份联合国</a></p>
+<hr />
+</section>
+</section>
+<section id="六模型结构与参数续" class="level2">
+<h2>六、模型结构与参数（续）</h2>
+<section id="moe-的无辅助损失负载均衡" class="level3">
+<h3>MoE 的无辅助损失负载均衡</h3>
+<p><strong>一句话</strong>：不用额外的损失项逼专家均衡，也能让路由不塌缩。</p>
+<p><strong>原理</strong>：传统 MoE 靠一个辅助损失（aux loss）惩罚负载不均，代价是这个损失和主任务目标打架，训练不稳定还得调权重。无辅助损失的做法是给每个专家维护一个偏置项，按实际负载动态调整路由分数——太闲就加偏置，太忙就减。偏置不参与梯度，只做调度，不干扰主目标。DeepSeek 的 1214 就是这条路线上的一版。</p>
+<p><strong>怎么用</strong>：看模型卡或技术报告时，注意它是否还在提 aux loss 系数；还在调这个系数的模型，通常专家利用率不稳，长上下文表现波动更大。</p>
+<p><strong>首次出现</strong>（2026-12-15）：<a href="https://linux.do/t/3362238">为什么 1214 会是 2026 最伟大的国产模型</a></p>
+<hr />
+</section>
+<section id="长上下文衰减的三种症状" class="level3">
+<h3>长上下文衰减的三种症状</h3>
+<p><strong>一句话</strong>：不是记不住，是不再服从指令优先级。</p>
+<p><strong>原理</strong>：上下文变长后注意力被稀释，模型对开头 system prompt 的权重下降，典型表现有三种：不再遵守 system prompt 里的格式和角色约束、漏掉多步指令中的某几步、错过关键细节但答案看起来很流畅。根因在注意力权重的分配设计（近端权重给得太高），不在上下文窗口的数字大小。</p>
+<p><strong>怎么用</strong>：长任务别把关键约束只写在开头，每到一个阶段重复一次；发现输出格式飘了，先怀疑上下文太长，而不是模型变笨。</p>
+<p><strong>首次出现</strong>（2026-12-15）：<a href="https://linux.do/t/3362238">为什么 1214 会是 2026 最伟大的国产模型</a>、<a href="https://linux.do/t/3360956">deepseek 能干过 gpt6astra？！开斩</a></p>
+<hr />
+</section>
+<section id="联合训练英伟达-昇腾" class="level3">
+<h3>联合训练：英伟达 + 昇腾</h3>
+<p><strong>一句话</strong>：同一套训练流程里同时跑两种算力，不是分别训练再合并。</p>
+<p><strong>原理</strong>：V4.1 Flash 官方说通过英伟达和昇腾 950DT 联合训练。这意味着训练框架要同时兼容 CUDA 和昇腾的算子与通信库，混合集群里跨厂商的 collective 通信是主要难点。做得成，国产算力就从「推理可用」推进到「训练可用」。</p>
+<p><strong>怎么用</strong>：看国产模型的技术说明时，区分「用国产卡推理」和「用国产卡训练」——前者早就有，后者才是有含量的一步。</p>
+<p><strong>首次出现</strong>（2026-12-15）：<a href="https://linux.do/t/3360904">DeepSeek-V4.1-Flash-1214 发布</a></p>
+<hr />
+</section>
+</section>
+<section id="七账号与路由续" class="level2">
+<h2>七、账号与路由（续）</h2>
+<section id="从模型指纹看新模型上线" class="level3">
+<h3>从模型指纹看新模型上线</h3>
+<p><strong>一句话</strong>：官方没发公告，指纹先变。</p>
+<p><strong>原理</strong>：API 返回的模型标识、tokenizer 行为、响应里的 system fingerprint 字段，都会在模型版本切换时变化。社区的做法是轮询这些字段，一有变化就说明后端换了模型——比官方公告早几小时到一天。这和判断账号是否被降智是同一套方法：都是盯「服务端实际返回了什么」，而不是「官方说它是什么」。</p>
+<p><strong>怎么用</strong>：把常用的几个模型指纹存下来定期对比；指纹变了但官方没公告，通常是灰度，别急着把生产流量切过去。</p>
+<p><strong>首次出现</strong>（2026-12-15）：<a href="https://linux.do/t/3360128">dsf 1214 要来了？flash 模型指纹发生变化</a>、<a href="https://linux.do/t/3360871">ds1214 已上线</a></p>
+<hr />
+</section>
+</section>
+<section id="八computer-use-与工具链" class="level2">
+<h2>八、Computer Use 与工具链</h2>
+<section id="视觉路径与无障碍路径" class="level3">
+<h3>视觉路径与无障碍路径</h3>
+<p><strong>一句话</strong>：一条靠截图加坐标点击，一条靠系统无障碍接口，适用场景完全不同。</p>
+<p><strong>原理</strong>：视觉路径通用性最强，任何界面都能操作，代价是慢、贵，而且行为特征明显，容易被风控识别为「非人类操作」。无障碍路径调用系统的 accessibility API（Windows 的 UIA、macOS 的 AX），直接读控件树并触发动作，快且稳，但只对正确实现了无障碍的软件有效——游戏、Canvas 应用、Electron 自绘界面基本无效。</p>
+<p><strong>怎么用</strong>：要操作的软件有标准控件就走无障碍；没有只能走视觉。有强风控的软件（微信这类）两条路都会被拦，不是技术问题是策略问题。</p>
+<p><strong>首次出现</strong>（2026-12-16）：<a href="https://linux.do/t/3364456">Computer Use 碎碎念</a>、<a href="https://linux.do/t/3366390">微信防 AI 连我本人也防</a></p>
+<hr />
+</section>
+<section id="harness-决定一半表现" class="level3">
+<h3>harness 决定一半表现</h3>
+<p><strong>一句话</strong>：同一个模型、同一个 API，换个壳能差出「像换了个人」。</p>
+<p><strong>原理</strong>：harness（Claude Code、Codex CLI、opencode、DSH 这类外壳）决定了发送给模型的系统提示词、工具描述格式、上下文裁剪策略、失败重试方式。模型能力只是下限，harness 的设计决定它能不能把能力用出来——尤其是多轮任务和工具调用密集的场景。社区实测里同一个 1214，claude code 里表现最好，codex 里画出来的鹈鹕脚是畸形的。</p>
+<p><strong>怎么用</strong>：评估模型别只看裸模型跑分，要按你实际用的壳测；同一个模型在 A 壳里不行，换 B 壳可能就正常了。反过来，壳里表现差也不一定是模型降智。</p>
+<p><strong>首次出现</strong>（2026-12-16）：<a href="https://linux.do/t/3364322">deepseek 1214 在不同 harness 下的表现</a></p>
+<hr />
+</section>
+</section>
+<section id="九工程与支付常识" class="level2">
+<h2>九、工程与支付常识</h2>
+<section id="localstorage-不是数据库" class="level3">
+<h3>localStorage 不是数据库</h3>
+<p><strong>一句话</strong>：浏览器存储跟域名绑定，随时可能被清。</p>
+<p><strong>原理</strong>：localStorage 是同步键值存储，容量 5MB 左右，作用域是「协议 + 域名 + 端口」。域名变了、用户清缓存、切隐私模式、甚至安全软件的清理策略，都会让数据消失。它没有事务、没有备份、没有并发控制，适合存偏好设置，不适合存业务数据。</p>
+<p><strong>怎么用</strong>：让 AI 生成内部工具时，明确要求「数据存服务端或可导出文件」；已经用 localStorage 的，加一个定期导出按钮，成本很低但能救命。</p>
+<p><strong>首次出现</strong>（2026-12-16）：<a href="https://linux.do/t/3364423">老板用 WorkBuddy 搓的台账网站数据全没了</a></p>
+<hr />
+</section>
+<section id="跨境支付被拒的四个检查点" class="level3">
+<h3>跨境支付被拒的四个检查点</h3>
+<p><strong>一句话</strong>：被拒不是随机事件，是风控在打分。</p>
+<p><strong>原理</strong>：境外线上支付的风控主要看四件事：卡的 BIN 归属地与商户地区是否匹配、账单地址（AVS）是否与发卡行记录一致、IP 与浏览器指纹是否和卡的使用地一致、这张卡近期的失败次数。任何一项对不上都会触发 3DS 或直接拒付。同一张卡连续失败会被打标记，之后正常交易也更容易被拦。</p>
+<p><strong>怎么用</strong>：失败后先停手，逐项检查，改支付方式（Apple Pay、PayPal 这类 token 化支付）比换卡有效；需要 3DS 时确保手机能收到验证码，别用虚拟号。</p>
+<p><strong>首次出现</strong>（2026-12-16）：<a href="https://linux.do/t/3367557">长文：付款总是被拒</a>、<a href="https://linux.do/t/3363288">土区 ID 被封又解封</a></p>
+<hr />
+</section>
+</section>
+<section id="十多模态与内容安全" class="level2">
+<h2>十、多模态与内容安全</h2>
+<section id="为什么能去马赛克" class="level3">
+<h3>为什么能去马赛克</h3>
+<p><strong>一句话</strong>：不是猜，是从像素分布反推原文。</p>
+<p><strong>原理</strong>：打码本质是对局部像素做有损替换。马赛克块的平均色保留了原区域的色彩分布，文字类图像里每个字符的笔画走向会以亮度梯度的形式残留，模型学的是从这种残留恢复到字符的概率分布。块越小、码越轻、字体越标准，恢复越准；块大到一定程度就只剩统计规律，还原不出来。</p>
+<p><strong>怎么用</strong>：这类能力会随模型变强而变强，同时它不可靠——同一个模型换个打码强度就失效。不要把它当工具用，更不要用来还原别人的聊天记录。</p>
+<p><strong>首次出现</strong>（2026-12-17）：<a href="https://linux.do/t/3371827">astra6.3 逆向打微信马赛克</a>、<a href="https://linux.do/t/3373279">我还就不信 6.3 能破解马赛克</a></p>
+<hr />
+</section>
+</section>
+<section id="十一合同与平台风险" class="level2">
+<h2>十一、合同与平台风险</h2>
+<section id="工资构成拆绩效的风险" class="level3">
+<h3>工资构成拆绩效的风险</h3>
+<p><strong>一句话</strong>：总额写进合同、构成不写，等于把裁量权交出去。</p>
+<p><strong>原理</strong>：把工资拆成基本加绩效后，绩效部分在法律上属于浮动工资，公司可以依据考核制度调整。风险点有三个：考核制度是否公示并实际执行、绩效标准是否明确可量化、清零时有没有书面通知。三者缺一，公司的操作就有争议空间；三者齐备，员工很难主张。</p>
+<p><strong>怎么用</strong>：签合同前确认三件事——基本与绩效的比例、考核周期与历史达成率、过去三年有没有清零记录。要写进 offer 或合同附件，口头承诺不算。</p>
+<p><strong>首次出现</strong>（2026-12-17）：<a href="https://linux.do/t/3369274">全公司统一扣了 60% 的工资</a></p>
+<hr />
+</section>
+<section id="当法定代表人风险不在股份在签名" class="level3">
+<h3>当法定代表人，风险不在股份在签名</h3>
+<p><strong>一句话</strong>：签了字的每一张纸都是你的责任。</p>
+<p><strong>原理</strong>：法定代表人不是股东：不参与分红，却要对公司行为承担行政、民事甚至刑事责任。零股份并不等于零风险——公司欠税、违法经营、合同纠纷，法人是最先被执行、被限制高消费的那一个。挂名这个动作本身就是替别人承担后果。</p>
+<p><strong>怎么用</strong>：要么拒绝，要么做到三不：不做法人、不管账、不签任何文件。已经当上的，尽快办变更登记，并保留自己不知情的书面证据。</p>
+<p><strong>首次出现</strong>（2026-12-18）：<a href="https://linux.do/t/3379053">亲表哥让我当代理法人 15% 股份</a></p>
+<hr />
+</section>
+<section id="agent-平台关停时带得走什么" class="level3">
+<h3>Agent 平台关停时带得走什么</h3>
+<p><strong>一句话</strong>：带得走的是提示词和知识库，带不走的是工作流编排。</p>
+<p><strong>原理</strong>：文心智能体平台 12 月 31 日停运，插件、工作流、知识库全部失效。这类平台的资产分三层：知识库（文档，可导出）、提示词与人设（文本，可复制）、工作流编排（平台私有 DSL，通常无法迁移）。停服公告一般只提前两三周，临时迁移基本来不及。</p>
+<p><strong>怎么用</strong>：选平台时先看有没有导出功能；把关键提示词和知识库存一份在本地；工作流用标准协议（MCP、OpenAPI）描述，别用平台私有 DSL。</p>
+<p><strong>首次出现</strong>（2026-12-17）：<a href="https://linux.do/t/3370538">百度文心智能体平台 12 月 31 日停运</a></p>
+<hr />
+</section>
+</section>
+<section id="十二平台账号与产出" class="level2">
+<h2>十二、平台账号与产出</h2>
+<section id="平台账号不是你的资产" class="level3">
+<h3>平台账号不是你的资产</h3>
+<p><strong>一句话</strong>：账号是平台租给你的，项目才是你的。</p>
+<p><strong>原理</strong>：ShadowBan 属于静默处置：内容对外不可见、搜索不到，但账号仍可登录、仍能读写自己的仓库。所以作者本人通常最后知道，往往是别人访问返回 404 才暴露。平台在服务条款里保留无通知处置的权利，申诉开放但不承诺时效与结果。风险不在会不会被封，在于处置发生时不通知你。</p>
+<p><strong>怎么用</strong>：关键项目留一份自己掌握的镜像（git bundle 或 GitLab），release 产物和 issue 单独导出；README 里写上镜像地址。</p>
+<p><strong>首次出现</strong>（2026-12-18）：<a href="https://linux.do/t/3379512">被 GitHub 零通知 ShadowBan 半年</a></p>
+<hr />
+</section>
+<section id="额度无限之后稀缺的是问题" class="level3">
+<h3>额度无限之后，稀缺的是问题</h3>
+<p><strong>一句话</strong>：供给过剩时，稀缺的从算力变成题目。</p>
+<p><strong>原理</strong>：配额是早期约束。一旦解除（四台 spark 跑满 1214、每天 300 次免费调用），注意力会转向任务质量，然后出现不知道还能干啥的空心感。这不是能力问题，是目标缺失：没有交付物的调用只是消耗。</p>
+<p><strong>怎么用</strong>：把「今天能问什么」改写成「今天不做会卡住哪件事」；每个任务写清交付物和验收标准，验收不了的任务先别交。</p>
+<p><strong>首次出现</strong>（2026-12-18）：<a href="https://linux.do/t/3378402">无限 1214 额度之后的空虚</a></p>
+<hr />
+</section>
+</section>
+<section id="收录规则" class="level2">
+<h2>收录规则</h2>
+<ol type="1">
+<li>只收能长期复用的概念，不收具体活动、渠道、羊毛。</li>
+<li>每个概念只写一次，后续再遇到只在日报里加链接，不重复展开。</li>
+<li>每条必须挂「首次出现」的原始帖子，方便回溯。</li>
+</ol>
+</section>
+</section>
+</body></html>

@@ -1,4 +1,4 @@
 interface:
   display_name: "Linux DO 社区日报"
   short_description: "整理社区热点、技术与案例，生成带面试练习的六栏日报"
-  default_prompt: "用 $linux-do-daily 整理今天的 Linux DO 社区日报，保留热点原题，生成 Markdown 和 HTML。"
+  default_prompt: "用 $linux-do-daily 整理今天的 Linux DO 社区日报，保留热点原题，仅生成 HTML 成品。"

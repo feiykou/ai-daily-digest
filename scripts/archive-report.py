@@ -7,7 +7,6 @@ p=argparse.ArgumentParser()
 p.add_argument('kind',choices=('fde','linuxdo'))
 p.add_argument('date')
 p.add_argument('html',type=Path)
-p.add_argument('--markdown',type=Path)
 p.add_argument('--replace',action='store_true')
 a=p.parse_args()
 if date.fromisoformat(a.date).isoformat()!=a.date: p.error('日期须为 YYYY-MM-DD')
@@ -15,7 +14,6 @@ root=Path(__file__).resolve().parents[1]
 folder=root/'reports'/('fde' if a.kind=='fde' else 'linux-do')
 dest=folder/f'{a.date}-{a.kind}.html'
 pairs=[(a.html,dest)]
-if a.markdown:pairs.append((a.markdown,dest.with_suffix('.md')))
 for src,target in pairs:
     if not src.is_file() or src.suffix.lower()!=target.suffix: p.error(f'无效的源文件: {src}')
     if src.resolve()==target.resolve():p.error(f'源文件已在归档目录: {src}')
