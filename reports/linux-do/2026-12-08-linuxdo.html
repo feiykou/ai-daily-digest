@@ -1,0 +1,419 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linux DO 历史日报 · 2026-12-08</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+
+body{max-width:870px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif}a{overflow-wrap:anywhere}table{display:block;overflow-x:auto;max-width:100%}pre{overflow:auto}h2{scroll-margin-top:1rem}</style></head><body><p>历史归档：按原 Markdown 转换，未补写或改造原内容。</p><section id="linux.do-24-小时帖子总结2026-12-07-1034-12-08-0943" class="level1">
+<h1>linux.do 24 小时帖子总结（2026-12-07 10:34 — 12-08 09:43）</h1>
+<blockquote>
+<p><strong>承接上期</strong>：上期覆盖 12-06 10:30 → 12-07 10:30，抓取时刻 12-07 10:34。本期从 12-07 10:34 起算，到 12-08 09:43 抓取为止，两期首尾相接，不重叠、不留空档。</p>
+</blockquote>
+<hr />
+<section id="一本期结论" class="level2">
+<h2>一、本期结论</h2>
+<ol type="1">
+<li><strong>Google 学生认证成了全站第一主线</strong>。一天内 45 条标题里带「学生认证 / 学生 Pro」的帖子，从「怎么过」到「过完怎么续」，经验帖、求助帖、代认证帖混在一起，是目前最容易起来的选题。</li>
+<li><strong>低价订阅的窗口在系统性收紧</strong>。土区 3 折被预测「清算了就不再来」、低价 SKU 疑似下架、小米渠道批量掉订阅、黑五 99 刀被取消——四条线同时收口。</li>
+<li><strong>发帖量比上期高 56%</strong>（859 → 1343），增量几乎全部落在「搞七捻三」和「福利羊毛」，AI 技术讨论的占比反而下降。</li>
+<li><strong>Qwen4-35B-A3B 单个模型刷了至少 8 条实测帖</strong>，从 4060 到双 5090 都有人跑，热度超过 M4 和 GLM 5.4，是本周期唯一的现象级开源模型。</li>
+<li><strong>反重力额度争议进入「各说各话」阶段</strong>：有人贴数据说没削（周额度回弹 4%），有人说削烂了，缺少统一计量口径是根因。</li>
+<li><strong>就业焦虑从「未来会不会被替代」变成「今年怎么活」</strong>。程序员还能撑一年、失业复盘、秋招行情、考公、制造业 IT，全在前排。</li>
+<li><strong>闲鱼同日出现三起被骗/纠纷帖</strong>（被骗 2908 元、验货宝拖延、假链接钓鱼），是本周期最高频的踩坑场景。</li>
+<li><strong>AI 治理话题第一次压过模型发布</strong>：Anthropic CEO「中国同意就支持暂停」一帖 9597 阅读，是全站阅读第一。</li>
+</ol>
+<hr />
+</section>
+<section id="二按主题分类" class="level2">
+<h2>二、按主题分类</h2>
+<section id="google-学生认证从能不能过变成怎么过" class="level3">
+<h3>1. Google 学生认证：从「能不能过」变成「怎么过」</h3>
+<p>这是本周期唯一贯穿全天的主题。早上还在问资格，中午开始出教程，晚上已经是「帮人代过」和「过完怎么续」。</p>
+<ul>
+<li><a href="https://linux.do/t/3319157">报！！！学生认证通过了，10 分钟，重要的信息！！！！</a>（r37，3327 阅读）——被反复引用的一条</li>
+<li><a href="https://linux.do/t/3319739">大量实测，Google 学生认证进入后默认是中文的，成功率比英文的大得多</a>（r11）——最有信息量的一条经验</li>
+<li><a href="https://linux.do/t/3318495">帮助佬友 Google 学生认证又又又成功了</a>（r123）、<a href="https://linux.do/t/3318937">one 学生认证 一发入魂版</a>（r14）</li>
+<li><a href="https://linux.do/t/3315034">搞了两天 Gemini 学生订阅，最后还是走港区支付宝了</a>（r40）——日区折腾失败，港区 AlipayHK 绑银联卡丝滑通过</li>
+<li><a href="https://linux.do/t/3317740">日区教育原来不是 720 日元吗</a>（r9）、<a href="https://linux.do/t/3318707">谷歌这学生 pro 真的是人能过的？</a>（r25）</li>
+<li>反向信号：<a href="https://linux.do/t/3318199">淘宝上学生认证都这么贵了？</a>、<a href="https://linux.do/t/3317989">有偿找大佬帮忙搞下学生认证</a>、<a href="https://linux.do/t/3314655">Gemini 学生认证再次陨落</a></li>
+</ul>
+<p><strong>要点</strong>：官方审核没有公开标准，社区总结出的有效变量是「账号地区 + 提交语言 + 资料一致性」，其中「中文提交成功率更高」这条被多人独立验证。</p>
+</section>
+<section id="低价订阅的窗口在收土区ultra-折算渠道清退" class="level3">
+<h3>2. 低价订阅的窗口在收：土区、Ultra 折算、渠道清退</h3>
+<p>本周期最密集的「钱」相关讨论（标题含「土区」的 12 条），四条线同时收紧：</p>
+<ul>
+<li><strong>土区</strong>：<a href="https://linux.do/t/3316074">大胆预测土区 3 折不清算了，第二次重新拉起来的人很少</a>（r44）、<a href="https://linux.do/t/3320112">土区传家宝苹果 ID 被封</a>（r26）、<a href="https://linux.do/t/3317042">土区礼品卡 PayTR 安全审核不过</a>（r11）、<a href="https://linux.do/t/3317985">土区 IOS 还有 4000 里拉余额，怎么处置？</a>（r36）</li>
+<li><strong>低价 SKU</strong>：<a href="https://linux.do/t/3319352">谷歌疑似已删除低价 sku</a>（r22）、<a href="https://linux.do/t/3317175">官方优惠价只给 2 个月了吗</a>（r2）</li>
+<li><strong>Ultra 折算</strong>：<a href="https://linux.do/t/3317872">Google ultra 低价方案和脚本（pro 置换 ultra）</a>（r57，3505 阅读）、<a href="https://linux.do/t/3319783">13 刀 Google ultra 脚本，退款 6.45 刀</a>（r37）、<a href="https://linux.do/t/3314688">2.89 刀 Google 20x 被反薅</a>（r13）</li>
+<li><strong>渠道清退</strong>：<a href="https://linux.do/t/3319697">谷歌清退小米订阅</a>、<a href="https://linux.do/t/3319110">咕咕嘎嘎小米渠道掉订阅了</a>、<a href="https://linux.do/t/3320294">统计小米 geminipro 掉订阅</a>、<a href="https://linux.do/t/3317039">Google 又要杀订阅了</a>、<a href="https://linux.do/t/3319436">谷歌 Pro 快掉完了</a></li>
+</ul>
+<p>配套的支付教程也在这天集中出现：<a href="https://linux.do/t/3317071">APPLE 礼品卡 官方购买教程</a>（r101）、<a href="https://linux.do/t/3316862">充值苹果商店礼品卡，某鱼溢价太厉害了</a>（r55）、<a href="https://linux.do/t/3316529">美区 Apple ID 充值终极指南</a>。</p>
+</section>
+<section id="额度之争反重力到底有没有削" class="level3">
+<h3>3. 额度之争：反重力到底有没有削</h3>
+<p>本期标题含「反重力 / antigravity」的帖子有 75 条，是仅次于学生认证的第二大话题簇，而结论完全相反：</p>
+<ul>
+<li><a href="https://linux.do/t/3314889">别再凭感觉说 Gemini 降额了</a>——认为大多数是体感错觉</li>
+<li><a href="https://linux.do/t/3318824">反重力额度被削烂了？</a>（r39）、<a href="https://linux.do/t/3315938">反重力额度怎么感觉越来越少了呢</a>（r13）</li>
+<li><a href="https://linux.do/t/3319610">可能 agy 没砍额度，亲眼看见周额度回弹 4%</a>（r15）、<a href="https://linux.do/t/3319339">为啥反重力用着用着还会回一点额度</a>（r7）</li>
+<li><a href="https://linux.do/t/3315021">antigravity 额度不对劲啊，为什么都到 230 刀了</a>、<a href="https://linux.do/t/3319165">土区 20x 周额度只有 800 刀了？</a></li>
+<li>相关：<a href="https://linux.do/t/3319334">谷歌恢复付费家庭组共享权益</a>、<a href="https://linux.do/t/3317933">Gemini 的决策模型速率明天要翻三倍</a></li>
+</ul>
+<p><strong>结论</strong>：不是额度变了，是<strong>没有统一计量口径</strong>。按请求数、按 token、按「周额度美元」三种算法混着讨论，谁也说服不了谁。这个问题在本站被反复讨论三次以上，仍无定论。</p>
+</section>
+<section id="模型qwen4-35b-刷屏minimax-m4-立住glm-5.4-挨骂" class="level3">
+<h3>4. 模型：Qwen4-35B 刷屏，MiniMax M4 立住，GLM 5.4 挨骂</h3>
+<ul>
+<li><strong>Qwen4-35B-A3B</strong>（本周期现象级，标题相关 20 条）：<a href="https://linux.do/t/3315241">Qwen4-35B 测评汇总</a>、<a href="https://linux.do/t/3316703">单卡 5090 本地部署对比测试</a>、<a href="https://linux.do/t/3319569">低配置本地实测</a>、<a href="https://linux.do/t/3318539">4060 8G 直出 Minecraft</a>、<a href="https://linux.do/t/3317718">2×5090 200+tps</a>、<a href="https://linux.do/t/3318093">MacBook Pro M1 Pro 32G 鹈鹕测试</a></li>
+<li><strong>MiniMax M4</strong>：<a href="https://linux.do/t/3314707">MiniMax M4 大家体感怎么样</a>（r24）、<a href="https://linux.do/t/3319821">雷霆大思考，前端强确实强，贵也是真贵</a>、<a href="https://linux.do/t/3317231">村里第一个美术生</a></li>
+<li><strong>GLM 5.4</strong>：<a href="https://linux.do/t/3317569">怎么没人聊，用了一次感觉好垃圾</a>（r5）——口碑明显低于前代</li>
+<li><strong>灰度传闻</strong>：<a href="https://linux.do/t/3315141">疑似 DeepSeek 灰测</a>（r30）、<a href="https://linux.do/t/3314696">Deepseek 难道要直接上 V5</a>、<a href="https://linux.do/t/3316239">Opus 5.6 正在 Sonnet 全 Effort 下灰度，附检测方法</a>（r32）、<a href="https://linux.do/t/3319586">GPT 6.3 被灰度了</a></li>
+<li><strong>Gemini Neon 审美争议</strong>：<a href="https://linux.do/t/3318717">Gemini 4 Neon 未能跟上不断变化的审美潮流</a>（r27）、<a href="https://linux.do/t/3320296">霓虹没比 6.2sol 好</a>、<a href="https://linux.do/t/3318264">还是照 Opus 5.5 差不少</a></li>
+<li><strong>评测方法论</strong>：<a href="https://linux.do/t/3315042">逆向能力才是模型评测标准，而不是鹈鹕画图这种业余测试</a>（r18）</li>
+</ul>
+</section>
+<section id="程序员的这一年岗位转型焦虑" class="level3">
+<h3>5. 程序员的这一年：岗位、转型、焦虑</h3>
+<ul>
+<li><a href="https://linux.do/t/3314723">如果程序员岗位还能再撑一年，这一年大家会怎么做？</a>（r158，4270 阅读）——本期讨论度最高的行业帖</li>
+<li><a href="https://linux.do/t/3315774">失业了，稍微聊聊</a>（r85）、<a href="https://linux.do/t/3320144">一手好牌打得稀烂</a>（r57）、<a href="https://linux.do/t/3316998">软工还有未来吗</a>（r39）</li>
+<li><a href="https://linux.do/t/3316754">各位佬觉得考公这条路怎么样</a>（r40）、<a href="https://linux.do/t/3315251">吐槽今年计算机秋招行情真的很差</a>、<a href="https://linux.do/t/3320256">制造业 IT 真的稳吗</a>（r31）</li>
+<li><strong>AI 改变了协作方式</strong>：<a href="https://linux.do/t/3315867">现在有了 AI，小功能前端介入开发真的好麻烦了</a>（r142）——领导不懂 AI 能力，硬派前端配合，联调反而更慢</li>
+<li><a href="https://linux.do/t/3318222">国产模型能干 90% 的活之后，还在折腾模型会不会就是一种逃避？</a>（r137）——本周期最值得读的一篇自省</li>
+<li><a href="https://linux.do/t/3319186">CLI 才是未来，GUI 迟早被淘汰</a>（r57）、<a href="https://linux.do/t/3315299">为什么用了 AI 反而更累了</a>（r25）、<a href="https://linux.do/t/3317115">感觉自己患上了 coding ED</a></li>
+<li>荒诞现场：<a href="https://linux.do/t/3316971">实习 4000 工资，让我干 AI 大活</a>（r69）、<a href="https://linux.do/t/3317111">领导喊我造超越 UE4 的引擎</a>（r40）</li>
+</ul>
+</section>
+<section id="钱攒钱借钱被骗" class="level3">
+<h3>6. 钱：攒钱、借钱、被骗</h3>
+<ul>
+<li><a href="https://linux.do/t/3315248">年底了，大家攒了多少钱了</a>（r149，4716 阅读）、<a href="https://linux.do/t/3315633">和佬们聊聊我今年过的有多艰难吧</a>（r92）</li>
+<li><strong>闲鱼三连</strong>：<a href="https://linux.do/t/3317355">关于我在闲鱼被骗 2908.05 块这件事</a>（r79）、<a href="https://linux.do/t/3316236">闲鱼真是一个恶心的平台（验货宝）</a>（r98）、<a href="https://linux.do/t/3319296">某鱼购买小米账号的注意了</a>（r57）</li>
+<li>反诈提醒：<a href="https://linux.do/t/3318408">一切跳转闲鱼之外交易都是诈骗</a>（r22）、<a href="https://linux.do/t/3318493">佬友咸鱼被骗，骗子被抓钱追回的经历</a></li>
+<li><a href="https://linux.do/t/3316980">一个处的很好的铁哥们借钱</a>（r59）、<a href="https://linux.do/t/3317016">关于朋友借钱不还</a>（r18）</li>
+<li><a href="https://linux.do/t/3318486">币圈的圈友说，他身边很多一夜清零了</a>（r46）、<a href="https://linux.do/t/3317032">被公司欠薪 4 个月了</a></li>
+</ul>
+</section>
+<section id="支付与卡办卡成了硬技能" class="level3">
+<h3>7. 支付与卡：办卡成了硬技能</h3>
+<ul>
+<li><a href="https://linux.do/t/3315055">想办一张招行的万事达</a>（r64）——跑了外地网点仍被要居住证明，反诈核查严格</li>
+<li><a href="https://linux.do/t/3314714">准备办第一张 visa 卡</a>（r54）、<a href="https://linux.do/t/3319397">求推荐境外支付办什么卡比较好</a>（r34）</li>
+<li><strong>中行 2233 卡</strong>：<a href="https://linux.do/t/3317018">马上要去领 2233 卡了</a>（r101）、<a href="https://linux.do/t/3315817">吐槽中行 2233 卡领卡的糟心事</a>（r28）、<a href="https://linux.do/t/3318686">中行 2233 现在速率这么快吗，5 天就到了</a>、<a href="https://linux.do/t/3318797">2233 中行卡撬开甲骨文龟壳</a></li>
+<li><a href="https://linux.do/t/3316124">中银香港开户实录，半小时无预约下卡</a>、<a href="https://linux.do/t/3317661">wise 成功入金</a>、<a href="https://linux.do/t/3316706">香港支付宝怎么充钱进去</a>（r14）</li>
+</ul>
+</section>
+<section id="免费额度与公益站一天里最大的流量" class="level3">
+<h3>8. 免费额度与公益站：一天里最大的流量</h3>
+<ul>
+<li><a href="https://linux.do/t/3314673">千刀兄开启美好 12 月，炸弹车正在飞奔</a> ——<strong>1641 条回复、8689 阅读，本期第一热帖</strong></li>
+<li><a href="https://linux.do/t/3317332">不降智的 GPT 中转，月卡低至 0.2 倍率</a>（r342，1440 阅读）、<a href="https://linux.do/t/3316520">公益 api 免费分享</a>（r47）、<a href="https://linux.do/t/3319824">免费 DeepSeek-Eco</a>（r30）</li>
+<li><strong>企业赠金</strong>：<a href="https://linux.do/t/3319748">google 老号没开过 GCP 的快去领 300 刀</a>（r25）、<a href="https://linux.do/t/3318390">免费领腾讯云服务器 1 个月</a>、<a href="https://linux.do/t/3319958">华为的免费服务器怎么薅</a>、<a href="https://linux.do/t/3319423">亚马逊卖家免费领一年 AWS Quick Plus</a></li>
+<li><strong>会员赠送</strong>：<a href="https://linux.do/t/3318229">Grok 官方校园大使，送一年 X Ultra</a>（r17）、<a href="https://linux.do/t/3317822">MLH 黑客松白嫖 X Premium 一个月</a>（r19）</li>
+<li><strong>域名</strong>：<a href="https://linux.do/t/3319310">免费的 .com 域名</a>（r41）——Northwest 长期免续费，需干净 IP 与 3 天内实名核验</li>
+<li><strong>节点</strong>：<a href="https://linux.do/t/3317089">新的一波免费节点，含港台美国家宽</a>（r19）、<a href="https://linux.do/t/3318447">五个闲置的美国家宽</a>（r37）</li>
+<li><strong>话费/立减金</strong>：<a href="https://linux.do/t/3314679">中行的 15 元微信立减金</a>、<a href="https://linux.do/t/3318243">四川电信领免费话费</a>、<a href="https://linux.do/t/3318546">北京联通话费券</a></li>
+</ul>
+</section>
+<section id="生活雪病装修买车" class="level3">
+<h3>9. 生活：雪、病、装修、买车</h3>
+<ul>
+<li><a href="https://linux.do/t/3314751">北京这场雪，哪些勇士骑电车上班了</a>（r84）、<a href="https://linux.do/t/3315726">天气越来越极端了</a>（r61）——浙江 12 月 25–28 度</li>
+<li><a href="https://linux.do/t/3316092">口腔溃疡佬友们有没有小妙招</a>（r169）——本期回复数第三</li>
+<li><a href="https://linux.do/t/3317577">有没有懂全屋智能的佬友</a>（r102）、<a href="https://linux.do/t/3317091">15 万预算想买辆车</a>（r102）、<a href="https://linux.do/t/3318945">苹果手机 256G 够用吗</a>（r90）</li>
+<li><a href="https://linux.do/t/3317209">迷你小主机还会涨价吗</a>（r62）、<a href="https://linux.do/t/3316175">Mac mini m6 尿袋怎么选</a>（r55）</li>
+<li><a href="https://linux.do/t/3314725">感慨一下农村乡镇的初中</a>（r50）</li>
+</ul>
+</section>
+<section id="前沿快讯ai-治理第一次压过模型发布" class="level3">
+<h3>10. 前沿快讯：AI 治理第一次压过模型发布</h3>
+<ul>
+<li><a href="https://linux.do/t/3315361">Anthropic CEO：如果中国同意参与，他将支持全球暂停前沿人工智能的开发</a> ——<strong>9597 阅读，全站第一</strong>；同日还有一条同题重复帖 <a href="https://linux.do/t/3315534">3315534</a>（4441 阅读），一稿多发</li>
+<li><a href="https://linux.do/t/3318553">中国 AI 专家拒绝「控制发展速度」的提议</a>、<a href="https://linux.do/t/3318294">质询黄仁勋的议员被曝收取 Anthropic 献金</a>、<a href="https://linux.do/t/3316566">达里奥发长文回应安全圈</a></li>
+<li><a href="https://linux.do/t/3320229">哈佛研究：美国仅 2.9% 消费者为 AI 付费</a>、<a href="https://linux.do/t/3320193">Nano Banana 3 要来了</a>、<a href="https://linux.do/t/3319500">阿里 HappyWan 上线</a></li>
+<li><a href="https://linux.do/t/3318371">Gemini API 新增持久化缓存（SSD）</a>、<a href="https://linux.do/t/3316489">Cursor 改名 Grok Build</a>、<a href="https://linux.do/t/3316691">Claude 529 是要上 5.6 了吗</a></li>
+</ul>
+</section>
+<section id="附站点自身" class="level3">
+<h3>附：站点自身</h3>
+<ul>
+<li><a href="https://linux.do/t/3319667">为什么我的开源推广话题永远都发不出去？</a>（r14）——<strong>发帖报权限错误先看这条</strong>，「开源推广」标签和部分板块有额外门槛</li>
+<li><a href="https://linux.do/t/3319082">能不能针对这种事情管一管，现在在吸 L 站的血</a>、<a href="https://linux.do/t/3316658">针对网盘多账号发布导致搜索引擎污染的举报</a></li>
+<li><a href="https://linux.do/t/3318207">Linux.do 2026 十大流行语</a>（r18）、<a href="https://linux.do/t/3320116">二级升三级是不是有 BUG</a>（r25）、<a href="https://linux.do/t/3317020">我们社区要多少级才能发图片</a>（r19）</li>
+</ul>
+<hr />
+</section>
+</section>
+<section id="三热帖-top-15" class="level2">
+<h2>三、热帖 Top 15</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>排名</th>
+<th>标题</th>
+<th>回复</th>
+<th>阅读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://linux.do/t/3314673">千刀兄开启美好 12 月，炸弹车正在飞奔</a></td>
+<td>1641</td>
+<td>8689</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://linux.do/t/3317332">不降智的 GPT 中转，月卡 0.2 倍率</a></td>
+<td>342</td>
+<td>1440</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://linux.do/t/3316092">口腔溃疡佬友们有没有小妙招</a></td>
+<td>169</td>
+<td>1416</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://linux.do/t/3316206">佬们，这种家庭关系怎么处理</a></td>
+<td>159</td>
+<td>2560</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://linux.do/t/3314723">如果程序员岗位还能再撑一年</a></td>
+<td>158</td>
+<td>4270</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://linux.do/t/3315248">年底了，大家攒了多少钱了</a></td>
+<td>149</td>
+<td>4716</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://linux.do/t/3315867">现在有了 AI，小功能前端介入开发真的好麻烦</a></td>
+<td>142</td>
+<td>4528</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://linux.do/t/3318222">国产模型能干 90% 的活之后，还在折腾模型是不是逃避</a></td>
+<td>137</td>
+<td>3417</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://linux.do/t/3315361">Anthropic CEO：中国同意就支持暂停前沿 AI</a></td>
+<td>132</td>
+<td>9597</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://linux.do/t/3318495">帮助佬友 Google 学生认证又又又成功了</a></td>
+<td>123</td>
+<td>2711</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://linux.do/t/3317577">有没有懂全屋智能的佬友</a></td>
+<td>102</td>
+<td>1097</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://linux.do/t/3317091">15 万预算想买辆车</a></td>
+<td>102</td>
+<td>1441</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://linux.do/t/3317071">APPLE 礼品卡官方购买教程</a></td>
+<td>101</td>
+<td>2042</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://linux.do/t/3317018">马上要去领 2233 卡了</a></td>
+<td>101</td>
+<td>1564</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://linux.do/t/3315032">二婚女碰不得吗</a></td>
+<td>101</td>
+<td>4953</td>
+</tr>
+</tbody>
+</table>
+<p>阅读量维度另有：<a href="https://linux.do/t/3315361">Anthropic CEO 帖</a> 9597、<a href="https://linux.do/t/3314673">千刀公益站</a> 8689、<a href="https://linux.do/t/3315032">二婚女</a> 4953、<a href="https://linux.do/t/3315248">攒钱帖</a> 4716、<a href="https://linux.do/t/3316800">日本女性涌入澳大利亚</a> 4576。</p>
+<hr />
+</section>
+<section id="四跟昨天比三个变化" class="level2">
+<h2>四、跟昨天比，三个变化</h2>
+<ol type="1">
+<li><strong>话题重心从「模型能力」移到「账号与账单」</strong>。上期讨论最多的是哪个模型强、怎么用；本期最热的是怎么过学生认证、怎么不被清退、哪张卡能付。说明社区主力人群已经从「试用者」变成了「付费者」。</li>
+<li><strong>情绪从焦虑转向务实的止损</strong>。上期是「AI 会不会替代我」，本期是「岗位还能撑一年，这一年干什么」「被欠薪 4 个月怎么办」「被骗 2908 怎么追」。问题更具体，也更能被回答。</li>
+<li><strong>公益站与中转站成了流量黑洞</strong>。一个帖子 1641 回复，占全天回复量的相当比例；与之相对，技术长文的平均回复在下降。这是社区结构的变化，不是好坏问题。</li>
+</ol>
+<hr />
+</section>
+<section id="五能领-能装-能省" class="level2">
+<h2>五、能领 / 能装 / 能省</h2>
+<section id="能领" class="level3">
+<h3>能领</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>项目</th>
+<th>门槛</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google 学生认证（12 个月 AI Pro）</td>
+<td>学生身份 + 资料一致</td>
+<td>本期最热，成功率看账号地区与提交语言</td>
+</tr>
+<tr>
+<td>GCP 300 刀赠金</td>
+<td>未开过 GCP 的老号</td>
+<td>有老号就能试</td>
+</tr>
+<tr>
+<td>腾讯云 / 华为云免费服务器</td>
+<td>新用户</td>
+<td>1 个月，需抢</td>
+</tr>
+<tr>
+<td>AWS Quick Plus 一年</td>
+<td>亚马逊卖家身份</td>
+<td>门槛较高</td>
+</tr>
+<tr>
+<td>免费 .com 域名</td>
+<td>干净 IP + 3 天内核验</td>
+<td>Northwest，免续费但不可转出</td>
+</tr>
+<tr>
+<td>X Premium 一个月</td>
+<td>MLH 黑客松 / 派蒙</td>
+<td>部分人提示「活动记录不满足」</td>
+</tr>
+<tr>
+<td>Grok 校园大使 X Ultra 一年</td>
+<td>校园大使身份</td>
+<td>名额制</td>
+</tr>
+<tr>
+<td>Verizon 6 个月 Google AI Pro</td>
+<td>美国号 + 指定套餐</td>
+<td>见上期说明</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="能装" class="level3">
+<h3>能装</h3>
+<ul>
+<li><a href="https://linux.do/t/3315249">REX 终端</a>（r34）：作者称是 AI 时代最优雅的终端</li>
+<li><a href="https://linux.do/t/3316548">ChromeHelm</a>：不抢屏、省 token 的 Chrome 操控工具</li>
+<li><a href="https://linux.do/t/3316553">easy-websearch</a>：零依赖 AI 搜索，一条命令配齐 Skill + MCP</li>
+<li><a href="https://linux.do/t/3319578">纯 Rust 的 Windows 状态栏外设电量工具</a>：常驻 0% CPU、约 4MB 内存</li>
+<li><a href="https://linux.do/t/3315090">Antigravity 插件：把任务编排给 codex 干活</a></li>
+</ul>
+</section>
+<section id="能省" class="level3">
+<h3>能省</h3>
+<ul>
+<li><strong>反重力 / Gemini 额度</strong>：本期多帖互相矛盾，先别急着换套餐，用一整天记录自己的实际消耗再判断</li>
+<li><strong>土区 / 日区订阅</strong>：窗口在收，新上车风险高于收益</li>
+<li><strong>礼品卡</strong>：官方渠道能买就别买黄牛，本期 100 刀卡被炒到 1200 元</li>
+<li><strong>中转站</strong>：0.2 倍率以下的基本都在补贴期，别充年费</li>
+</ul>
+<hr />
+</section>
+</section>
+<section id="六风险与坑" class="level2">
+<h2>六、风险与坑</h2>
+<ol type="1">
+<li><strong>闲鱼钓鱼链接</strong>：卖家把商品链接换成「淘宝短链」，实际跳到仿冒闲鱼页，付款对象变成第三方公司。凡是跳出闲鱼 App 的交易，一律停手。</li>
+<li><strong>验货宝不保买家拖延</strong>：本期有人卖 MacBook 走验货宝，买家收货后以「屏幕裂痕」为由要求退 500 并反复延长确认时间，平台与验货宝互相推诿。</li>
+<li><strong>土区账号连锁封禁</strong>：Apple ID 被封会连带已购内容与订阅，申诉周期长；同一设备多地区 Apple ID 也有风险（<a href="https://linux.do/t/3317963">一个手机号绑了 3 个地区 Apple ID</a>）。</li>
+<li><strong>代认证 / 代过验证</strong>：本期多条「有偿帮过学生认证」，本质是把账号交给陌生人，掉订阅、掉号、资料泄露三者必占其一。</li>
+<li><strong>低价 SKU 与脚本</strong>：13 刀 Ultra 脚本已出现「叠加报没有购买资格」；2.89 刀被反薅。任何需要脚本改价的操作，退款路径都不站在你这边。</li>
+<li><strong>开源推广标签门槛</strong>：发不出去不是 bug，是权限，见 <a href="https://linux.do/t/3319667">3319667</a>。</li>
+</ol>
+<hr />
+</section>
+<section id="七三个判断" class="level2">
+<h2>七、三个判断</h2>
+<ol type="1">
+<li><strong>学生认证这条线还有 2–4 周窗口</strong>。本期是集中爆发期，一旦 Google 收紧审核或改判据，社区会立刻转向「续费/掉订阅」话题。想写的教程类内容，现在发还有效。</li>
+<li><strong>「额度不透明」是一个可以长期做的话题</strong>。同一件事三种口径、三次争论无定论，说明缺一个可复现的测量方法。谁能给出方法论，谁就能持续获得讨论。</li>
+<li><strong>付费者的痛点已经从「贵」变成「不稳」</strong>。低价渠道一个个失效，用户真正想要的不是更便宜，而是「别哪天突然没了」。这解释了为什么 6 个月免费、家庭组共享、正价订阅的讨论在升温。</li>
+</ol>
+<hr />
+</section>
+<section id="附录方法与口径" class="level2">
+<h2>附录：方法与口径</h2>
+<ul>
+<li>数据源：linux.do 的 latest.json（order=created）分页 + 单帖 JSON，抓取时间 2026-12-08 09:43（北京时间）。</li>
+<li>时间窗口：2026-12-07 02:34:11 UTC（即上期抓取时刻 10:34:11 北京时间）至 2026-12-08 01:43 UTC，跨度约 23 小时 9 分。</li>
+<li>覆盖：扫描 45 页 1344 条，去重后窗口内 1343 条；抓取正文 274 条（按互动加权排序取头部）。</li>
+<li>互动加权公式：回复数 + 阅读数 × 0.03 + 点赞数 × 0.5。</li>
+<li>板块统计已把「Lv1」子版并入母版。</li>
+<li>正文摘要基于首帖，回复内容仅作定性参考，未逐条收录。</li>
+</ul>
+</section>
+</section>
+</body></html>

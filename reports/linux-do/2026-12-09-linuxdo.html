@@ -1,0 +1,743 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linux DO 历史日报 · 2026-12-09</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+
+body{max-width:870px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif}a{overflow-wrap:anywhere}table{display:block;overflow-x:auto;max-width:100%}pre{overflow:auto}h2{scroll-margin-top:1rem}</style></head><body><p>历史归档：按原 Markdown 转换，未补写或改造原内容。</p><section id="linux.do-帖子总结2026-12-08-0943-12-09-1348" class="level1">
+<h1>linux.do 帖子总结（2026-12-08 09:43 — 12-09 13:48）</h1>
+<blockquote>
+<p><strong>承接上期</strong>：上期止于 12-08 09:43（抓取时刻），本期从那一刻起算，到 12-09 13:48 抓取为止，跨度 28 小时 05 分。其中 <strong>12-09 00:00 之后的部分是「今天」</strong>，共 697 条，单独在第二节拆开算。</p>
+</blockquote>
+<hr />
+<section id="一今天发生了什么" class="level2">
+<h2>一、今天发生了什么</h2>
+<ol type="1">
+<li><strong>Nano Banana 3 正式发布并推送</strong>，一天内十几条实测帖，从样图、赛博风、UI 改造到「竞猜哪张是 AI 生成」，是全站唯一的产品级新闻。</li>
+<li><strong>「6.2 Astra 无限额度」成了新的套利主线</strong>。四条不同的实现路径在同一天出现：找 Codex 干活、子代理通道、MCP 合规玩法、Team Dot 反代，合计阅读量超过 2 万。</li>
+<li><strong>学生认证出现明确拐点</strong>：有人发「末班车，别再用国立清华大学了，已坠机」，同时另有多条「两天过两个」的成功记录——判据在变，闭眼照抄旧教程必挂。</li>
+<li><strong>婚恋话题压过技术话题</strong>。结婚三年的账、22 岁想结婚、上交工资、朋友出轨、错过一个好女生、未婚妻变老婆，一天近十条，且条条上百回复。</li>
+<li><strong>富可敌国类广告创下新高</strong>：高级推广标签首次成规模出现（19 条），ByteBridge、SevenAI、Sidrune、Crab AI 同一天发帖，全靠抽奖和送额度拉人。</li>
+<li><strong>Jio 渠道全线归零</strong>，从「终于掉了」到「还有人存活吗」，一天内完成情绪切换；土区则相反，有人发现三折还在，判断「大概率不清算了」。</li>
+<li><strong>本地部署的门槛被打穿</strong>：4060 跑 Qwen4-35B 拿到 100+ token/s 的帖子 5723 阅读，4080 跑出 150 tok/s 的也有，讨论从「能不能跑」变成「要不要换工作机」。</li>
+<li><strong>安全事件集中爆发</strong>：恶意脚本、公司服务器被筛、实验室电脑被挖矿、诈骗 iMessage、被上门做反诈宣传，一天至少六起。</li>
+</ol>
+<hr />
+</section>
+<section id="二按主题分类" class="level2">
+<h2>二、按主题分类</h2>
+<section id="nano-banana-3一天之内从爆料到实测" class="level3">
+<h3>1. Nano Banana 3：一天之内从爆料到实测</h3>
+<ul>
+<li><a href="https://linux.do/t/3325276">Nano Banana 3 已推送</a>（r41）、<a href="https://linux.do/t/3325854">Google 正式发布 Nano Banana 3</a>、<a href="https://linux.do/t/3325946">部分测试样图</a>（r30）</li>
+<li><a href="https://linux.do/t/3325859">Nano Banana 3 效果咋样</a>（r53）、<a href="https://linux.do/t/3326778">有点强，我试了试调整 UI</a>、<a href="https://linux.do/t/3326542">赛博风生图效果</a></li>
+<li><a href="https://linux.do/t/3325874">已经上 AI Studio 了</a>、<a href="https://linux.do/t/3326426">无奖竞猜，哪一张是生成的</a></li>
+</ul>
+</section>
+<section id="无限额度四条路这是本期最热的套利话题" class="level3">
+<h3>2. 「无限额度」四条路：这是本期最热的套利话题</h3>
+<p>同一件事，四种实现，互相不知道对方存在：</p>
+<ul>
+<li><a href="https://linux.do/t/3325714">深夜重磅，6.2 Astra Ultra 无限狂蹬完整实操</a>（r167，<strong>9499 阅读，全站第一</strong>）——让 Codex 走子代理通道，绕开主账号模式</li>
+<li><a href="https://linux.do/t/3324367">ChatGPT 又又又出无限额度了？</a>（r120，5794 阅读）——只描述现象，没给原理</li>
+<li><a href="https://linux.do/t/3326394">在 GPT dots 里用 MCP 合规实现无限 Astra Ultra</a>（r27）、<a href="https://linux.do/t/3326085">GPT Dots + Coding Tools MCP 用于本地开发</a>（r49）</li>
+<li><a href="https://linux.do/t/3326123">大逃杀 Team Dot 反代</a>（r354，<strong>7241 阅读</strong>）——早期大 Team 时代的 Codex 席位可以随便开 Dot 账号</li>
+<li><a href="https://linux.do/t/3326766">Token 永动机？</a>、<a href="https://linux.do/t/3322375">把 Gemini 网页端带出来当 Antigravity 跑</a>（r43）</li>
+</ul>
+<p><strong>判断</strong>：这四条路的共同点是「借一个已有订阅的额度去喂另一个入口」，本质是额度套利，不是漏洞利用。但一旦 Google 或 OpenAI 调整子代理计费口径，四条会同时失效。</p>
+</section>
+<section id="学生认证拐点出现" class="level3">
+<h3>3. 学生认证：拐点出现</h3>
+<p>昨天还在传「国立清华大学 + 学信网 F12 必过」，今天就有反转：</p>
+<ul>
+<li><a href="https://linux.do/t/3326698">谷歌学生认证末班车，不要用国立清华大学了，已坠机</a>（r74，2844 阅读）</li>
+<li><a href="https://linux.do/t/3327646">两天过了两个 Gemini 学生认证的经验（含两个学校的资料）</a>（r23）</li>
+<li><a href="https://linux.do/t/3323475">谷歌学生认证方法（个人版），别找人弄了靠自己手工就行</a>（r28）</li>
+<li><a href="https://linux.do/t/3320981">太难了，Google 学生认证等了 5 天竟然没过</a>（r25）、<a href="https://linux.do/t/3326816">完蛋谷歌账号突然要验证怎么整</a>（r46）</li>
+<li>反向：<a href="https://linux.do/t/3323159">日区 Gemini 学生认证居然过了</a>（r20）、<a href="https://linux.do/t/3325819">刚扫描整理的隐藏 Google AI Pro / Plus 首阶段免费试用</a>（r15）</li>
+<li>积分区在收：<a href="https://linux.do/t/3320757">1000LDC 求过谷歌学生认证</a>、<a href="https://linux.do/t/3324450">【1888LDC】求过哈基米学生认证</a></li>
+</ul>
+</section>
+<section id="模型与额度astrakryptonneon-三线并进" class="level3">
+<h3>4. 模型与额度：Astra、Krypton、Neon 三线并进</h3>
+<ul>
+<li><a href="https://linux.do/t/3323112">小道消息 Gemini 发布新模型 Krypton</a>（r80，4923 阅读）、<a href="https://linux.do/t/3324384">这是 Krypton？3D 能力提升明显</a></li>
+<li><a href="https://linux.do/t/3320456">谷歌在 Antigravity 中灰测 neon-s / neon-r / neon-ss / neon-a / neon-h</a>、<a href="https://linux.do/t/3322776">反重力 2.39.0 更新，可以用 Pro Ultra 每月赠金</a>（r54）</li>
+<li><a href="https://linux.do/t/3321409">反重力修复了需要开 tun 的 bug</a>（r33）、<a href="https://linux.do/t/3322377">最新桌面端不用开 tun，系统代理就能用</a>（r33）</li>
+<li><a href="https://linux.do/t/3321181">哪些说 mac 16G 能用的</a>（r113）、<a href="https://linux.do/t/3326513">Gemini 还不如豆包呢</a>（r37）、<a href="https://linux.do/t/3322018">哈基米的额度缩减太多了</a></li>
+<li><a href="https://linux.do/t/3324415">Gemini 4 Carbon 可以平替 Opus 5.5 了吗</a>、<a href="https://linux.do/t/3326974">我感觉 MAC 的好多设计都挺反人类的</a>（r129）</li>
+</ul>
+</section>
+<section id="本地部署4060-也能跑了" class="level3">
+<h3>5. 本地部署：4060 也能跑了</h3>
+<ul>
+<li><a href="https://linux.do/t/3323004">4060 居然能部署那么强的 AI，吓哭了</a>（r100，<strong>5723 阅读</strong>）——Qwen4-35B-A3B 的 IQ3 量化</li>
+<li><a href="https://linux.do/t/3325852">Qwen4-35B-A3B 真的有点东西，4090 上 100+ token/s</a>（r95）、<a href="https://linux.do/t/3321780">4080 跑出 150 tok/s、缓存率 97%</a>、<a href="https://linux.do/t/3322829">M4 Pro 48G 也能跑</a></li>
+<li><a href="https://linux.do/t/3321490">用腾讯云 4 个月免费服务器</a>、<a href="https://linux.do/t/3321437">阿里云杯垫/眼罩还有</a></li>
+</ul>
+</section>
+<section id="婚恋与家庭一天近十条条条上百回复" class="level3">
+<h3>6. 婚恋与家庭：一天近十条，条条上百回复</h3>
+<ul>
+<li><a href="https://linux.do/t/3320679">结婚三年：一笔算不清的账</a>（r255，6415 阅读）——彩礼 26 万、两边家人介入、性格磨合，本期回复数与阅读数最高的生活帖</li>
+<li><a href="https://linux.do/t/3327640">22 岁很想结婚怎么办</a>（r134）、<a href="https://linux.do/t/3328158">为什么你们觉得女方让结婚后上交工资很奇怪</a>（r100）</li>
+<li><a href="https://linux.do/t/3324434">错过了一个很好的女生</a>（r109）、<a href="https://linux.do/t/3324771">她不是我的未婚妻了</a>（r104，标题改成了「成老婆了」）</li>
+<li><a href="https://linux.do/t/3321123">朋友出轨会觉得 ta 人品有问题吗</a>（r128）、<a href="https://linux.do/t/3321331">大学同学下个月结婚，昨天问我借钱</a>（r148）</li>
+<li><a href="https://linux.do/t/3320446">丈母娘让不露痕迹地劝大舅子</a>（r92）、<a href="https://linux.do/t/3327067">现阶段单身是否是最优解</a>（r29）</li>
+</ul>
+</section>
+<section id="职场摸鱼外包被优化" class="level3">
+<h3>7. 职场：摸鱼、外包、被优化</h3>
+<ul>
+<li><a href="https://linux.do/t/3322110">大家上班摸鱼会有负罪感吗</a>（r127）、<a href="https://linux.do/t/3321283">佬们一般摸鱼都是怎么摸的</a>（r45）</li>
+<li><a href="https://linux.do/t/3321325">有种不好的预感，公司要开人了</a>（r53）、<a href="https://linux.do/t/3326550">我成公司外包了，气死了</a>、<a href="https://linux.do/t/3326864">工作感悟，拒绝当工贼</a></li>
+<li><a href="https://linux.do/t/3321003">前端好像真没了</a>（r43）、<a href="https://linux.do/t/3323977">公司每个月能报销 1k AI 费用，有什么薅法</a>（r32）</li>
+<li><a href="https://linux.do/t/3321212">段永平：Claude 已经写了 99% 的代码，码农的工作大概是没了</a>（r61，<strong>5420 阅读</strong>）</li>
+</ul>
+</section>
+<section id="钱彩礼借款年终盘点" class="level3">
+<h3>8. 钱：彩礼、借款、年终盘点</h3>
+<ul>
+<li><a href="https://linux.do/t/3327061">年底了，盘一盘兜里多少钱</a>（r106）——A3 到 A6 的投票，多数人在 A4</li>
+<li><a href="https://linux.do/t/3327708">就快 2027 年了，你一定存了很多钱了吧</a>（r38）、<a href="https://linux.do/t/3321087">今天收到一条短信，我不敢点</a>（r29）</li>
+<li><a href="https://linux.do/t/3322249">几笔借款的碎碎念</a>（r32）、<a href="https://linux.do/t/3320445">关于法诉催款的问题</a>（r53）</li>
+</ul>
+</section>
+<section id="安全一天六起密度罕见" class="level3">
+<h3>9. 安全：一天六起，密度罕见</h3>
+<ul>
+<li><a href="https://linux.do/t/3322969">这 B 真坏啊，这是个恶意脚本</a>（r44）、<a href="https://linux.do/t/3326579">公司服务器被攻击成筛子</a>（r34）</li>
+<li><a href="https://linux.do/t/3321978">实验室电脑被挖矿了</a>（r20）、<a href="https://linux.do/t/3323491">收到诈骗 iMessage</a>（r21）</li>
+<li><a href="https://linux.do/t/3323324">被叔叔上门做反诈宣传</a>（r58）、<a href="https://linux.do/t/3322847">用学校办的银行卡转账被上门调查</a>（r19）</li>
+<li><a href="https://linux.do/t/3323910">提醒一下 x 上的 AI 爆料基本不可信</a>（r50）</li>
+</ul>
+</section>
+<section id="羊毛与广告两种生态在同一天膨胀" class="level3">
+<h3>10. 羊毛与广告：两种生态在同一天膨胀</h3>
+<p><strong>公益/白嫖</strong>：<a href="https://linux.do/t/3323044">招行数币 18 元红包</a>（r103，4171 阅读）、<a href="https://linux.do/t/3327580">0 元 .cv 顶级域名</a>（r45）、<a href="https://linux.do/t/3325462">电信 0.1 撸 5 块话费</a>（r45）、<a href="https://linux.do/t/3327751">年底各大运营商兑换话费</a>（r49）、<a href="https://linux.do/t/3322371">Opus 轻享公益站</a>（r133）、<a href="https://linux.do/t/3326237">Dot 自己的 AI 邮箱抢注</a>（r63，4726 阅读） <strong>中转站招商</strong>：<a href="https://linux.do/t/3322367">ByteBridge API</a>（r237）、<a href="https://linux.do/t/3320966">SevenAI 招新</a>（r113）、<a href="https://linux.do/t/3324244">Sidrune AI</a>（r89）、<a href="https://linux.do/t/3322427">Crab AI 双 12</a>（r88）、<a href="https://linux.do/t/3320540">券商万 1 免 5 开户抽鼠标</a>（r319）</p>
+</section>
+<section id="muse-与开源工具" class="level3">
+<h3>11. Muse 与开源工具</h3>
+<ul>
+<li><a href="https://linux.do/t/3326860">发现一个目前 100% 成功注册 muse 的方法</a>（r81）、<a href="https://linux.do/t/3327916">代注册</a>（r112）、<a href="https://linux.do/t/3325197">MUSE 最后一舞</a>（r87）、<a href="https://linux.do/t/3324913">十个 MUSE</a></li>
+<li><a href="https://linux.do/t/3323984">Muse 用的是 claude-opus-4-6</a>、<a href="https://linux.do/t/3322542">MuseConnect：接入 QQ/TG/飞书/DC</a></li>
+<li><a href="https://linux.do/t/3322410">Rust 写的全隔离免 TUN Antigravity 切号管理器</a>（r37）、<a href="https://linux.do/t/3324507">Argus 任务管理器 9K star</a>、<a href="https://linux.do/t/3326932">ModelProbe 接口测试工具</a></li>
+<li><a href="https://linux.do/t/3324781">weflow：微信聊天记录导出增强</a>（r95）、<a href="https://linux.do/t/3322019">眼镜自配指南（≈360 元）</a>（r98）</li>
+</ul>
+<hr />
+</section>
+</section>
+<section id="三热帖-top-15" class="level2">
+<h2>三、热帖 Top 15</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>排名</th>
+<th>标题</th>
+<th>回复</th>
+<th>阅读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://linux.do/t/3326123">大逃杀 Team Dot 反代</a></td>
+<td>354</td>
+<td>7241</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://linux.do/t/3320540">券商万 1 免 5 开户，抽鼠标</a></td>
+<td>319</td>
+<td>1389</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://linux.do/t/3320679">结婚三年：一笔算不清的账</a></td>
+<td>255</td>
+<td>6415</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://linux.do/t/3322367">ByteBridge API 招商</a></td>
+<td>237</td>
+<td>857</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://linux.do/t/3326400">特斯拉销售忽悠我说明年补贴缩紧</a></td>
+<td>168</td>
+<td>3321</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://linux.do/t/3325714">6.2 Astra Ultra 无限狂蹬完整实操</a></td>
+<td>167</td>
+<td>9499</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://linux.do/t/3323362">抽 30 个人注册 muse 名额</a></td>
+<td>152</td>
+<td>1497</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://linux.do/t/3321331">大学同学下个月结婚，昨天问我借钱</a></td>
+<td>148</td>
+<td>5362</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://linux.do/t/3327640">22 岁很想结婚怎么办</a></td>
+<td>134</td>
+<td>2375</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://linux.do/t/3322371">Opus 轻享公益站</a></td>
+<td>133</td>
+<td>3994</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://linux.do/t/3326974">我感觉 MAC 的好多设计都挺反人类的</a></td>
+<td>129</td>
+<td>2368</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://linux.do/t/3321123">朋友出轨会觉得 ta 人品有问题吗</a></td>
+<td>128</td>
+<td>4562</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://linux.do/t/3322110">大家上班摸鱼会有负罪感吗</a></td>
+<td>127</td>
+<td>2741</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://linux.do/t/3324367">ChatGPT 又又又出无限额度了？</a></td>
+<td>120</td>
+<td>5794</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://linux.do/t/3323242">大家键盘用的什么</a></td>
+<td>117</td>
+<td>1504</td>
+</tr>
+</tbody>
+</table>
+<p>阅读量维度另有：<a href="https://linux.do/t/3325714">6.2 Astra 实操</a> 9499、<a href="https://linux.do/t/3326123">大逃杀 Team Dot</a> 7241、<a href="https://linux.do/t/3320679">结婚三年</a> 6415、<a href="https://linux.do/t/3324367">ChatGPT 无限额度</a> 5794、<a href="https://linux.do/t/3323004">4060 部署</a> 5723。</p>
+<hr />
+</section>
+<section id="四三个趋势" class="level2">
+<h2>四、三个趋势</h2>
+<ol type="1">
+<li><strong>羊毛讨论从「领券」升级为「额度套利」</strong>。上期是学生认证和礼品卡，本期是把 A 产品的订阅额度搬到 B 产品去用。技术门槛更高，衰减也更快——四条路里已经有一条出现「已退款」的反馈。</li>
+<li><strong>生活区在吞掉技术区</strong>。搞七捻三占 63.8%，而婚恋这一类目一天产出近十篇高回复长文；开发调优虽然涨到 404 条，但头部帖子的回复量不及生活帖的一半。</li>
+<li><strong>商业化从「软广」变成「明码」</strong>。高级推广标签从 0 到 19，中转站开始按「每 50 楼抽 15 刀」写规则，甚至把公司注册信息、企业客户数、财报新闻稿都贴进帖子。这在两期之前还没有出现过。</li>
+</ol>
+<hr />
+</section>
+<section id="五能领-能装-能省" class="level2">
+<h2>五、能领 / 能装 / 能省</h2>
+<section id="能领" class="level3">
+<h3>能领</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>项目</th>
+<th>门槛</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>招行数币 18 元红包</td>
+<td>招商银行 App</td>
+<td>老用户也能试，可转微信</td>
+</tr>
+<tr>
+<td>0 元 .cv 域名</td>
+<td>新注册</td>
+<td>抢注性质，续费另算</td>
+</tr>
+<tr>
+<td>电信 0.1 元话费 / 运营商兑换</td>
+<td>对应运营商</td>
+<td>每日额度有限</td>
+</tr>
+<tr>
+<td>Google AI Pro / Plus 首阶段免费试用</td>
+<td>未领过的账号</td>
+<td>有人整理了可用清单</td>
+</tr>
+<tr>
+<td>腾讯云 4 个月服务器</td>
+<td>新用户</td>
+<td>需实名</td>
+</tr>
+<tr>
+<td>阿里云杯垫 / 眼罩 / 挂件</td>
+<td>参与对话活动</td>
+<td>实物，运费自付</td>
+</tr>
+<tr>
+<td>Dot 邮箱</td>
+<td>抢注</td>
+<td>与 dotmail 绑定</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="能装" class="level3">
+<h3>能装</h3>
+<ul>
+<li><a href="https://linux.do/t/3322410">Rust 写的 Antigravity 切号管理器</a>：全隔离、免 TUN</li>
+<li><a href="https://linux.do/t/3324507">Argus</a>：Windows 任务管理器替代，9K star</li>
+<li><a href="https://linux.do/t/3326932">ModelProbe</a>：四协议识别、假模型核验、多 Key 测活</li>
+<li><a href="https://linux.do/t/3322542">MuseConnect</a>：把 Muse 接进 QQ/TG/飞书/Discord</li>
+<li><a href="https://linux.do/t/3324781">weflow</a>：微信聊天记录导出与防撤回（Windows，闭源风险自辨）</li>
+</ul>
+</section>
+<section id="能省" class="level3">
+<h3>能省</h3>
+<ul>
+<li><strong>反重力</strong>：2.39.0 之后可以用 Pro/Ultra 的每月赠金，先别急着拼车</li>
+<li><strong>Hermes 1.0</strong>：支持 Google Ultra 订阅，且与 Antigravity 额度相互独立（<a href="https://linux.do/t/3324619">说明</a>），值得单独算一笔</li>
+<li><strong>本地部署</strong>：4060 级别已经能跑 Qwen4-35B，重度用户可以先停掉一个中转站订阅试试</li>
+<li><strong>土区</strong>：三折暂时没清算（<a href="https://linux.do/t/3321983">观察帖</a>），但家庭组已限制只能用氢基米（<a href="https://linux.do/t/3324915">3324915</a>）</li>
+</ul>
+<hr />
+</section>
+</section>
+<section id="六风险与坑" class="level2">
+<h2>六、风险与坑</h2>
+<ol type="1">
+<li><strong>旧学生认证教程已过期</strong>。国立清华大学这条路今天被明确判定「坠机」，还在照抄的人只是在浪费提交次数，而提交次数本身会被风控。</li>
+<li><strong>「无限额度」四条路都在灰区</strong>。它们依赖子代理计费口径，任何一次官方调整都会让四条同时失效；已经有帖子反馈退款。</li>
+<li><strong>中转站广告要看三件事</strong>：是否标了富可敌国/高级推广、是否要求进群、是否承诺「不降智」却不给测法。本期 5 家同时招商，说明供给端在抢客，价格还会降。</li>
+<li><strong>恶意脚本与挖矿</strong>：本期两起都是「从论坛下的工具/脚本」，安装前丢给 AI 或沙箱看一眼，成本很低。</li>
+<li><strong>土区家庭组收紧</strong>：只能用氢基米（Gemini），意味着别的产品不能再蹭这个家庭组。</li>
+<li><strong>礼品卡第三方断供</strong>（<a href="https://linux.do/t/3321047">3321047</a>、<a href="https://linux.do/t/3326731">3326731</a>）：黄牛渠道在收缩，价格只会更贵。</li>
+</ol>
+<hr />
+</section>
+<section id="七三个判断" class="level2">
+<h2>七、三个判断</h2>
+<ol type="1">
+<li><strong>「借额度」会成为下一个被整治的点</strong>。四条路同时冒出来、且都指向同一件事（用 A 的订阅喂 B 的入口），官方只要改一次计费口径就能全灭。想写教程的，窗口比学生认证还短。</li>
+<li><strong>婚恋/家庭类内容已经是这个站的基本盘</strong>。它不依赖任何产品周期，回复率高、吵架风险高，是流量最稳的品类，也是最容易被版规收紧的品类。</li>
+<li><strong>中转站的补贴期接近尾声</strong>。五家同天招商、倍率打到 0.07、还送服务器和抽奖，这是典型的抢份额阶段。等这批用户沉淀完，价格会反弹，年付慎买。</li>
+</ol>
+<hr />
+</section>
+<section id="附录方法与口径" class="level2">
+<h2>附录：方法与口径</h2>
+<ul>
+<li>数据源：linux.do 的 latest.json（order=created）分页 + 单帖 JSON，抓取时间 2026-12-09 13:48（北京时间）。</li>
+<li>时间窗口：2026-12-08 01:43 UTC 至 2026-12-09 05:48 UTC，跨度 28 小时 05 分。</li>
+<li>覆盖：扫描 66 页 1979 条，去重后窗口内 1968 条；抓取正文 257 条（按互动加权取头部）。</li>
+<li>「今天」口径：北京时间 12-09 00:00 起，697 条。</li>
+<li>互动加权公式：回复数 + 阅读数 × 0.03 + 点赞数 × 0.5。</li>
+<li>正文摘要基于首帖，回复内容仅作定性参考。</li>
+</ul>
+<hr />
+</section>
+</section>
+<section id="今日增量2026-12-09对比-12-08" class="level1">
+<h1>今日增量｜2026-12-09（对比 12-08）</h1>
+<blockquote>
+<p>只写昨天没有的、以及昨天到今天<strong>结论变了</strong>的。背景不再重复。 对比基准：12-08 期（12-07 10:34 → 12-08 09:43，1343 条）vs 本期（→ 12-09 13:48，1968 条）。</p>
+</blockquote>
+<hr />
+<section id="一五个话题昨天的说法-今天的说法" class="level2">
+<h2>一、五个话题：昨天的说法 → 今天的说法</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>话题</th>
+<th>昨天</th>
+<th>今天</th>
+<th>变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nano Banana</strong></td>
+<td><a href="https://linux.do/t/3320193">要来了</a>（2 条，全是传闻）</td>
+<td><a href="https://linux.do/t/3325276">已推送</a>、<a href="https://linux.do/t/3325854">正式发布</a>、<a href="https://linux.do/t/3325946">样图</a>（21 条）</td>
+<td>传闻落地，x10.5</td>
+</tr>
+<tr>
+<td><strong>学生认证</strong></td>
+<td>中文提交成功率更高（41 条）</td>
+<td><a href="https://linux.do/t/3326698">清华资料坠机，末班车</a>、<a href="https://linux.do/t/3327646">两天过两个的新经验</a>（50 条）</td>
+<td>旧教程作废，判据变了</td>
+</tr>
+<tr>
+<td><strong>6.2 Astra</strong></td>
+<td>GPT 6.3 灰度传闻（8 条）</td>
+<td><a href="https://linux.do/t/3325714">无限额度四条路</a>（21 条）</td>
+<td>从传言变成可操作的套利</td>
+</tr>
+<tr>
+<td><strong>反重力</strong></td>
+<td>额度到底削没削，各说各话（75 条）</td>
+<td><a href="https://linux.do/t/3322776">2.39.0 可用每月赠金</a>、<a href="https://linux.do/t/3321409">修了 tun 的 bug</a>（132 条）</td>
+<td>从争论转向功能更新</td>
+</tr>
+<tr>
+<td><strong>Jio</strong></td>
+<td>开始掉了（4 条）</td>
+<td><a href="https://linux.do/t/3327054">全部拉闸，还有人活着吗</a>（13 条）</td>
+<td>渠道死亡确认</td>
+</tr>
+</tbody>
+</table>
+<p>两个补充反转：</p>
+<ul>
+<li><strong>土区</strong>：昨天在赌「3 折要清算」，今天 <a href="https://linux.do/t/3321983">有人发现还在，判断大概率不清算了</a>；但家庭组同时收紧到<a href="https://linux.do/t/3324915">只能用 Gemini</a>。数量 12 → 8，讨论降温但结论稳了。</li>
+<li><strong>Muse</strong>：34 → 79 条，从「怎么注册」变成<a href="https://linux.do/t/3327916">代注册</a>、<a href="https://linux.do/t/3326860">100% 注册方法</a>、<a href="https://linux.do/t/3325197">最后一舞</a>。这是典型的「窗口关闭前的狂欢」形态。</li>
+</ul>
+<hr />
+</section>
+<section id="二今天真正新出现的-11-件事" class="level2">
+<h2>二、今天真正新出现的 11 件事</h2>
+<section id="kryptongemini-的新模型在灰测" class="level3">
+<h3>1. Krypton：Gemini 的新模型在灰测</h3>
+<p>昨天完全没有这个词，今天突然出现 5 条，且指向一致：</p>
+<ul>
+<li><a href="https://linux.do/t/3323112">小道消息 Gemini 发布新模型 Krypton</a>（r80，4923 阅读）</li>
+<li><a href="https://linux.do/t/3323174">Krypton 已出现在模型列表</a>、<a href="https://linux.do/t/3325321">貌似在灰测</a></li>
+<li><a href="https://linux.do/t/3324384">这是 Krypton？3D 能力提升明显</a>（r11，附纯代码 3D 游戏）</li>
+</ul>
+</section>
+<section id="meta-muse-ember-1.1五六百-toks12.15-前免费" class="level3">
+<h3>2. Meta Muse Ember 1.1：五六百 tok/s，12.15 前免费</h3>
+<ul>
+<li><a href="https://linux.do/t/3325668">推进智能效率前沿</a>（r14）、<a href="https://linux.do/t/3326007">五六百 tok/s，12.15 前 free</a>、<a href="https://linux.do/t/3325799">出分了</a></li>
+</ul>
+</section>
+<section id="crux-alphacommandcode-的匿名模型疑似豆包开源" class="level3">
+<h3>3. Crux Alpha：commandcode 的匿名模型，疑似豆包开源</h3>
+<ul>
+<li><a href="https://linux.do/t/3326663">又能猜匿名模型了</a>（r14）、<a href="https://linux.do/t/3325793">鹈鹕测试</a>（r10）、<a href="https://linux.do/t/3325881">疑似豆包开源模型的醍醐测试</a></li>
+</ul>
+</section>
+<section id="dotmailchatgpt-给-dot-发了独立邮箱2-字母前缀被抢疯" class="level3">
+<h3>4. dotmail：ChatGPT 给 Dot 发了独立邮箱，2 字母前缀被抢疯</h3>
+<ul>
+<li><a href="https://linux.do/t/3327244">ChatGPT 推出 dotmail</a>（r3）、<a href="https://linux.do/t/3326240">dot 支持 <span class="citation" data-cites="dotmail">@dotmail</span></a>（r8）、<a href="https://linux.do/t/3326823">还有大量 2 字母邮箱可以抢</a>（r7）</li>
+<li>社区反应：<a href="https://linux.do/t/3326237">兄弟们快来抢注 Dot 自己的 AI 邮箱</a>（r63，4726 阅读）</li>
+</ul>
+</section>
+<section id="devin-生态冒头但反代已经被封" class="level3">
+<h3>5. Devin 生态冒头，但反代已经被封</h3>
+<ul>
+<li><a href="https://linux.do/t/3326526">Devin 这个怪东西</a>（r12）、<a href="https://linux.do/t/3328472">用 AI IDE 类似 Devin / Cursor / Kiro 的还多吗</a></li>
+<li><a href="https://linux.do/t/3327990">omp 反代 Devin 也被封号了</a>、<a href="https://linux.do/t/3322820">开源 Devin 一键接入插件</a></li>
+</ul>
+</section>
+<section id="vibe-coding-的反思潮8-条全是负面的" class="level3">
+<h3>6. vibe coding 的反思潮：8 条，全是负面的</h3>
+<p>昨天还在讨论工具，今天开始讨论后果：</p>
+<ul>
+<li><a href="https://linux.do/t/3328033">vibe coding 久了有种虚无的状态</a></li>
+<li><a href="https://linux.do/t/3320508">vibe coding 越多，越不知道怎么开发了</a>、<a href="https://linux.do/t/3321813">大 vibecoding 时代编程知识还要学多深</a>（r9）</li>
+<li><a href="https://linux.do/t/3326021">新手如何 vibecoding、记忆与子代理协作怎么管</a>（r8）</li>
+</ul>
+</section>
+<section id="用-iphone-se3-订阅-claude-的野路子" class="level3">
+<h3>7. 用 iPhone SE3 订阅 Claude 的野路子</h3>
+<ul>
+<li><a href="https://linux.do/t/3326992">外版 iPhone SE3 订阅 Claude 无比丝滑</a>（r23，829 阅读）——同一天还有 <a href="https://linux.do/t/3327581">SE2 还是 SE3</a>、<a href="https://linux.do/t/3327390">美版 SE3 有锁讨论</a></li>
+</ul>
+</section>
+<section id="t3-code-爆雷orchestrator-模式接棒" class="level3">
+<h3>8. T3 code 爆雷，Orchestrator 模式接棒</h3>
+<ul>
+<li><a href="https://linux.do/t/3322329">T3 code 现在不是爆雷了吗，有同类推荐吗</a>（r26）</li>
+<li><a href="https://linux.do/t/3325478">T3 code 支持看反重力用量了</a>、<a href="https://linux.do/t/3327741">在 agy 用 Orchestrator 比分开用耐用</a>、<a href="https://linux.do/t/3321225">Orchestrator 模式缓存又出问题了</a>（r18）</li>
+</ul>
+</section>
+<section id="婚恋类爆发3-12-条且条条高回复" class="level3">
+<h3>9. 婚恋类爆发：3 → 12 条，且条条高回复</h3>
+<p>昨天只有「二婚女」一条撑着，今天是一整片：</p>
+<ul>
+<li><a href="https://linux.do/t/3320679">结婚三年：一笔算不清的账</a>（r255）——本期生活类第一</li>
+<li><a href="https://linux.do/t/3327640">22 岁很想结婚怎么办</a>（r134）、<a href="https://linux.do/t/3328158">为什么女方让上交工资很奇怪</a>（r100）</li>
+<li><a href="https://linux.do/t/3324434">错过了一个很好的女生</a>（r109）、<a href="https://linux.do/t/3324771">她不是我的未婚妻了</a>（r104）</li>
+<li><a href="https://linux.do/t/3321123">朋友出轨会让人觉得 ta 人品有问题吗</a>（r128）</li>
+</ul>
+</section>
+<section id="富可敌国广告成规模3-13-条" class="level3">
+<h3>10. 富可敌国广告成规模：3 → 13 条</h3>
+<p>昨天只有零星几条，今天五家中转站同天招商，全部带抽奖规则：</p>
+<ul>
+<li><a href="https://linux.do/t/3322367">ByteBridge API</a>（r237）、<a href="https://linux.do/t/3320966">SevenAI 招新</a>（r113）、<a href="https://linux.do/t/3324244">Sidrune AI</a>（r89）、<a href="https://linux.do/t/3322427">Crab AI 双 12</a>（r88）</li>
+<li>连券商开户都来了：<a href="https://linux.do/t/3320540">万 1 免 5 开户抽鼠标</a>（r319）</li>
+</ul>
+</section>
+<section id="消费类的几个新话题" class="level3">
+<h3>11. 消费类的几个新话题</h3>
+<ul>
+<li><a href="https://linux.do/t/3322019">眼镜自配指南：依视路镜片 + 纯钛镜框 ≈ 360 元</a>（r98）</li>
+<li><a href="https://linux.do/t/3326974">我感觉 MAC 的好多设计都挺反人类的</a>（r129）、<a href="https://linux.do/t/3321181">哪些说 mac 16G 能用的</a>（r113）</li>
+<li><a href="https://linux.do/t/3326400">特斯拉销售忽悠我说明年补贴缩紧</a>（r168）</li>
+<li><a href="https://linux.do/t/3323242">大家键盘用的什么</a>（r117）</li>
+</ul>
+<hr />
+</section>
+</section>
+<section id="三今天涨的今天掉的" class="level2">
+<h2>三、今天涨的，今天掉的</h2>
+<table>
+<thead>
+<tr>
+<th>关键词</th>
+<th>昨天</th>
+<th>今天</th>
+<th>变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nano Banana</td>
+<td>2</td>
+<td>21</td>
+<td>×10.5</td>
+</tr>
+<tr>
+<td>富可敌国/高级推广</td>
+<td>3</td>
+<td>13</td>
+<td>×4.3</td>
+</tr>
+<tr>
+<td>婚恋</td>
+<td>3</td>
+<td>12</td>
+<td>×4.0</td>
+</tr>
+<tr>
+<td>摸鱼</td>
+<td>2</td>
+<td>8</td>
+<td>×4.0</td>
+</tr>
+<tr>
+<td>Hermes</td>
+<td>1</td>
+<td>4</td>
+<td>×4.0</td>
+</tr>
+<tr>
+<td>Dot</td>
+<td>5</td>
+<td>17</td>
+<td>×3.4</td>
+</tr>
+<tr>
+<td>Jio</td>
+<td>4</td>
+<td>13</td>
+<td>×3.3</td>
+</tr>
+<tr>
+<td>6.2 Astra</td>
+<td>8</td>
+<td>21</td>
+<td>×2.6</td>
+</tr>
+<tr>
+<td>礼品卡</td>
+<td>11</td>
+<td>26</td>
+<td>×2.4</td>
+</tr>
+<tr>
+<td>Muse</td>
+<td>34</td>
+<td>79</td>
+<td>×2.3</td>
+</tr>
+<tr>
+<td>反重力</td>
+<td>75</td>
+<td>132</td>
+<td>×1.8</td>
+</tr>
+<tr>
+<td><strong>土区</strong></td>
+<td>12</td>
+<td>8</td>
+<td><strong>×0.67</strong></td>
+</tr>
+<tr>
+<td><strong>闲鱼</strong></td>
+<td>8</td>
+<td>3</td>
+<td><strong>×0.38</strong></td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td>9</td>
+<td>4</td>
+<td><strong>×0.44</strong></td>
+</tr>
+<tr>
+<td><strong>2233 卡</strong></td>
+<td>5</td>
+<td>3</td>
+<td><strong>×0.6</strong></td>
+</tr>
+<tr>
+<td><strong>Verizon</strong></td>
+<td>1</td>
+<td>0</td>
+<td><strong>归零</strong></td>
+</tr>
+<tr>
+<td><strong>全屋智能</strong></td>
+<td>1</td>
+<td>0</td>
+<td><strong>归零</strong></td>
+</tr>
+</tbody>
+</table>
+<p>掉下去的都是「一次性事件」：Verizon 是渠道活动，全屋智能是个体装修，闲鱼是被骗后的情绪宣泄，2233 卡是领卡周期结束。这类话题第二天基本不会再出现，不用再追。</p>
+<hr />
+</section>
+<section id="四今天新上榜的热帖昨天没出现过的" class="level2">
+<h2>四、今天新上榜的热帖（昨天没出现过的）</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>标题</th>
+<th>回复</th>
+<th>阅读</th>
+<th>为什么值得看</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://linux.do/t/3326123">大逃杀 Team Dot 反代</a></td>
+<td>354</td>
+<td>7241</td>
+<td>本期回复第一，早期 Team 席位可无限开号</td>
+</tr>
+<tr>
+<td><a href="https://linux.do/t/3320679">结婚三年：一笔算不清的账</a></td>
+<td>255</td>
+<td>6415</td>
+<td>生活类第一，彩礼与两家人的真实账本</td>
+</tr>
+<tr>
+<td><a href="https://linux.do/t/3325714">6.2 Astra Ultra 无限狂蹬</a></td>
+<td>167</td>
+<td>9499</td>
+<td>阅读第一，套利路线的完整实现</td>
+</tr>
+<tr>
+<td><a href="https://linux.do/t/3326400">特斯拉销售说补贴要收紧</a></td>
+<td>168</td>
+<td>3321</td>
+<td>典型的销售话术拆解</td>
+</tr>
+<tr>
+<td><a href="https://linux.do/t/3322371">Opus 轻享公益站</a></td>
+<td>133</td>
+<td>3994</td>
+<td>公益站开始做邀请码与签到体系</td>
+</tr>
+<tr>
+<td><a href="https://linux.do/t/3326974">MAC 设计反人类</a></td>
+<td>129</td>
+<td>2368</td>
+<td>128 条里有一半是设置教程</td>
+</tr>
+<tr>
+<td><a href="https://linux.do/t/3322110">上班摸鱼有负罪感吗</a></td>
+<td>127</td>
+<td>2741</td>
+<td>新人职场心态，回复质量意外地高</td>
+</tr>
+<tr>
+<td><a href="https://linux.do/t/3324367">ChatGPT 又出无限额度了？</a></td>
+<td>120</td>
+<td>5794</td>
+<td>只讲现象不讲原理，评论区在猜</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</section>
+<section id="五一句话" class="level2">
+<h2>五、一句话</h2>
+<p>今天的主线是<strong>「传闻落地」和「窗口关闭」同时发生</strong>：Nano Banana 3、Krypton、Ember、Crux Alpha 四条模型线在同一天从传言变成可测；而学生认证、Muse、Jio、土区家庭组四个口子在同一天收紧或关门。</p>
+<p>模型侧在放水，渠道侧在收口——这是本周最值得记住的一句。</p>
+</section>
+</section>
+</body></html>

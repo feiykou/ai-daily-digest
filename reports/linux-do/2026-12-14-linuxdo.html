@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>linux.do 新增汇总 · 2026 年 12 月 14 日</title>
+<meta name="description" content="linux.do 2026 年 12 月 11 日至 14 日的 4146 条新主题总结：主题分类、模型动向、能领能装能省、热帖与 AI 知识。">
+<meta property="og:title" content="linux.do 新增汇总 · 2026 年 12 月 14 日">
+<meta property="og:description" content="4146 条新主题，6.3 Astra 把整版话题换掉了。">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23c2410c%22/%3E%3C/svg%3E">
+<style>
+/* 不引外部字体：国内与微信里 fonts.googleapis.com 不可达，会阻塞整页样式 */
+
+:root {
+  --ink: #0a0a0a;
+  --ink-2: #666666;
+  --ink-3: #9b9b9b;
+  --line: #e7e5e0;
+  --surface: #ffffff;
+  --surface-2: #faf9f7;
+  --page: #f5f4f1;
+  --accent: #c2410c;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bar: #ffffff;
+  --callout-bg: #fdf7f3;
+  --callout-ink: #7c2d12;
+}
+
+#th-dark:checked ~ .page {
+  --ink: #f2f0ec; --ink-2: #b4afa6; --ink-3: #8d8880;
+  --line: #313131; --surface: #1f1f1f; --surface-2: #272727; --page: #181818;
+  --accent: #f97316; --bar: #1f1f1f; color-scheme: dark;
+  --callout-bg: #2a1a10; --callout-ink: #fdba74;
+}
+#th-sepia:checked ~ .page {
+  --ink: #2a2118; --ink-2: #6b5c47; --ink-3: #9c8c74;
+  --line: #ddd2bd; --surface: #faf6ec; --surface-2: #f3ecdd; --page: #efe8d8;
+  --accent: #b45309; --bar: #faf6ec; color-scheme: light;
+  --callout-bg: #f6ecd8; --callout-ink: #7c4a12;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--page); }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Geist, -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 100; background: #fff; padding: 8px 12px; border-radius: 8px; }
+
+/* bottom tab bar */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+  padding: 0 12px 12px;
+  padding-bottom: calc(12px + constant(safe-area-inset-bottom));
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+.tabbar-inner {
+  position: relative; display: -webkit-flex; display: flex;
+  align-items: stretch; max-width: 560px; margin: 0 auto; padding: 6px;
+  background: var(--bar); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(10, 10, 10, 0.1);
+}
+.tabbar-inner > * + * { margin-left: 2px; }
+.progress { position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: var(--accent); border-radius: 16px 16px 0 0; transform: scaleX(0); transform-origin: left; }
+.tab {
+  flex: 1 1 0; -webkit-flex: 1 1 0; display: -webkit-flex; display: flex;
+  align-items: center; justify-content: center;
+  padding: 12px 4px; border-radius: 12px;
+  color: var(--ink-2); text-decoration: none;
+  font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 300ms var(--ease), background-color 300ms var(--ease);
+}
+.tab:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
+.tab:active { transform: scale(0.98); }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tab.on, .tab.on:hover { color: var(--accent); background: var(--surface-2); text-decoration: none; }
+.tab.theme { flex: 0 0 auto; padding: 12px 8px; border: none; background: transparent; font: inherit; cursor: pointer; gap: 4px; }
+.tab.theme svg { width: 14px; height: 14px; }
+.tab-sep { width: 1px; background: var(--line); margin: 8px 2px; flex: 0 0 auto; }
+.page { min-height: 100vh; background: var(--page); color: var(--ink); }
+.theme-radio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; margin: 0; }
+.theme-group { flex: 0 0 auto; -webkit-flex: 0 0 auto; display: -webkit-flex; display: flex; align-items: center; padding: 0 4px; }
+.theme-dot { display: block; width: 22px; height: 22px; margin-left: 6px; border-radius: 9999px; border: 1px solid var(--ink-3); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.theme-dot[for="th-light"] { background: #ffffff; }
+.theme-dot[for="th-dark"] { background: #1f1f1f; }
+.theme-dot[for="th-sepia"] { background: #e8dcc4; }
+#th-light:checked ~ .page .theme-dot[for="th-light"], #th-dark:checked ~ .page .theme-dot[for="th-dark"], #th-sepia:checked ~ .page .theme-dot[for="th-sepia"] { box-shadow: 0 0 0 2px var(--accent); border-color: transparent; }
+html:not(.js) #themes:target ~ .tabbar .tab[href="#themes"], html:not(.js) #models:target ~ .tabbar .tab[href="#models"], html:not(.js) #earn:target ~ .tabbar .tab[href="#earn"], html:not(.js) #hot:target ~ .tabbar .tab[href="#hot"], html:not(.js) #know:target ~ .tabbar .tab[href="#know"], html:not(.js) #trend:target ~ .tabbar .tab[href="#trend"] { color: var(--accent); background: var(--surface-2); }
+body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.bar-broken .tabbar { position: absolute; bottom: auto; }
+.to-top { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); }
+
+/* layout */
+.wrap { max-width: 768px; margin: 0 auto; padding: 64px 24px 96px; }
+section { margin-top: 96px; scroll-margin-top: 24px; }
+
+/* hero */
+.hero { padding-top: 32px; }
+.eyebrow { font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 16px; }
+h1 {
+  font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em;
+  margin: 0 0 24px; max-width: 680px; text-wrap: balance;
+  background: linear-gradient(90deg, #000000 0%, #666666 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#th-dark:checked ~ .page h1 { background: linear-gradient(90deg, #ffffff 0%, #9b9b9b 100%); -webkit-background-clip: text; background-clip: text; }
+.hero-sub { font-size: 16px; line-height: 24px; color: var(--ink-2); margin: 0 0 32px; max-width: 680px; text-wrap: pretty; }
+.stats { display: flex; gap: 32px; padding: 24px 0 0; border-top: 1px solid var(--line); }
+.stats div { display: flex; flex-direction: column; gap: 4px; }
+.stats strong { font-size: 24px; line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 12px; line-height: 16px; color: var(--ink-3); }
+
+/* section head */
+.sec-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 24px; }
+.sec-num { font-size: 12px; line-height: 16px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+h2 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.sec-note { font-size: 14px; line-height: 20px; color: var(--ink-2); margin: 8px 0 24px; max-width: 680px; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--surface-2); font-weight: 500; color: var(--ink-2); font-size: 12px; line-height: 16px; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tbody tr { transition: background-color 300ms var(--ease); }
+tbody tr:hover { background: var(--surface-2); }
+.cell-name { font-weight: 500; }
+.cell-num { white-space: nowrap; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.cell-dim { color: var(--ink-2); }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+.pill { display: inline-block; padding: 2px 8px; border: 1px solid var(--line); border-radius: 9999px; color: var(--ink-2); font-size: 12px; line-height: 16px; }
+
+/* cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  transition: border-color 300ms var(--ease);
+}
+.card:hover { border-color: #d6d3cc; }
+.card-head {
+  display: block;
+  padding: 16px;
+  list-style: none; cursor: pointer;
+  border-radius: 12px;
+}
+.card-head::-webkit-details-marker { display: none; }
+.card-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.head-row { display: flex; align-items: center; gap: 12px; }
+.rank { font-size: 12px; line-height: 16px; color: var(--ink-3); font-variant-numeric: tabular-nums; flex: none; }
+.card-title { font-size: 16px; line-height: 24px; font-weight: 600; flex: 1; text-wrap: pretty; }
+.card-count { font-size: 12px; line-height: 16px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.chev { flex: none; color: var(--ink-3); transition: transform 300ms var(--ease); }
+details[open] .chev { transform: rotate(180deg); }
+.card-brief { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-2); text-wrap: pretty; }
+.card-body { padding: 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; }
+.card-body p { margin: 0 0 12px; }
+.card-body p:last-child { margin-bottom: 0; }
+.card-body ul { margin: 0 0 12px; padding-left: 20px; }
+.card-body li { margin-bottom: 8px; }
+.card-body li:last-child { margin-bottom: 0; }
+.label { display: block; font-size: 12px; line-height: 16px; color: var(--ink-3); margin-bottom: 4px; }
+.lead-p { color: var(--ink); }
+.callout { background: var(--callout-bg); border-radius: 8px; padding: 12px 16px; color: var(--callout-ink); }
+.card-links { color: var(--ink-2); }
+.card-source { font-size: 12px; line-height: 16px; }
+
+/* plain blocks */
+.plain { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 8px; }
+.plain h3 { font-size: 16px; line-height: 24px; font-weight: 600; margin: 0 0 8px; }
+.plain p { font-size: 14px; line-height: 20px; color: var(--ink-2); margin: 0; text-wrap: pretty; }
+.plain-tip { margin-top: 8px !important; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+
+/* lists */
+ul.stack { list-style: none; padding: 0; margin: 0; }
+ul.stack li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 8px; font-size: 14px; line-height: 20px; }
+ul.stack strong { display: block; font-size: 16px; line-height: 24px; font-weight: 600; margin-bottom: 4px; }
+ul.stack span { color: var(--ink-2); }
+
+/* links */
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+footer { margin-top: 96px; padding-top: 32px; border-top: 1px solid var(--line); font-size: 12px; line-height: 20px; color: var(--ink-3); }
+footer a { color: var(--ink-2); }
+
+/* reveal */
+.js .reveal { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+.js .reveal.settled { transform: none; }
+
+@media (max-width: 640px) {
+  .wrap { padding: 40px 16px 64px; }
+  section { margin-top: 64px; }
+  h1 { font-size: 30px; line-height: 36px; }
+  h2 { font-size: 20px; line-height: 28px; }
+  .stats { gap: 24px; }
+  .stats strong { font-size: 20px; line-height: 28px; }
+  .tab { padding: 12px 2px; }
+  .theme-dot { width: 18px; height: 18px; margin-left: 4px; }
+  .tabbar { padding: 0 8px 8px; padding-bottom: calc(8px + constant(safe-area-inset-bottom)); padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .card-head { padding: 12px; }
+  .card-body { padding: 12px; }
+  th, td { padding: 8px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+  * { transition-duration: 1ms !important; }
+}
+@media (max-width: 640px) { .table-wrap table { min-width: 560px; } }</style>
+</head>
+<body>
+<a class="skip" href="#main">跳转到正文</a>
+<input class="theme-radio" type="radio" name="theme" id="th-light" checked aria-label="浅色主题">
+<input class="theme-radio" type="radio" name="theme" id="th-dark" aria-label="深色主题">
+<input class="theme-radio" type="radio" name="theme" id="th-sepia" aria-label="护眼主题">
+<div class="page">
+<main id="main" class="wrap">
+<header class="hero">
+<p class="eyebrow">2026 年 12 月 11 日 → 12 月 14 日</p>
+<h1>6.3 Astra 一来，<br>整版换了话题</h1>
+<p class="hero-sub">三天 4146 条，带 Astra 的帖子从每小时 0.75 条涨到 8.29 条，翻了十倍。抽奖把「送」推到新量级，一条 Premium 名额抽到 1270 回复；热度在往回走，12-11 有 1522 条，12-13 只剩 1029 条。</p>
+<div class="stats">
+<div><strong>4146</strong><span>新增主题</span></div>
+<div><strong>73.7</strong><span>小时窗口</span></div>
+<div><strong>56.3</strong><span>条每小时</span></div>
+<div><strong>+998%</strong><span>Astra 话题</span></div>
+</div>
+</header>
+
+<section id="themes">
+<div class="sec-head"><span class="sec-num">01</span><h2>按主题分类</h2></div>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="card-title">模型与订阅</span>
+<span class="card-count">1483 条</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">三天里最大的板块，几乎被 6.3 Astra 一个话题吃掉。</p>
+</summary>
+<div class="card-body">
+<p>三天里最大的板块，几乎被 6.3 Astra 一个话题吃掉。上线当天社区分两派：一派认为既能听懂人话也能说人话了，回到旗舰该有的水平；一派盯着降智，拿新加的 persistent 思考强度做检测，做出判定方法，第二天就被 OpenAI 修掉。</p>
+<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3350825" target="_blank" rel="noopener">6.3 Astra 从凌晨开始跑的游戏</a>、<a href="https://linux.do/t/3346455" target="_blank" rel="noopener">鹈鹕骑车 6.2 对比 6.3</a>、<a href="https://linux.do/t/3347957" target="_blank" rel="noopener">6.3 Astra 额度根本用不完</a></p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="card-title">羊毛与补贴</span>
+<span class="card-count">227 条</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">规模和上期持平，形态变了：从送额度变成送账号、送 IP、送服务器。</p>
+</summary>
+<div class="card-body">
+<p>规模和上期持平，形态变了：从送额度变成送账号、送 IP、送服务器。满 token 的 MUSE 账号（300 亿 token）被拿来抽奖，63 国静态 IP 订阅一次发 800 份，双十二服务器每 5 楼送一台。</p>
+<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3340267" target="_blank" rel="noopener">送 200 个谷歌邮箱</a>、<a href="https://linux.do/t/3342145" target="_blank" rel="noopener">白嫖 1 年免费 xyz 域名</a>、<a href="https://linux.do/t/3344210" target="_blank" rel="noopener">位知公益站第五批邀请码</a></p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="card-title">账号与风控</span>
+<span class="card-count">201 条</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">注册与封禁同时收紧。</p>
+</summary>
+<div class="card-body">
+<p>注册与封禁同时收紧。CLAUDE max20 被封到第六个的人决定肉身出海，买了四台 mac mini 准备去东京部署；另一边 Telegram 的 86 手机号已经彻底不能注册。</p>
+<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3354174" target="_blank" rel="noopener">86 手机号彻底不能注册 Telegram</a>、<a href="https://linux.do/t/3347688" target="_blank" rel="noopener">Muse 自助协议注册</a>、<a href="https://linux.do/t/3349692" target="_blank" rel="noopener">muse 注册机无需 gmail</a></p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="card-title">开发与工具</span>
+<span class="card-count">119 条</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">自建梯子和线路优化占了一半，另一半是买 mac 之后水一个 apple 标这类半技术半展示的帖子。</p>
+</summary>
+<div class="card-body">
+<p>自建梯子和线路优化占了一半，另一半是买 mac 之后水一个 apple 标这类半技术半展示的帖子。</p>
+<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3349507" target="_blank" rel="noopener">第一次自建梯子延迟高</a>、<a href="https://linux.do/t/3356560" target="_blank" rel="noopener">自建 VPN 线路优化求助</a>、<a href="https://linux.do/t/3341846" target="_blank" rel="noopener">企业 git 管理方案</a></p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="card-title">本地部署与硬件</span>
+<span class="card-count">64 条</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">两条线：一条是价格，腾讯云 199 元三年、1TB 固态大跳水、2TB PCIe5.0 卖到 2459；一条是损耗，Antigravity 被发现高频重写日志，可能加速固态磨损。</p>
+</summary>
+<div class="card-body">
+<p>两条线：一条是价格，腾讯云 199 元三年、1TB 固态大跳水、2TB PCIe5.0 卖到 2459；一条是损耗，Antigravity 被发现高频重写日志，可能加速固态磨损。</p>
+<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3351515" target="_blank" rel="noopener">1tb 固态大跳水</a>、<a href="https://linux.do/t/3351966" target="_blank" rel="noopener">百度漏洞报告曝光 6144 张 B300</a>、<a href="https://linux.do/t/3343749" target="_blank" rel="noopener">腾讯云 199 元三年</a></p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="card-title">职场与生活</span>
+<span class="card-count">100 条</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">情绪浓度最高的一类，而且这期明显变多（每小时 0.08 涨到 0.12 条）。</p>
+</summary>
+<div class="card-body">
+<p>情绪浓度最高的一类，而且这期明显变多（每小时 0.08 涨到 0.12 条）。结婚、彩礼、工资规划、单休 7.5k 要不要回去，全在这三天里。</p>
+<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3341036" target="_blank" rel="noopener">祝蓝芷怡生日快乐</a>、<a href="https://linux.do/t/3356460" target="_blank" rel="noopener">各位，吾要结婚啦</a>、<a href="https://linux.do/t/3356667" target="_blank" rel="noopener">跟对象商量婚后的工资规划</a></p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="card-title">站务与社区</span>
+<span class="card-count">80 条</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">抽奖机制本身成了话题：每周五固定抽 Premium 名额，一次上千回复，社区点数被大量消耗。</p>
+</summary>
+<div class="card-body">
+<p>抽奖机制本身成了话题：每周五固定抽 Premium 名额，一次上千回复，社区点数被大量消耗。有人开始讨论这种烧积分的活动还能持续多久。</p>
+<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3347258" target="_blank" rel="noopener">论坛已经出现两家鼎立狂欢</a>、<a href="https://linux.do/t/3345708" target="_blank" rel="noopener">大半夜逛论坛发现自己飞升三级</a>、<a href="https://linux.do/t/3351393" target="_blank" rel="noopener">5 个 310 亿 token 的 muse 账号抽奖</a></p>
+</div>
+</details>
+</section>
+
+<section id="models">
+<div class="sec-head"><span class="sec-num">02</span><h2>模型与工具动向</h2></div>
+<article class="plain">
+<h3>GPT-6.3 Astra 上线，主打听话</h3>
+<p>12-12 凌晨推送到 Codex。社区评价集中在三点：降低了 6.2 过度的防御性、严谨性和审美都提升、额度比 6.2 耐用。有人跑游戏项目，41 分钟完成，8 轮迭代只用了 10x 周限额的 12%。 <a href="https://linux.do/t/3346325" target="_blank" rel="noopener">原帖</a></p>
+<p class="plain-tip">上线第二天就出现开始降智的讨论，新模型的稳定期通常只有几天，重要任务别卡窗口。</p>
+</article>
+<article class="plain">
+<h3>降智检测方法：看它路由到哪个模型</h3>
+<p>有人发现 6.3 新增的 persistent 思考强度会向服务端传 reasoning.effort = disabled，用这个参数能判断账号是否被降智。结论是被降智的账号，所有 codex 模型都会统一路由到 gpt-5.6-luna，不是网传的 4o。方法发布次日被 OpenAI 修复。 <a href="https://linux.do/t/3354468" target="_blank" rel="noopener">原帖</a></p>
+<p class="plain-tip">这类检测方法生命周期都很短，看到就当天测，隔天基本失效。</p>
+</article>
+<article class="plain">
+<h3>MUSE 满 token 账号开始流通</h3>
+<p>300 亿 token 的 MUSE 账号被拿来抽奖，同时出现自助协议注册、注册机无需 gmail 的帖子。这个产品的账号供给已经形成灰产链条，能注册和能长期用是两件事。 <a href="https://linux.do/t/3354239" target="_blank" rel="noopener">原帖</a></p>
+<p class="plain-tip">账号来源不明的，别在上面放长期数据。</p>
+</article>
+<article class="plain">
+<h3>Gemini 土区一折，99 美元一年</h3>
+<p>iOS 端土区账号能看到一折促销，另有 99 美元一年档。作者两个小号都有资格，大号在土区没有优惠，转到美区反而出现一折。 <a href="https://linux.do/t/3345369" target="_blank" rel="noopener">原帖</a></p>
+<p class="plain-tip">需要土区 Apple ID 和礼品卡，切换区域有封号风险。</p>
+</article>
+<article class="plain">
+<h3>腾讯云 199 元三年，1TB 固态大跳水</h3>
+<p>双十二的硬件侧：腾讯云 199 元三年（50G SSD、400G 流量、5M 带宽），以及 2TB PCIe5.0 TLC 卖到 2459。同时有人提醒 Antigravity 高频重写日志可能加速固态磨损。 <a href="https://linux.do/t/3343749" target="_blank" rel="noopener">原帖</a></p>
+<p class="plain-tip">低价云主机的续费价通常和首单价不同，买之前看清楚。</p>
+</article>
+</section>
+
+<section id="earn">
+<div class="sec-head"><span class="sec-num">03</span><h2>能领 / 能装 / 能省</h2></div>
+<p class="sec-note">能领是这三天还开放的口子，能装是值得本地跑起来的东西，能省是这三天里明确降价的支出。</p>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>门槛</th><th>成本</th><th>状态</th><th>备注</th></tr></thead><tbody>
+<tr><td class="cell-name"><a href="https://linux.do/t/3355278" target="_blank" rel="noopener">800 份联合国订阅</a></td><td>蹲点抢</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">12-15 开抢</span></td><td class="cell-dim">63 国加 2 地区静态 IP，含 6 条原生线路</td></tr>
+<tr><td class="cell-name"><a href="https://linux.do/t/3354091" target="_blank" rel="noopener">OneKey 谷歌学生认证</a></td><td>学生身份</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">可办</span></td><td class="cell-dim">普通征集先到先得，另有抽签征集</td></tr>
+<tr><td class="cell-name"><a href="https://linux.do/t/3353826" target="_blank" rel="noopener">keyruo 公益站 100 额度</a></td><td>Linux.do 登录</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">可领</span></td><td class="cell-dim">站内一键注册直接到账，不用邮箱验证</td></tr>
+<tr><td class="cell-name"><a href="https://linux.do/t/3340830" target="_blank" rel="noopener">66API 送 10 元额度</a></td><td>注册后留言编号</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">可领</span></td><td class="cell-dim">同一账号只送一次，之前领过的不重复</td></tr>
+<tr><td class="cell-name"><a href="https://linux.do/t/3343749" target="_blank" rel="noopener">腾讯云 199 元三年</a></td><td>新用户</td><td class="cell-num">199 元</td><td class="cell-num"><span class="pill">秒杀</span></td><td class="cell-dim">50G SSD 加 400G 流量，5M 带宽</td></tr>
+<tr><td class="cell-name"><a href="https://linux.do/t/3346131" target="_blank" rel="noopener">Netcup EOS 邀请码</a></td><td>回复抽奖</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">已结束</span></td><td class="cell-dim">20 核 64G 上限，单台最高 16 核</td></tr>
+<tr><td class="cell-name"><a href="https://linux.do/t/3340267" target="_blank" rel="noopener">送 200 个谷歌邮箱</a></td><td>CDK 抢</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">已结束</span></td><td class="cell-dim">建议手机登录，自行解决风控</td></tr>
+<tr><td class="cell-name"><a href="https://linux.do/t/3354239" target="_blank" rel="noopener">MUSE 满 token 账号</a></td><td>回复抽奖</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">12-14 截止</span></td><td class="cell-dim">300 亿 token，抽 3 人</td></tr>
+</tbody></table></div>
+<div style="height:32px"></div>
+<div class="sec-head"><span class="sec-num">3.1</span><h2 style="font-size:18px;line-height:28px">能装</h2></div>
+<ul class="stack">
+<li><strong><a href="https://linux.do/t/3345508" target="_blank" rel="noopener">无审查版 Qwen4-35B 本地部署</a></strong><span>社区魔改版，无限 token、无审核，作者已在本机跑通。</span></li>
+<li><strong><a href="https://linux.do/t/3351212" target="_blank" rel="noopener">Nekokolp2 跨平台 eSIM 管理</a></strong><span>可激活 9 大平台的小白卡，一个 App 管多张 eSIM。</span></li>
+<li><strong><a href="https://linux.do/t/3351022" target="_blank" rel="noopener">magpie 脱敏工具</a></strong><span>配合 hub 的 0.01 倍率通道使用，做请求脱敏。</span></li>
+</ul>
+<div style="height:32px"></div>
+<div class="sec-head"><span class="sec-num">3.2</span><h2 style="font-size:18px;line-height:28px">能省</h2></div>
+<ul class="stack">
+<li><strong><a href="https://linux.do/t/3351515" target="_blank" rel="noopener">1TB / 2TB 固态大跳水</a></strong><span>2TB PCIe5.0 TLC 卖到 2459，一线大厂；同期 1TB 也在降。</span></li>
+<li><strong><a href="https://linux.do/t/3345369" target="_blank" rel="noopener">Gemini 土区一折加 99 美元一年</a></strong><span>需要土区 Apple ID，礼品卡付款，不用绑卡。</span></li>
+<li><strong><a href="https://linux.do/t/3340360" target="_blank" rel="noopener">股票 ETF 万 0.5 免 5 开户</a></strong><span>券商返佣帖，附 6 家券商的费率对比，开户和推荐都有红包。</span></li>
+<li><strong><a href="https://linux.do/t/3345051" target="_blank" rel="noopener">2027 贺岁纪念币 12-22 预约</a></strong><span>等脚本的人已经排好队，预约日比抢购日更重要。</span></li>
+</ul>
+</section>
+
+<section id="hot">
+<div class="sec-head"><span class="sec-num">04</span><h2>这三天最该看的</h2></div>
+<p class="sec-note">点开看每帖的实质内容与风险。</p>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="rank">01</span>
+<span class="card-title">从支持到反对——为什么开放权重 AI 必须受到限制</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">925 个赞，三天里最有分量的观点帖。</p>
+</summary>
+<div class="card-body">
+<p class="lead-p"><span class="label">说了什么</span>作者半年前坚定支持开放权重模型，最近转向反对。转折点是开了家微型互联网公司，网站每天被探测和恶意请求覆盖，甚至被成功入侵一次，损失几千元。从攻击记录看，他判断是 AI 完成的——不是普通自动化脚本，而是有策略有规划、速度和强度远高于人类。</p>
+<ul><li>他不是从 AI 危险的抽象立场出发，是从自己的损失出发</li><li>同期贴了 WIRED 的报道：六国政府签证与边境系统存在漏洞，部分可越权审批签证</li><li>评论区争议集中在限制权重和限制能力是两件事</li></ul>
+<p class="callout"><span class="label">注意</span>这是观点不是结论；开放权重的收益和风险都真实存在，别拿它当站队依据。</p>
+<p class="card-source"><a href="https://linux.do/t/3350449" target="_blank" rel="noopener">打开原帖</a></p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="rank">02</span>
+<span class="card-title">我已掌握 gpt-image 公式化出图的方法</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">10089 次浏览，三天里浏览最高的技术帖。</p>
+</summary>
+<div class="card-body">
+<p class="lead-p"><span class="label">说了什么</span>作者发现风格色卡加主体动作的组合比找提示词模板更有效，于是在自己的画布工具里加了风格库。公式是：主体正在进行的瞬间加风格色卡。他给了完整示例——新海诚风格配一组精确到十六进制的色卡（主色 #7CB6E8、暗部 #1B2752、高光 #F6D98D），21:9 画幅连抽 10 张。</p>
+<ul><li>关键不是形容词堆叠，是把风格拆成可复用的色值</li><li>色卡包含主色、辅助色、暗部、高光、肤色、环境反射、点缀七类</li><li>同一套色卡换主体动作就能批量出图</li></ul>
+<p class="callout"><span class="label">注意</span>色卡法是稳定风格的手段，不解决构图和叙事；连抽 10 张仍然要靠挑。</p>
+<p class="card-source"><a href="https://linux.do/t/3350152" target="_blank" rel="noopener">打开原帖</a></p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="rank">03</span>
+<span class="card-title">6.3 Astra 初体验：有点震惊瘫坐了</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">9599 次浏览，新模型的第一手评价。</p>
+</summary>
+<div class="card-body">
+<p class="lead-p"><span class="label">说了什么</span>省流版结论——降低了 6.2 过于离谱的防御性，增强了严谨性和审美，既能听懂人话也能说人话了。作者用鹈鹕骑车做基准测试，让模型用 Canvas 2D 画胶片质感的动画，要求包含高山、平原、峡谷、草地和雨雪冰雹龙卷风，且人与车要和天气有交互、下雨要有倒影。</p>
+<ul><li>6.2 的问题是过度防御，回答正确但不肯干活</li><li>6.3 在审美上提升明显，鹈鹕测试的画面层次和叙事感都更强</li><li>发布即重置额度，所以当天是速蹬窗口</li></ul>
+<p class="callout"><span class="label">注意</span>新模型上线首日通常最稳，之后进入灰度波动期。</p>
+<p class="card-source"><a href="https://linux.do/t/3346325" target="_blank" rel="noopener">打开原帖</a></p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="rank">04</span>
+<span class="card-title">【49周】周五了来点轻松的，抽个 Premium 名额</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">1270 回复，三天里回复最多的帖子。</p>
+</summary>
+<div class="card-body">
+<p class="lead-p"><span class="label">说了什么</span>社区每周五固定抽一个 Premium 名额，回复即可参与，自动扣 24 社区点数。管理层的说法是上次抽奖又是上千回复，燃烧了不少社区积分，非常好，我们决定每周烧一下。</p>
+<ul><li>这是社区积分的回收机制，不是单纯发福利</li><li>回复即扣点数，参与本身有成本</li><li>每周固定，节奏比奖品更重要</li></ul>
+<p class="callout"><span class="label">注意</span>抽奖帖的回复数不代表内容质量，别拿它当热度指标。</p>
+<p class="card-source"><a href="https://linux.do/t/3341499" target="_blank" rel="noopener">打开原帖</a></p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="rank">05</span>
+<span class="card-title">准备启动 CLAUDE 日不落计划（4 台 mac mini，元旦去日本）</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">被封六个号之后的极端方案。</p>
+</summary>
+<div class="card-body">
+<p class="lead-p"><span class="label">说了什么</span>作者在第六个 Claude max20 账号被封后决定肉身成圣，元旦启程去东京（自购公寓），带三台 mac mini m4 做本地部署，计划用 Tailscale 或 Cloudflare 隧道从国内 SSH 过去使用。</p>
+<ul><li>这是账号风控把人逼到物理迁移的极端案例</li><li>成本门票：机票、公寓、四台 mac mini，远超订阅费</li><li>技术上可行，法律和合规上需要自行评估</li></ul>
+<p class="callout"><span class="label">注意</span>跨境部署涉及当地网络与税务规则，不是纯技术问题；多数人算不过来这笔账。</p>
+<p class="card-source"><a href="https://linux.do/t/3342509" target="_blank" rel="noopener">打开原帖</a></p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="rank">06</span>
+<span class="card-title">公司就我一个技术，单休 7.5k，领导邀我年后回来，该去吗</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">职场类的典型样本。</p>
+</summary>
+<div class="card-body">
+<p class="lead-p"><span class="label">说了什么</span>作者今年 4 月入职，整个技术岗只有他一个，网站和业务工具都从零搭起，类似 FDE。一直单休，到手 7.5k。本月初提离职，领导提出 1 月先兼职维护（给原来工资一半），同时希望他年后回来全职。</p>
+<ul><li>核心矛盾不是钱，是单休，换任何方案都没解决</li><li>兼职维护的定价（半薪）意味着公司认可这部分工作量</li><li>评论区多数建议：先接兼职，别答应全职回去</li></ul>
+<p class="callout"><span class="label">注意</span>一个人撑起全部技术栈的公司，离开后维护成本会反噬到自己身上，交接要写清楚。</p>
+<p class="card-source"><a href="https://linux.do/t/3343599" target="_blank" rel="noopener">打开原帖</a></p>
+</div>
+</details>
+</section>
+
+<section id="know">
+<div class="sec-head"><span class="sec-num">05</span><h2>AI 与模型知识</h2></div>
+<p class="sec-note">这三天新增的 3 条，其余收进 <a href="linux.do-AI知识库.md">AI 知识库</a>。</p>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="rank">01</span>
+<span class="card-title">降智不是能力下降，是请求被改写</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">同一条提示词，不同账号拿到的结果不一样，原因通常不在模型，在路由。</p>
+</summary>
+<div class="card-body">
+<p class="lead-p"><span class="label">原理</span>服务端对账号做风控时，会把请求里的模型标识替换成低配模型，或者把推理强度参数改成 disabled。被降智的账号，所有 codex 模型都会被统一路由到同一个低配模型上，所以换成更贵的模型也没用。检测方法是找一个只有新模型才支持的参数（例如 persistent 思考强度），看服务端是否真的按这个参数处理。</p>
+<p class="lead-p"><span class="label">今天站内</span><a href="https://linux.do/t/3354468" target="_blank" rel="noopener">降智检测方法（已被修复）</a>、<a href="https://linux.do/t/3351022" target="_blank" rel="noopener">hub 0.01 倍率随机降智</a></p>
+<p class="callout"><span class="label">怎么用</span>怀疑被降智时，先换账号对比同一提示词，再查参数是否生效；不要靠感觉变笨了下结论。</p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="rank">02</span>
+<span class="card-title">出图稳定性的关键是把风格拆成色值</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">形容词描述风格，色值锁定风格。</p>
+</summary>
+<div class="card-body">
+<p class="lead-p"><span class="label">原理</span>模型对颜色的响应比形容词稳定得多。赛博朋克在不同次生成里可能是紫、可能是青，但 #792F30 加 #101316 每次都接近。把风格拆成主色、辅助色、暗部、高光、肤色、环境反射、点缀七类色值，配合主体正在进行的瞬间这一句动作描述，就能复现同一套视觉。</p>
+<p class="lead-p"><span class="label">今天站内</span><a href="https://linux.do/t/3350152" target="_blank" rel="noopener">gpt-image 公式化出图</a>、<a href="https://linux.do/t/3345888" target="_blank" rel="noopener">暗红机甲色卡示例</a></p>
+<p class="callout"><span class="label">怎么用</span>先定色卡再定主体，别反过来；换主体不换色卡就是同系列，换色卡不换主体就是同构图的不同风格。</p>
+</div>
+</details>
+<details class="card reveal">
+<summary class="card-head">
+<div class="head-row">
+<span class="rank">03</span>
+<span class="card-title">无限额度账号的真实边界</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+</div>
+<p class="card-brief">满 token 账号、0.01 倍率通道、号池混用，三种无限对应三种不同的失效方式。</p>
+</summary>
+<div class="card-body">
+<p class="lead-p"><span class="label">原理</span>所谓满 token 账号，是账号额度池被充满，但额度有有效期，且共用同一个上游池；0.01 倍率通道是把成本压到极低，代价是号池里混入大量被风控的账号，请求会随机落到降智节点；自建号池能控制质量，但注册和维护成本落在自己身上。</p>
+<p class="lead-p"><span class="label">今天站内</span><a href="https://linux.do/t/3354239" target="_blank" rel="noopener">MUSE 满 token 账号抽奖</a>、<a href="https://linux.do/t/3351022" target="_blank" rel="noopener">hub 0.01 倍率</a>、<a href="https://linux.do/t/3353826" target="_blank" rel="noopener">自建号池加新号</a></p>
+<p class="callout"><span class="label">怎么用</span>要稳定就别用混池；要便宜就接受偶发降智；要长期就自建，但把维护时间算进成本。</p>
+</div>
+</details>
+<p class="sec-note">这三天另有两条已收进知识库：模型路由与账号等级的关系、静态 IP 订阅的国家覆盖与失效规律。</p>
+</section>
+
+<section id="trend">
+<div class="sec-head"><span class="sec-num">06</span><h2>涨的和掉的</h2></div>
+<div class="table-wrap"><table><thead><tr><th>话题</th><th>上期/小时</th><th>本期/小时</th><th>方向</th></tr></thead><tbody>
+<tr><td class="cell-name">6.3 / Astra</td><td class="cell-num">0.75</td><td class="cell-num">8.29</td><td class="cell-num">+998%</td></tr>
+<tr><td class="cell-name">固态 / 硬盘</td><td class="cell-num">0.08</td><td class="cell-num">0.14</td><td class="cell-num">+62%</td></tr>
+<tr><td class="cell-name">结婚 / 情感</td><td class="cell-num">0.08</td><td class="cell-num">0.12</td><td class="cell-num">+46%</td></tr>
+<tr><td class="cell-name">出图 / gpt-image</td><td class="cell-num">0.34</td><td class="cell-num">0.39</td><td class="cell-num">+17%</td></tr>
+<tr><td class="cell-name">Muse</td><td class="cell-num">2.98</td><td class="cell-num">2.63</td><td class="cell-num">持平</td></tr>
+<tr><td class="cell-name">降智</td><td class="cell-num">0.59</td><td class="cell-num">0.62</td><td class="cell-num">持平</td></tr>
+<tr><td class="cell-name">云服务器 / VPS</td><td class="cell-num">0.71</td><td class="cell-num">0.69</td><td class="cell-num">持平</td></tr>
+<tr><td class="cell-name">封号 / 风控</td><td class="cell-num">1.80</td><td class="cell-num">1.32</td><td class="cell-num">-27%</td></tr>
+<tr><td class="cell-name">公益站 / 中转</td><td class="cell-num">1.09</td><td class="cell-num">0.77</td><td class="cell-num">-29%</td></tr>
+<tr><td class="cell-name">抽奖 / 送福利</td><td class="cell-num">4.28</td><td class="cell-num">2.80</td><td class="cell-num">-35%</td></tr>
+<tr><td class="cell-name">DSH / DeepSeek</td><td class="cell-num">1.26</td><td class="cell-num">0.69</td><td class="cell-num">-45%</td></tr>
+<tr><td class="cell-name">学生认证 / 教育</td><td class="cell-num">1.22</td><td class="cell-num">0.64</td><td class="cell-num">-48%</td></tr>
+<tr><td class="cell-name">Kiro</td><td class="cell-num">0.38</td><td class="cell-num">0.03</td><td class="cell-num">-93%</td></tr>
+</tbody></table></div>
+<p class="sec-note" style="margin-top:16px">抽奖类的每小时密度降了三分之一，但绝对量仍然最大——三天里平均每小时 2.8 条，合计两百多条。Kiro 掉得最狠，热度已经过去，剩下的是支付被拒的求助帖。</p>
+</section>
+
+<footer>
+<p>数据源：linux.do latest.json（order=created，per_page=100）42 页 + 55 条单帖 JSON，抓取于 2026 年 12 月 14 日 11:00（北京时间）。</p>
+<p>正文覆盖 4146 条标题与 55 条首帖，热帖额外核对评论区。主题条数为标题关键词粗分类，一帖只归一类，另有 1872 条生活闲聊未单列。</p>
+<p><a href="linux.do-AI知识库.md">AI 与模型知识库</a> · <a href="2026-12-14-linuxdo.md">Markdown 版</a></p>
+</footer>
+<nav class="tabbar" aria-label="章节导航"><div class="tabbar-inner">
+<span class="progress" id="progress" aria-hidden="true"></span>
+<a class="tab" href="#themes" data-sec="themes">主题</a>
+<a class="tab" href="#models" data-sec="models">模型</a>
+<a class="tab" href="#earn" data-sec="earn">能领</a>
+<a class="tab" href="#hot" data-sec="hot">热帖</a>
+<a class="tab" href="#know" data-sec="know">知识</a>
+<a class="tab" href="#trend" data-sec="trend">涨跌</a>
+<span class="tab-sep" aria-hidden="true"></span>
+<span class="theme-group">
+<label class="theme-dot" for="th-light" title="浅色" aria-label="浅色主题"></label>
+<label class="theme-dot" for="th-dark" title="深色" aria-label="深色主题"></label>
+<label class="theme-dot" for="th-sepia" title="护眼" aria-label="护眼主题"></label>
+</span>
+</div></nav>
+</main>
+<script>
+window.addEventListener("error", function () { document.documentElement.classList.remove("js"); });
+document.documentElement.classList.add("js");
+(function () {
+  var els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("in", "settled"); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        entry.target.addEventListener("transitionend", function () { entry.target.classList.add("settled"); }, { once: true });
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (el) { io.observe(el); });
+})();
+(function () {
+  var KEY = "ld-theme";
+  var ids = { light: "th-light", dark: "th-dark", sepia: "th-sepia" };
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var initial = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  var start = document.getElementById(ids[initial] || ids.light);
+  if (start) start.checked = true;
+  function bindTheme(k) {
+    var r = document.getElementById(ids[k]);
+    if (!r) return;
+    r.addEventListener("change", function () { if (r.checked) { try { localStorage.setItem(KEY, k); } catch (e) {} } });
+  }
+  bindTheme("light"); bindTheme("dark"); bindTheme("sepia");
+  var bar = document.getElementById("progress");
+  var secs = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab[data-sec]"));
+  function setActive(id) { tabs.forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-sec") === id); }); }
+  if (secs.length) setActive(secs[0].id);
+  if (secs.length && "IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    secs.forEach(function (sec) { spy.observe(sec); });
+  }
+  var ticking = false;
+  function updateProgress() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (bar) bar.style.transform = "scaleX(" + ratio + ")";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(updateProgress); }
+  }, { passive: true });
+  var barEl = document.querySelector(".tabbar");
+  function checkBar() {
+    if (!barEl) return;
+    var r = barEl.getBoundingClientRect();
+    var broken = r.height === 0 || r.top < 0 || r.top > window.innerHeight - 8;
+    document.documentElement.classList.toggle("bar-broken", broken);
+    barEl.style.top = broken ? (window.scrollY + window.innerHeight - Math.max(r.height, 62)) + "px" : "";
+  }
+  window.addEventListener("scroll", checkBar, { passive: true });
+  window.addEventListener("resize", checkBar);
+  setTimeout(checkBar, 500);
+  updateProgress();
+})();
+</script>
+</div>
+</body>
+</html>

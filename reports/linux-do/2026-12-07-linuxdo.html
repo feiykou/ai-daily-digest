@@ -1,0 +1,237 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linux DO 历史日报 · 2026-12-07</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+
+body{max-width:870px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif}a{overflow-wrap:anywhere}table{display:block;overflow-x:auto;max-width:100%}pre{overflow:auto}h2{scroll-margin-top:1rem}</style></head><body><p>历史归档：按原 Markdown 转换，未补写或改造原内容。</p><section id="linux.do-24-小时帖子总结2026-12-06-1030-12-07-1030" class="level1">
+<h1>linux.do 24 小时帖子总结（2026-12-06 10:30 → 12-07 10:30）</h1>
+<blockquote>
+<p>数据来源：linux.do 公开列表与主题页（Discourse JSON），抓取时间 2026-12-07 10:33（UTC+8）。 样本：该 24 小时内<strong>新发布主题 859 个</strong>（另扫描 870 条，剔除 11 条时间窗外）。文中链接均为原帖，标题保留原样。</p>
+</blockquote>
+<hr />
+<section id="一先看结论" class="level2">
+<h2>一、先看结论</h2>
+<ol type="1">
+<li><strong>AI 账号经济占了一半的版面</strong>。按标题/标签粗分，约 400+ 篇（≈47%）与「AI 订阅、额度、封号、反代、学生认证」直接相关，「人工智能」标签出现 331 次。</li>
+<li><strong>谷歌系（Gemini / Antigravity）是绝对主角</strong>，其次才是 OpenAI（GPT/Codex/Team 车）与 Claude；讨论重心从「哪家强」明显转向「哪家还能用、额度还剩多少」。</li>
+<li><strong>当天最大的两个情绪点</strong>：Antigravity/Gemini 额度重置后「感觉缩水」，以及 Google 账号的二验/扫码/学生认证卡关。相关吐槽帖回复量普遍 20–80。</li>
+<li><strong>「抽奖 + 送号 + 公益站」仍是流量核弹</strong>：Top10 热帖里有 5 条是抽奖、送 Muse 账号、送 VPS、送注册码，单帖回复动辄破百。</li>
+<li><strong>甲骨文（Oracle）免费机出现注册潮</strong>，一批「注册成功 / 二验 / 抢东京 4C24G」的实操记录回流，教程型内容重新变多。</li>
+<li><strong>本地模型开始进入日常</strong>：Qwen4-35B-A3B 在消费级显卡和 Mac 上可跑，「无审查本地推理」成为新话题。</li>
+<li><strong>论坛 2/3 的内容是生活</strong>（搞七捻三 549 篇，63.9%）：北京初雪、剪头发 50 块、胆囊结石、周一上班，构成了当天最热的人味。</li>
+<li><strong>负面提醒</strong>：破甲脚本、逆向工具、KYC 代过、券商开户推广、礼品卡/接码渠道，是当天最集中的风险区。</li>
+</ol>
+<hr />
+</section>
+<section id="二按主题分类" class="level2">
+<h2>二、按主题分类</h2>
+<section id="ai-订阅与账号风控最大议题约-250300-篇" class="level3">
+<h3>1. AI 订阅与账号风控（最大议题，约 250–300 篇）</h3>
+<p><strong>在聊什么</strong></p>
+<ul>
+<li><strong>额度与重置</strong>：Antigravity「周活跃 500 万」重置后，多人反馈额度掉得比之前快 —— <a href="https://linux.do/t/3310634">antigravity额度缩水</a>、<a href="https://linux.do/t/3314515">Gemini 绝对暗砍额度了，20X Ultra 这周刚开头就干掉 10%</a>、<a href="https://linux.do/t/3314312">重置后的 agy 额度感觉缩水率将近 50%</a>；也有人做出「日经贴模板」自嘲这类帖子每天一篇（<a href="https://linux.do/t/3311662">3311662</a>）。</li>
+<li><strong>封号与验证</strong>：反代 Gemini Ultra 号在 DSH 里用被封、Antigravity 要求二次二维码验证并「上传自拍视频」、Google 登录要手机号接码、Claude 连封三号、Claude 弹 Portal 验证用日签通过 —— <a href="https://linux.do/t/3311864">3311864</a>、<a href="https://linux.do/t/3311736">3311736</a>、<a href="https://linux.do/t/3311292">3311292</a>。</li>
+<li><strong>地区套利</strong>：土区三折、日区学生认证 720 日元/年、美区礼品卡涨价、埃及区 48Team 被 OpenAI 连续封停 —— <a href="https://linux.do/t/3310575">大胆预测 Google 土区三折的未来</a>、<a href="https://linux.do/t/3311887">720 日元日区学生 Pro 全流程</a>、<a href="https://linux.do/t/3311162">美区礼品卡价格飙升</a>、<a href="https://linux.do/t/3313619">埃及区 48Team 似乎被 OpenAI 连续击杀</a>。</li>
+<li><strong>白嫖渠道</strong>：Verizon 用户免费领 6 个月 Google AI Pro、ChatGPT Plus 免费一个月、MLH 送 Grok 会员、豆包教师认证 6 个月 —— <a href="https://linux.do/t/3313139">3313139</a>、<a href="https://linux.do/t/3312824">3312824</a>。</li>
+<li><strong>中转站与反代</strong>：有人系统总结了中转站的优缺点，也有人怀疑「中转站这种价格是怎么盈利的」；封号风险与「降智」是共同焦虑（<a href="https://linux.do/t/3310155">3310155</a>）。</li>
+</ul>
+<p><strong>观察</strong>：这一类的技术含量在下降、运营含量在上升 —— 大家关心的不是模型能力，而是<strong>支付渠道、风控规则、账号存续周期</strong>。学生认证（SheerID）相关求助帖至少十几条，成功率与地区/支付方式强相关。</p>
+</section>
+<section id="ai-编程工具与-agent-实践约-70-篇" class="level3">
+<h3>2. AI 编程工具与 Agent 实践（约 70 篇）</h3>
+<ul>
+<li><strong>组合打法代替单模型</strong>：<a href="https://linux.do/t/3310463">Gemini neon 配合 gpt 双剑合璧我已无敌</a>、<a href="https://linux.do/t/3312122">有没有人同时使用 Claude 和 Gemini 写代码的</a>；共识是「Claude 当大脑、Gemini 发散、GPT 审阅」。</li>
+<li><strong>工具选型</strong>：<a href="https://linux.do/t/3311434">每人推荐一个 skill 或者 mcp</a>（88 回复，推荐集中在 ref-to-pptx、去 AI 味等），<a href="https://linux.do/t/3312907">T3code 草台班子 有没有类似的推荐</a>（吐槽多开账号用量显示错乱），<a href="https://linux.do/t/3314180">感觉 DSH 特别费 token</a>。</li>
+<li><strong>方法论</strong>：<a href="https://linux.do/t/3313144">整理了一套 AI 写代码全链路闭环架构：Spec 基线、三层质量门禁到灰度止血</a>、<a href="https://linux.do/t/3310666">Vibe Coding 出的好东西太多，反而无从选择</a>。</li>
+<li><strong>逆向/破甲类</strong>：<a href="https://linux.do/t/3313060">关于 reverse skill 问题</a>（作者 Codeberg 账号被暂停，仓库 404）、<a href="https://linux.do/t/3314255">Agent 客户端一键破甲脚本</a>。</li>
+</ul>
+<p><strong>观察</strong>：从「用哪个模型」进入「怎么编排」。多账号、多 harness、多 agent 的调度与计量（谁扣了多少额度、上下文怎么交接）成了新的痛点。</p>
+</section>
+<section id="开发运维与自建服务约-100-篇" class="level3">
+<h3>3. 开发运维与自建服务（约 100 篇）</h3>
+<ul>
+<li><strong>甲骨文专场</strong>：<a href="https://linux.do/t/3311272">纪念一下甲骨云注册成功</a>（50 回复）、<a href="https://linux.do/t/3312404">甲骨文注册经验（附抢鸡和保活脚本）</a>、<a href="https://linux.do/t/3311894">2233 卡成功撬开龟壳</a>、<a href="https://linux.do/t/3312175">甲骨文东京这么好抢了</a>、<a href="https://linux.do/t/3311856">开甲升级后第三天 Oracle 二验</a>。</li>
+<li><strong>VPS 与网络</strong>：<a href="https://linux.do/t/3310951">半赠送一台洛杉矶 2C4G 无头 VPS</a>（96 回复）、<a href="https://linux.do/t/3313051">用甲骨文免费机搭代理卡到不能用？Hysteria2 也许能拯救你</a>、<a href="https://linux.do/t/3312807">双 ISP 住宅 IP 被检测出 VPN 是什么原理</a>、<a href="https://linux.do/t/3312240">Cloudflare 入口 + Tunnel / IPv6 双回源排障</a>。</li>
+<li><strong>开源自荐（35 篇「开源推广」）</strong>：<a href="https://linux.do/t/3312535">Pulse —— 不到 1 MB 的 Rust 原生 Windows 任务管理器</a>、<a href="https://linux.do/t/3312251">Quireloft 文档预览编辑器</a>、<a href="https://linux.do/t/3311114">FastShell Mac 工作台</a>、<a href="https://linux.do/t/3312795">Hostlet 本地多 Agent CLI 宿主</a>、<a href="https://linux.do/t/3312637">MailLite 多邮箱聚合收件箱</a>、<a href="https://linux.do/t/3314569">clash 替代品（Rust 三端）</a>、<a href="https://linux.do/t/3310771">Codex/Claude Code 跨工具交接 MCP</a>、<a href="https://linux.do/t/3310558">agy-tools 多账号管家</a>。</li>
+<li><strong>安全事件</strong>：<a href="https://linux.do/t/3312929">pnpm 12 存在 CVSS 10.0 远程代码执行漏洞</a>、<a href="https://linux.do/t/3310578">OpenSSH ssh-keygen 默认改用 ECDSA P-384</a>、<a href="https://linux.do/t/3312112">JetBrains TeamCity 关键漏洞被利用劫持构建 Agent</a>、误入钓鱼站「guihub」的教训。</li>
+</ul>
+</section>
+<section id="福利羊毛与抽奖53-篇福利帖-大量跨版抽奖" class="level3">
+<h3>4. 福利羊毛与抽奖（53 篇福利帖 + 大量跨版抽奖）</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>类型</th>
+<th>代表帖</th>
+<th>热度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>券商开户 + 抽电竞椅</td>
+<td><a href="https://linux.do/t/3314266">股票基金 ETF 万一免五，抽西昊电竞椅</a></td>
+<td>229 回复（当日第一）</td>
+</tr>
+<tr>
+<td>影视服务抽奖</td>
+<td><a href="https://linux.do/t/3310324">乐观 emby 抽十张注册码和白名单</a></td>
+<td>166 回复</td>
+</tr>
+<tr>
+<td>AI 公益站</td>
+<td><a href="https://linux.do/t/3313735">godsagent-ace 免码自助注册</a> / <a href="https://linux.do/t/3311578">抽最后 10 张码</a></td>
+<td>92 / 54 回复</td>
+</tr>
+<tr>
+<td>账号批发</td>
+<td><a href="https://linux.do/t/3313638">大半夜再送一百个 MUSE</a> / <a href="https://linux.do/t/3312955">追加 50 个 Muse</a></td>
+<td>106 / 44 回复</td>
+</tr>
+<tr>
+<td>小鸡 / VPS</td>
+<td><a href="https://linux.do/t/3310951">半赠送洛杉矶 2C4G</a> 等</td>
+<td>96 回复</td>
+</tr>
+<tr>
+<td>银行 / 运营商</td>
+<td><a href="https://linux.do/t/3313757">三大运营商积分兑换话费</a>、建行立减金、云闪付 62VIP 抽红包、广西电信送话费</td>
+<td>数十条零散帖</td>
+</tr>
+</tbody>
+</table>
+<p><strong>观察</strong>：抽奖帖的回复几乎都是「参与」「蹲」，信息密度低但社区粘性高；同时<strong>公益站/送号</strong>已经形成稳定生态（CDK 平台 cdk.linux.do 被反复引用）。</p>
+</section>
+<section id="硬件与数码消费约-6080-篇与-ai-强相关" class="level3">
+<h3>5. 硬件与数码消费（约 60–80 篇，与 AI 强相关）</h3>
+<ul>
+<li><strong>酷态科暴雷</strong>（当日第三热）：<a href="https://linux.do/t/3312366">酷态科暴雷，佬们都用什么充电头</a>，118 回复；楼主设备未烧、已退款，跟帖转向「换哪个牌子、怎么选」，并追问暴雷细节。</li>
+<li><strong>算力硬件</strong>：<a href="https://linux.do/t/3311455">是否有购买 Mac mini 的必要性</a>（53 回复，用来常驻跑 AI 任务）、[4、5 千买什么笔记本]、3060 跑 Qwen4-35B-A3B 的速度讨论、colab 抢卡扩展。</li>
+<li><strong>日常数码</strong>：红米 K60 莫名重置、<a href="https://linux.do/t/3314059">被联想电脑管家恶心吐了</a>、LCD 屏 iPhone 体验、<a href="https://linux.do/t/3312360">200 元蓝牙耳机怎么选</a>、<a href="https://linux.do/t/3314011">路由器推荐</a>、<a href="https://linux.do/t/3312470">中兴随身 WiFi 菜单栏小工具</a>。</li>
+</ul>
+</section>
+<section id="生活日常与情绪约-300-篇绝大多数零回复或纯水" class="level3">
+<h3>6. 生活日常与情绪（约 300 篇，绝大多数零回复或纯水）</h3>
+<ul>
+<li><strong>北京初雪刷屏</strong>：<a href="https://linux.do/t/3310536">雪啊，是雪啊</a>（52 回复）、<a href="https://linux.do/t/3311432">终于下雪啦</a>、<a href="https://linux.do/t/3310812">突然下起好大的雪</a>、市区初雪摄影帖。</li>
+<li><strong>生活成本与身体</strong>：<a href="https://linux.do/t/3310574">现在普通剪个头发是不是抢钱</a>（115 回复，北京 50 元剪发引发共鸣）、<a href="https://linux.do/t/3314146">胆囊结石真的很要命</a>（84 回复）、<a href="https://linux.do/t/3313837">有什么减肥的思路吗</a>（68 回复）、半夜突发胸痛、尾椎骨久坐疼。</li>
+<li><strong>职场情绪</strong>：<a href="https://linux.do/t/3313633">北京周一上班得遭老罪了</a>（115 回复）、<a href="https://linux.do/t/3313398">到底要上多久班才能平静面对周一</a>、<a href="https://linux.do/t/3314509">程序员岗位还能再撑五年</a>。</li>
+<li><strong>AI 与人的关系</strong>：<a href="https://linux.do/t/3310918">B 站已经废了，评论区空前「鱼灾」</a>（108 回复，AI 水军刷屏）、<a href="https://linux.do/t/3312828">用 gemini 搞科研太烧心了</a>（59 回复，模型编造结论）、<a href="https://linux.do/t/3312717">我还是希望 O➗ 可以赢</a>、<a href="https://linux.do/t/3313576">真诚地希望谷歌能取得 AI 竞赛的优势</a>、<a href="https://linux.do/t/3311866">电子阳痿的中年老登求游戏推荐</a>（85 回复）。</li>
+</ul>
+</section>
+<section id="职场学习与求职约-20-篇" class="level3">
+<h3>7. 职场、学习与求职（约 20 篇）</h3>
+<p><a href="https://linux.do/t/3314572">给大家看一个奇葩简历</a>（当天最新帖）、<a href="https://linux.do/t/3312414">杭州应届生求职</a>、<a href="https://linux.do/t/3312647">Java 不会算法、跳槽多，能靠英语进外企吗</a>、软件工程大三规划路线、考研经验、四级听力精听方法、<a href="https://linux.do/t/3310878">闲鱼接私活被仅退款怎么办</a>（28 回复，维权讨论）、<a href="https://linux.do/t/3314199">起诉闲鱼（后日谈）</a>。</p>
+</section>
+<section id="前沿快讯33-篇" class="level3">
+<h3>8. 前沿快讯（33 篇）</h3>
+<ul>
+<li><strong>AI 与学术</strong>：<a href="https://linux.do/t/3312248">谷歌在 GitHub 发布 Gemini4 检查数万篇已发表数学论文</a>（27 回复，当日快讯最热）。</li>
+<li><strong>监管</strong>：<a href="https://linux.do/t/3311871">公安部网安局通报 2026 年 AI 大模型监督检查，超六成企业训练数据环节存在问题</a>、<a href="https://linux.do/t/3314282">美国考虑限制 AI 密码学研究，Google/OpenAI/Anthropic 已暂停相关工作</a>、伦敦游行要求监管 AI。</li>
+<li><strong>财经</strong>：<a href="https://linux.do/t/3310344">法拉第未来收到纳斯达克退市决定</a>、<a href="https://linux.do/t/3314377">美股启动 23 小时交易</a>、OpenAI 营收增速放缓与软银信用风险、汇丰 Pulse 支持 Apple Pay。</li>
+<li><strong>奇闻</strong>：<a href="https://linux.do/t/3311479">加州新规要求大型企业 15 分钟内转真人客服</a>、<a href="https://linux.do/t/3312239">NASA 宇航员在太空跑马拉松</a>、Meta 按澳洲禁令移除 150 万青少年账号。</li>
+</ul>
+</section>
+<section id="社区运营与互助零散但值得记" class="level3">
+<h3>9. 社区运营与互助（零散但值得记）</h3>
+<p><a href="https://linux.do/t/3311080">L 站登录异常</a>、<a href="https://linux.do/t/3310394">评分站 502</a>、<a href="https://linux.do/t/3311128">在本站推广商品被举报</a>、<a href="https://linux.do/t/3310316">终于飞升 3 级</a>、新人该看什么才能升级、访问 L 站与 DoH、Firefox 下访问需刷新。</p>
+<hr />
+</section>
+</section>
+<section id="三当日热帖-top-12按回复量" class="level2">
+<h2>三、当日热帖 Top 12（按回复量）</h2>
+<ol type="1">
+<li><strong><a href="https://linux.do/t/3314266">股票基金 ETF 万一免五，抽西昊电竞椅</a></strong> — 229 回复。券商低佣开户 + 抽奖二合一，规则写明「每人限一次、官方抽奖工具」。</li>
+<li><strong><a href="https://linux.do/t/3310324">乐观 emby 抽十张注册码和白名单</a></strong> — 166 回复。影视服务方与论坛联动的抽奖，回帖格式被明确要求。</li>
+<li><strong><a href="https://linux.do/t/3312366">酷态科暴雷，佬们都用什么充电头</a></strong> — 118 回复。楼主设备未受损并已退款，讨论转向替代品牌与安全使用。</li>
+<li><strong><a href="https://linux.do/t/3313633">北京周一上班得遭老罪了</a></strong> — 115 回复。周日大雪变周一冰面，跟帖全是摔车、迟到、地铁挤。</li>
+<li><strong><a href="https://linux.do/t/3310574">现在普通剪个头发是不是抢钱</a></strong> — 115 回复。北京小店 50 元的吐槽，衍生出「小区夫妻店 30 元」的省钱经验。</li>
+<li><strong><a href="https://linux.do/t/3310918">B 站已经废了，评论区鱼灾</a></strong> — 108 回复。一个真人评论下 12 页复制粘贴，讨论 AI 水军治理与「领养/担保」式的平台责任设计。</li>
+<li><strong><a href="https://linux.do/t/3313638">大半夜再送一百个 MUSE</a></strong> — 106 回复。11 个链接 + 89 个邮箱密码 2FA 账号，楼主说明「部分密码可能被改，看运气」。</li>
+<li><strong><a href="https://linux.do/t/3312442">Gemini Ultra 号 Magpie 反代出来在 DSH 用被封了</a></strong> — 100 回复。楼主睡一觉起来号被封、已申诉；跟帖给出「生图被封后发邮件 1 天解封」的经验。</li>
+<li><strong><a href="https://linux.do/t/3310951">半赠送一台洛杉矶 2C4G 无头 VPS</a></strong> — 96 回复。楼主薅到 Oracle 顶配后转赠旧机，只给 root SSH key。</li>
+<li><strong><a href="https://linux.do/t/3313735">godsagent-ace 公益站免码自助注册</a></strong> — 92 回复。被指「抠门」后改为动态免码 + 一周无使用即禁号。</li>
+<li><strong><a href="https://linux.do/t/3310982">想看看你们 muse 的形象</a></strong> — 90 回复。Muse 形象/提示词晒图帖，社区玩梗属性拉满。</li>
+<li><strong><a href="https://linux.do/t/3311434">每人推荐一个 skill 或者 mcp</a></strong> — 88 回复。当日最有实用价值的工具清单帖之一。</li>
+</ol>
+<hr />
+</section>
+<section id="四可直接用的信息速查" class="level2">
+<h2>四、可直接用的信息速查</h2>
+<p><strong>能领的</strong> - Verizon 用户：Google AI Pro 免费 6 个月（<a href="https://linux.do/t/3313139">3313139</a>） - ChatGPT Plus 免费一个月活动（<a href="https://linux.do/t/3312824">3312824</a>） - MLH：Grok 会员一个月（<a href="https://linux.do/t/3313539">3313539</a>）、豆包教师认证 6 个月（<a href="https://linux.do/t/3314483">3314483</a>） - 日区学生认证 720 日元/年 Pro 的全流程记录（<a href="https://linux.do/t/3311887">3311887</a>，已注明「已无」） - 运营商积分兑换话费方法（<a href="https://linux.do/t/3313757">3313757</a>）、建行/工行/云闪付立减金若干</p>
+<p><strong>能装的</strong> - Pulse（Rust Windows 任务管理器，&lt;1MB）、Quireloft（文档预览）、FastShell（Mac 工作台）、Hostlet（Agent CLI 宿主）、MailLite（多邮箱收件箱）、agy-tools（Antigravity 多账号切换）、Codex↔︎Claude Code 交接 MCP</p>
+<p><strong>能省的</strong> - 甲骨文免费机：注册、抢东京 4C24G、保活脚本一整套（<a href="https://linux.do/t/3312404">3312404</a>） - 机场选择讨论：不限时套餐机场，专门给 AI 用（<a href="https://linux.do/t/3311806">3311806</a>）</p>
+<hr />
+</section>
+<section id="五风险与坑当天被反复提到" class="level2">
+<h2>五、风险与坑（当天被反复提到）</h2>
+<ol type="1">
+<li><strong>反代 / 破甲 / 逆向</strong>：多位用户因反代 Gemini、破甲、逆向被封号；reverse skill 作者仓库因平台封禁 404。这类工具「能用」与「能用多久」是两件事。</li>
+<li><strong>KYC 与代认证</strong>：用他人证件过 KYC、代过学生认证，属于账号封禁与合规双重风险；当天大量「护照过 1 验、充值后二验」的帖子本质是在试探风控边界。</li>
+<li><strong>礼品卡 / 接码 / 虚拟卡</strong>：美区礼品卡涨价、土区/埃及区账号批量掉、GiffGaff 大面积封杀 —— 资金链一旦断，损失不可追。</li>
+<li><strong>推广合规</strong>：有用户因在站内推广自有商品被举报；抽奖帖、券商开户帖都需遵守社区推广标签与规则。</li>
+<li><strong>钓鱼与冒充</strong>：有人把 GitHub 拼成「guihub」误入钓鱼站；同名站、仿冒站需自行核对域名。</li>
+<li><strong>法律边界</strong>：游戏自动化脚本、破解他人 WiFi、律师函事件（<a href="https://linux.do/t/3313336">3313336</a>、<a href="https://linux.do/t/3312039">3312039</a>）在当天多次出现，社区态度明显趋于谨慎。</li>
+</ol>
+<hr />
+</section>
+<section id="六三个趋势判断" class="level2">
+<h2>六、三个趋势判断</h2>
+<ol type="1">
+<li><strong>从「薅」到「运维」</strong>：早期是抢免费额度，现在是管理一堆账号的存活、额度、验证码。工具需求（多账号管理、额度监控、自动换号）因此爆发。</li>
+<li><strong>谷歌成为事实上的「默认平台」，也因此成为最大抱怨对象</strong>：重置、降智、二验、地区限制，每条规则变化都会在 24 小时内产出几十条帖子。</li>
+<li><strong>技术社区与树洞的边界继续模糊</strong>：63.9% 的帖子在「搞七捻三」，但高回复帖往往是「技术 + 生活」混合体（剪头发、下雪、结石、周一），这也是 linux.do 区别于纯技术论坛的地方。</li>
+</ol>
+<hr />
+</section>
+<section id="附录方法与口径" class="level2">
+<h2>附录：方法与口径</h2>
+<ul>
+<li>抓取路径：/latest.json?order=created 逐页翻至 24 小时边界（29 页，870 条），再取 /categories.json 映射板块名。</li>
+<li>内容抽样：按「回复数 + 浏览 + 点赞」排序取前 261 个主题的 /t/{id}.json，抽取首帖正文（去 HTML）与前两条回复，用于热帖摘要；其余以标题、标签、板块、互动数据归纳。</li>
+<li>口径说明：时间为服务器 UTC 转换为北京时间；「回复数」= 帖子数 − 1；主题分类允许交叉（一篇帖子可能同时属于「福利」和「AI」），故各主题数量不做加总。</li>
+<li>原始数据保存在 .ld-dump/（topics.json / top50.json / titles.txt / stats.json），可复核。</li>
+<li>站内黑话对照：反重力 / agy = Antigravity，哈基米 / 咕咕嘎嘎 = Gemini，O➗ = OpenAI，小豆 / dot = 豆包系产品，Muse = 当天高频出现的新 AI 客户端（送号与吐槽并存），纯水 = 闲聊帖。</li>
+</ul>
+</section>
+</section>
+</body></html>
