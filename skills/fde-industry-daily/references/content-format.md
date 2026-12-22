@@ -58,7 +58,7 @@
 
 ## 渲染
 ```sh
-python3 scripts/render.py /path/to/issue.json /path/to/FDE-行业日报-YYYY-MM-DD.html
+python3 scripts/render.py /path/to/issue.json /path/to/YYYY-MM-DD-fde.html
 ```
 
-脚本只读 JSON 及模板；默认拒绝覆盖已有文件。若用户明确授权改原版可用 `--overwrite`。若某些栏目无可靠材料，为该栏目传空数组并在 notes 内解释，不把未知事实伪装成新闻。生成前应完成信息核验，脚本只检查结构（不保证原始网页真实或仍可访问）。
+脚本只读 JSON 及模板；默认拒绝覆盖已有文件。个人日报仓库使用其归档脚本将最终 HTML 保存至 `reports/fde/YYYY-MM-DD-fde.html` 并更新索引。若用户明确授权改原版可用 `--overwrite`。若某些栏目无可靠材料，为该栏目传空数组并在 notes 内解释，不把未知事实伪装成新闻。生成前应完成信息核验，脚本只检查结构（不保证原始网页真实或仍可访问）。

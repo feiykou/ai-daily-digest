@@ -1,4 +1,4 @@
 interface:
   display_name: "FDE 行业日报"
   short_description: "多源行业资讯、企业交付案例、国内外招聘薪资与面试练习"
-  default_prompt: "使用 $fde-industry-daily 生成今天的 FDE 行业日报。"
+  default_prompt: "使用 $fde-industry-daily 生成今天的 FDE 行业日报，输出 YYYY-MM-DD-fde.html 并按配置归档。"
