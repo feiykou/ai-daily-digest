@@ -1,750 +1,169 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>linux.do 社区日报 · 2026 年 12 月 17 日</title>
-<meta name="description" content="linux.do 2026 年 12 月 17 日的 1390 条新主题日报：模型动向、社区现场、行动提示、热帖、AI 知识与涨跌。">
-<meta property="og:title" content="linux.do 社区日报 · 2026 年 12 月 17 日">
-<meta property="og:description" content="1390 条新主题，平台迁移、截图隐私与绩效收入。">
-<meta property="og:type" content="article">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23c2410c%22/%3E%3C/svg%3E">
-<style>
-/* kicker + chips + numbered cards */
-.kicker { display: flex; align-items: center; justify-content: space-between; margin: 0 0 26px; }
-.pill-kicker { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; line-height: 18px; font-weight: 600; }
-.kicker-date { font-size: 13px; line-height: 18px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.hero-rule { width: 44px; height: 3px; background: var(--accent); border-radius: 2px; margin: 0 0 20px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 28px; }
-.chip { padding: 6px 12px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); font-size: 13px; line-height: 18px; border: 1px solid var(--line); }
-.numrow { display: grid; gap: 12px; margin: 0 0 20px; }
-.numcard { display: flex; gap: 14px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
-.numcard .num { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
-.numcard strong { display: block; font-size: 16px; line-height: 24px; margin: 0 0 4px; }
-.numcard p { margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-2); }
-.hero-meta { font-size: 13px; line-height: 20px; color: var(--ink-3); margin: 0; padding-top: 16px; border-top: 1px solid var(--line); }
-/* section subtitle */
-.sec-head-text h2 { margin: 0; }
-.sec-sub { font-size: 13px; line-height: 20px; color: var(--ink-3); margin: 2px 0 0; }
-/* judge */
-.judge { margin: 16px 0 0; padding: 14px 16px; background: var(--callout-bg); color: var(--callout-ink); border-radius: 12px; font-size: 14px; line-height: 22px; }
-.judge-tag { font-weight: 700; margin-right: 8px; }
-/* two-part entry */
-.q-what, .q-mean { margin: 0 0 10px; }
-.q-tag { font-weight: 600; margin-right: 6px; color: var(--ink-3); font-size: 13px; }
-.q-mean { color: var(--ink-2); }
-.q-arrow { color: var(--accent); font-weight: 700; margin-right: 6px; }
-/* action */
-.act { margin: 0 0 32px; }
-.act-head { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 10px; }
-.act-num { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-.act-head h3 { font-size: 17px; line-height: 26px; margin: 0; }
-.act-why { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; line-height: 24px; }
-.act-todo { margin: 0 0 12px; padding: 14px 16px; background: var(--surface-2); border-radius: 12px; font-size: 14px; line-height: 22px; }
-.act-todo span { font-weight: 700; margin-right: 8px; }
-.act-think { margin: 0; padding-left: 14px; border-left: 2px solid var(--line); font-size: 13px; line-height: 21px; color: var(--ink-3); }
-.act-think span { font-weight: 600; margin-right: 6px; }
-/* one line */
-.oneline { margin: 32px 0 0; padding: 20px; background: var(--callout-bg); border-radius: 16px; }
-.oneline span { display: block; font-size: 13px; font-weight: 600; color: var(--callout-ink); margin: 0 0 8px; }
-.oneline p { margin: 0; font-size: 17px; line-height: 27px; font-weight: 600; color: var(--callout-ink); }
-/* sources */
-.src { margin: 4px 0 0; padding-left: 20px; font-size: 13px; line-height: 22px; color: var(--ink-2); }
-.src li { margin: 0 0 4px; }
-.src a { text-decoration: none; }
-/* 不引外部字体：国内与微信里 fonts.googleapis.com 不可达，会阻塞整页样式 */
-
-:root {
-  --ink: #0a0a0a;
-  --ink-2: #666666;
-  --ink-3: #9b9b9b;
-  --line: #e7e5e0;
-  --surface: #ffffff;
-  --surface-2: #faf9f7;
-  --page: #f5f4f1;
-  --accent: #c2410c;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --bar: #ffffff;
-  --callout-bg: #fdf7f3;
-  --callout-ink: #7c2d12;
-}
-
-#th-dark:checked ~ .page {
-  --ink: #f2f0ec; --ink-2: #b4afa6; --ink-3: #8d8880;
-  --line: #313131; --surface: #1f1f1f; --surface-2: #272727; --page: #181818;
-  --accent: #f97316; --bar: #1f1f1f; color-scheme: dark;
-  --callout-bg: #2a1a10; --callout-ink: #fdba74;
-}
-#th-sepia:checked ~ .page {
-  --ink: #2a2118; --ink-2: #6b5c47; --ink-3: #9c8c74;
-  --line: #ddd2bd; --surface: #faf6ec; --surface-2: #f3ecdd; --page: #efe8d8;
-  --accent: #b45309; --bar: #faf6ec; color-scheme: light;
-  --callout-bg: #f6ecd8; --callout-ink: #7c4a12;
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--page); }
-body {
-  margin: 0;
-  background: var(--page);
-  color: var(--ink);
-  font-family: Geist, -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
-  -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
-  font-size: 16px;
-  line-height: 24px;
-  -webkit-font-smoothing: antialiased;
-}
-
-.skip { position: absolute; left: -9999px; }
-.skip:focus { left: 16px; top: 16px; z-index: 100; background: #fff; padding: 8px 12px; border-radius: 8px; }
-
-/* bottom tab bar */
-.tabbar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
-  padding: 0 12px 12px;
-  padding-bottom: calc(12px + constant(safe-area-inset-bottom));
-  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-}
-.tabbar-inner {
-  position: relative; display: -webkit-flex; display: flex;
-  align-items: stretch; max-width: 560px; margin: 0 auto; padding: 6px;
-  background: var(--bar); border: 1px solid var(--line); border-radius: 16px;
-  box-shadow: 0 8px 28px rgba(10, 10, 10, 0.1);
-}
-.tabbar-inner > * + * { margin-left: 2px; }
-.progress { position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: var(--accent); border-radius: 16px 16px 0 0; transform: scaleX(0); transform-origin: left; }
-.tab {
-  flex: 1 1 0; -webkit-flex: 1 1 0; display: -webkit-flex; display: flex;
-  align-items: center; justify-content: center;
-  padding: 12px 4px; border-radius: 12px;
-  color: var(--ink-2); text-decoration: none;
-  font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 300ms var(--ease), background-color 300ms var(--ease);
-}
-.tab:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
-.tab:active { transform: scale(0.98); }
-.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.tab.on, .tab.on:hover { color: var(--accent); background: var(--surface-2); text-decoration: none; }
-.tab.theme { flex: 0 0 auto; padding: 12px 8px; border: none; background: transparent; font: inherit; cursor: pointer; gap: 4px; }
-.tab.theme svg { width: 14px; height: 14px; }
-.tab-sep { width: 1px; background: var(--line); margin: 8px 2px; flex: 0 0 auto; }
-.page { min-height: 100vh; background: var(--page); color: var(--ink); }
-.theme-radio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; margin: 0; }
-.theme-group { flex: 0 0 auto; -webkit-flex: 0 0 auto; display: -webkit-flex; display: flex; align-items: center; padding: 0 4px; }
-.theme-dot { display: block; width: 22px; height: 22px; margin-left: 6px; border-radius: 9999px; border: 1px solid var(--ink-3); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.theme-dot[for="th-light"] { background: #ffffff; }
-.theme-dot[for="th-dark"] { background: #1f1f1f; }
-.theme-dot[for="th-sepia"] { background: #e8dcc4; }
-#th-light:checked ~ .page .theme-dot[for="th-light"], #th-dark:checked ~ .page .theme-dot[for="th-dark"], #th-sepia:checked ~ .page .theme-dot[for="th-sepia"] { box-shadow: 0 0 0 2px var(--accent); border-color: transparent; }
-html:not(.js) #themes:target ~ .tabbar .tab[href="#themes"], html:not(.js) #models:target ~ .tabbar .tab[href="#models"], html:not(.js) #earn:target ~ .tabbar .tab[href="#earn"], html:not(.js) #hot:target ~ .tabbar .tab[href="#hot"], html:not(.js) #know:target ~ .tabbar .tab[href="#know"], html:not(.js) #trend:target ~ .tabbar .tab[href="#trend"] { color: var(--accent); background: var(--surface-2); }
-body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
-.bar-broken .tabbar { position: absolute; bottom: auto; }
-.to-top { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); }
-
-/* layout */
-.wrap { max-width: 768px; margin: 0 auto; padding: 64px 24px 96px; }
-section { margin-top: 96px; scroll-margin-top: 24px; }
-
-/* hero */
-.hero { padding-top: 32px; }
-.eyebrow { font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 16px; }
-h1 {
-  font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em;
-  margin: 0 0 24px; max-width: 680px; text-wrap: balance;
-  background: linear-gradient(90deg, #000000 0%, #666666 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-#th-dark:checked ~ .page h1 { background: linear-gradient(90deg, #ffffff 0%, #9b9b9b 100%); -webkit-background-clip: text; background-clip: text; }
-.hero-sub { font-size: 16px; line-height: 24px; color: var(--ink-2); margin: 0 0 32px; max-width: 680px; text-wrap: pretty; }
-.stats { display: flex; gap: 32px; padding: 24px 0 0; border-top: 1px solid var(--line); }
-.stats div { display: flex; flex-direction: column; gap: 4px; }
-.stats strong { font-size: 24px; line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.stats span { font-size: 12px; line-height: 16px; color: var(--ink-3); }
-
-/* section head */
-.sec-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 24px; }
-.sec-num { font-size: 12px; line-height: 16px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-h2 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
-.sec-note { font-size: 14px; line-height: 20px; color: var(--ink-2); margin: 8px 0 24px; max-width: 680px; }
-
-/* tables */
-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; font-size: 14px; line-height: 20px; }
-th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { background: var(--surface-2); font-weight: 500; color: var(--ink-2); font-size: 12px; line-height: 16px; white-space: nowrap; }
-tr:last-child td { border-bottom: none; }
-tbody tr { transition: background-color 300ms var(--ease); }
-tbody tr:hover { background: var(--surface-2); }
-.cell-name { font-weight: 500; }
-.cell-num { white-space: nowrap; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.cell-dim { color: var(--ink-2); }
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
-.pill { display: inline-block; padding: 2px 8px; border: 1px solid var(--line); border-radius: 9999px; color: var(--ink-2); font-size: 12px; line-height: 16px; }
-
-/* cards */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  margin-bottom: 8px;
-  transition: border-color 300ms var(--ease);
-}
-.card:hover { border-color: #d6d3cc; }
-.card-head {
-  display: block;
-  padding: 16px;
-  list-style: none; cursor: pointer;
-  border-radius: 12px;
-}
-.card-head::-webkit-details-marker { display: none; }
-.card-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.head-row { display: flex; align-items: center; gap: 12px; }
-.rank { font-size: 12px; line-height: 16px; color: var(--ink-3); font-variant-numeric: tabular-nums; flex: none; }
-.card-title { font-size: 16px; line-height: 24px; font-weight: 600; flex: 1; text-wrap: pretty; }
-.card-count { font-size: 12px; line-height: 16px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.chev { flex: none; color: var(--ink-3); transition: transform 300ms var(--ease); }
-details[open] .chev { transform: rotate(180deg); }
-.card-brief { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-2); text-wrap: pretty; }
-.card-body { padding: 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; }
-.card-body p { margin: 0 0 12px; }
-.card-body p:last-child { margin-bottom: 0; }
-.card-body ul { margin: 0 0 12px; padding-left: 20px; }
-.card-body li { margin-bottom: 8px; }
-.card-body li:last-child { margin-bottom: 0; }
-.label { display: block; font-size: 12px; line-height: 16px; color: var(--ink-3); margin-bottom: 4px; }
-.lead-p { color: var(--ink); }
-.callout { background: var(--callout-bg); border-radius: 8px; padding: 12px 16px; color: var(--callout-ink); }
-.card-links { color: var(--ink-2); }
-.card-source { font-size: 12px; line-height: 16px; }
-
-/* plain blocks */
-.plain { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 8px; }
-.plain h3 { font-size: 16px; line-height: 24px; font-weight: 600; margin: 0 0 8px; }
-.plain p { font-size: 14px; line-height: 20px; color: var(--ink-2); margin: 0; text-wrap: pretty; }
-.plain-tip { margin-top: 8px !important; font-size: 12px; line-height: 16px; color: var(--ink-3); }
-
-/* lists */
-ul.stack { list-style: none; padding: 0; margin: 0; }
-ul.stack li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 8px; font-size: 14px; line-height: 20px; }
-ul.stack strong { display: block; font-size: 16px; line-height: 24px; font-weight: 600; margin-bottom: 4px; }
-ul.stack span { color: var(--ink-2); }
-
-/* links */
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 4px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-
-footer { margin-top: 96px; padding-top: 32px; border-top: 1px solid var(--line); font-size: 12px; line-height: 20px; color: var(--ink-3); }
-footer a { color: var(--ink-2); }
-
-/* reveal */
-.js .reveal { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
-.js .reveal.in { opacity: 1; transform: none; }
-.js .reveal.settled { transform: none; }
-
-@media (max-width: 640px) {
-  .wrap { padding: 40px 16px 64px; }
-  section { margin-top: 64px; }
-  h1 { font-size: 30px; line-height: 36px; }
-  h2 { font-size: 20px; line-height: 28px; }
-  .stats { gap: 24px; }
-  .stats strong { font-size: 20px; line-height: 28px; }
-  .tab { padding: 12px 2px; }
-  .theme-dot { width: 18px; height: 18px; margin-left: 4px; }
-  .tabbar { padding: 0 8px 8px; padding-bottom: calc(8px + constant(safe-area-inset-bottom)); padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
-  .card-head { padding: 12px; }
-  .card-body { padding: 12px; }
-  th, td { padding: 8px 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js .reveal { opacity: 1; transform: none; transition: none; }
-  html { scroll-behavior: auto; }
-  * { transition-duration: 1ms !important; }
-}
-@media (max-width: 640px) { .table-wrap table { min-width: 560px; } }
-#th-light:checked ~ .page {--accent:#255bbe;background:#f5f8fe}
-.hero {background:linear-gradient(135deg,transparent,color-mix(in srgb,var(--accent) 10%,transparent));padding:clamp(15px,4vw,32px);border-radius:20px}
-.hero h1 span,.hero small,.hero a{color:var(--accent)}
-.hero h1{font-size:clamp(38px,7vw,62px);line-height:1.1}
-.hero .chip{background:var(--surface);text-decoration:none}
-.hero .numcard{scroll-margin-top:18px;background:var(--surface);gap:12px;padding:16px;border-radius:12px}
-.hero small{font-size:13px;font-weight:650}
-.hero strong{margin:4px 0;font-size:17px}
-.hero article a{display:inline-block;margin:9px 12px 0 0;font-size:13px}
-.hero .more{margin:26px 0 12px;font-size:20px}
-.hero .stats{margin-bottom:0}
-@media(max-width:520px){.hero .num{width:29px;height:29px;border-radius:8px;font-size:13px}.hero .numcard{gap:9px;padding:12px}.hero .stats{display:grid;grid-template-columns:1fr 1fr}}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">跳转到正文</a>
-<input class="theme-radio" type="radio" name="theme" id="th-light" checked aria-label="浅色主题">
-<input class="theme-radio" type="radio" name="theme" id="th-dark" aria-label="深色主题">
-<input class="theme-radio" type="radio" name="theme" id="th-sepia" aria-label="护眼主题">
-<div class="page">
-<main id="main" class="wrap">
-<header class="hero">
-<p class="kicker"><span class="pill-kicker">社区日报</span><span class="kicker-date">2026.12.17 周四</span></p>
-<p class="eyebrow">DAILY DIGEST</p>
-<h1>Linux DO<br><span>社区日报</span></h1><div class="hero-rule"></div><nav class="chips" aria-label="重点分类"><a class="chip" href="#pick1">平台迁移</a><a class="chip" href="#pick2">隐私安全</a><a class="chip" href="#pick3">职场收入</a><a class="chip" href="#pick4">开发工具</a><a class="chip" href="#pick5">云服务</a></nav><p class="hero-sub">今天新增 1,390 条主题。模型与订阅占 39%，讨论从榜单排名延伸到截图隐私。用文心搭过智能体的读者，建议先看迁移提醒。</p><div class="numrow"><article class="numcard" id="pick1"><span class="num">01</span><div><small>平台迁移</small><strong>文心智能体用户，先核对停服时间</strong><p>据社区帖，平台将于 12 月 31 日零点停服。先查官方通知，再备份知识库、提示词和工作流配置。</p><a href="https://linux.do/t/3370538">停服消息 ↗</a> </div></article><article class="numcard" id="pick2"><span class="num">02</span><div><small>隐私安全</small><strong>截图打码后，还能认出原文吗？</strong><p>有用户称 Astra 6.3 能读出部分打码文字，也有人质疑结果。发图前直接裁掉敏感区域，或用不透明色块覆盖并导出。</p><a href="https://linux.do/t/3371827">测试帖 ↗</a> <a href="https://linux.do/t/3373279">质疑帖 ↗</a> </div></article><article class="numcard" id="pick3"><span class="num">03</span><div><small>职场收入</small><strong>绩效占六成，固定收入还剩多少？</strong><p>一位发帖人称公司连续两个月取消绩效。比较录用条件时，把固定月薪、绩效比例和发放条件分开算。</p><a href="https://linux.do/t/3369274">工资条讨论 ↗</a> <a href="https://linux.do/t/3371431">秋招复盘 ↗</a> </div></article></div><h2 class="more">工具与资源</h2><div class="numrow"><article class="numcard" id="pick4"><span class="num">04</span><div><small>开发工具</small><strong>生成的 PPT 能逐项修改吗？</strong><p>今天最高赞的 pptx-skill 帖展示了可编辑的幻灯片。试用时挑一页带图表的旧稿，分别改标题、数据和图例。</p><a href="https://linux.do/t/3373168">PPT 演示 ↗</a> <a href="https://linux.do/t/3374964">鸿蒙客户端 ↗</a> </div></article><article class="numcard" id="pick5"><span class="num">05</span><div><small>云服务</small><strong>选 VPS，先看自己常用时段的速度</strong><p>一位用户分享了晚上九点的下载体验。线路和地区会影响结果，试用时记得核对流量上限和续费价格。</p><a href="https://linux.do/t/3371495">实测体验 ↗</a> <a href="https://linux.do/t/3375461">限量试用 ↗</a> </div></article></div><div class="stats">
-<div><strong>1390</strong><span>新增主题</span></div>
-<div><strong>24.9</strong><span>小时窗口</span></div>
-<div><strong>55.9</strong><span>条每小时</span></div>
-<div><strong>481</strong><span>单帖最高赞</span></div>
-</div>
-</header>
-
-<section id="themes">
-<div class="sec-head"><span class="sec-num">01</span><div class="sec-head-text"><h2>社区主题统计</h2><p class="sec-sub">模型与订阅 · 羊毛 · 账号 · 开发 · 硬件 · 职场 · 站务</p></div></div>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="card-title">模型与订阅</span>
-<span class="card-count">542 条</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">Astra 6.3 去马赛克 · Text Arena 登顶 · claude code 去魅</p>
-</summary>
-<div class="card-body">
-<p>今天的绝对主角是 Astra 6.3 的多模态：微信、QQ 图片打码后能还原，简单马赛克文字四分钟识别出来。同期它在 Text Arena 登顶，比上代升了 66 名。</p>
-<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3370756" target="_blank" rel="noopener">gpt-6.3-astra 登顶 text arena</a>、<a href="https://linux.do/t/3372250" target="_blank" rel="noopener">claude code 让我很失望 去魅了</a>、<a href="https://linux.do/t/3369135" target="_blank" rel="noopener">卖 plus 代充被公司警告了</a></p>
-<p class="judge"><span class="judge-tag">判断</span>模型讨论已经从谁更强，变成它能干什么不该干的事——去马赛克这类能力，技术上惊艳，用起来得有边界。</p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="card-title">羊毛与补贴</span>
-<span class="card-count">64 条</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">Muse 词元 · 0 元瑞幸 · 免费 VPS</p>
-</summary>
-<div class="card-body">
-<p>送的东西越来越碎：42 份 Muse 1B 词元、日抛 Plus、0 元瑞幸、免费 VPS。门槛都很低，但都要抢。</p>
-<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3375463" target="_blank" rel="noopener">免费送 Muse 1B 词元 x42</a>、<a href="https://linux.do/t/3371685" target="_blank" rel="noopener">0 元瑞幸咖啡</a>、<a href="https://linux.do/t/3375461" target="_blank" rel="noopener">免费 VPS 更新了</a></p>
-<p class="judge"><span class="judge-tag">判断</span>真正值钱的是那些带限时和名额的，其余多半是拉新成本。</p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="card-title">账号与风控</span>
-<span class="card-count">48 条</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">椭圆密码被封号 · 账号被删 · 马赛克质疑</p>
-</summary>
-<div class="card-body">
-<p>一边是不信 6.3 能破解马赛克的质疑帖，一边是中国学者用它发现椭圆曲线更快算法、然后被封号。还有苹果账号注册后十天没登录、回来发现号被删了。</p>
-<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3373513" target="_blank" rel="noopener">中国学者用 Astra 6.3 发现椭圆密码学算法被封号</a>、<a href="https://linux.do/t/3375818" target="_blank" rel="noopener">为什么 Linux Do 突然删除了我的账号</a>、<a href="https://linux.do/t/3373279" target="_blank" rel="noopener">我还就不信 6.3 能破解马赛克</a></p>
-<p class="judge"><span class="judge-tag">判断</span>被删号那条的价值不在抱怨，在于把社区准则没写这件事问了出来。</p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="card-title">开发与工具</span>
-<span class="card-count">51 条</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">文心智能体停运 · 鸿蒙客户端 · Rust 重写 Python</p>
-</summary>
-<div class="card-body">
-<p>百度文心智能体平台宣布 12 月 31 日停运，插件和工作流全部失效；鸿蒙版 L 站客户端进入审核；Rust 重写 Python 的脑洞帖 93 分。</p>
-<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3370538" target="_blank" rel="noopener">百度文心智能体平台 12 月 31 日停运</a>、<a href="https://linux.do/t/3374964" target="_blank" rel="noopener">Lindo 鸿蒙 Next 客户端</a>、<a href="https://linux.do/t/3373789" target="_blank" rel="noopener">咋不考虑 rust 重写 python</a></p>
-<p class="judge"><span class="judge-tag">判断</span>又一个 Agent 平台关停——选平台时，退出成本要和接入成本一起算。</p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="card-title">本地部署与硬件</span>
-<span class="card-count">25 条</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">第一次买 VPS · 甲骨文大阪 · Cloudflare Tunnel</p>
-</summary>
-<div class="card-body">
-<p>VPS 讨论今天格外热：第一次买 VPS 那条 216 分，另外还有腾讯云能不能挂代理、手机流量开甲骨文大阪、Cloudflare Tunnel 无公网 IP 上域名。</p>
-<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3371495" target="_blank" rel="noopener">第一次买 VPS，从来没有这么爽过</a>、<a href="https://linux.do/t/3375461" target="_blank" rel="noopener">免费 VPS 更新了</a>、<a href="https://linux.do/t/3370927" target="_blank" rel="noopener">谷歌 ultra 薅羊毛问题</a></p>
-<p class="judge"><span class="judge-tag">判断</span>这类内容的共同点是花小钱办大事，比模型跑分更让人有获得感。</p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="card-title">职场与生活</span>
-<span class="card-count">38 条</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">绩效清零 · 七年空窗 · 奖学金</p>
-</summary>
-<div class="card-body">
-<p>三条高赞帖都在讲收入的不确定性：全公司扣 60% 绩效、待业七年欠 20 万网贷、秋招结束的回顾。</p>
-<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3370992" target="_blank" rel="noopener">毕业后才发现，大学奖学金这么好拿</a>、<a href="https://linux.do/t/3369775" target="_blank" rel="noopener">到处在裁员，OPC 这方案可行吗</a>、<a href="https://linux.do/t/3369274" target="_blank" rel="noopener">公司不当人全公司统一扣了 60% 的工资</a></p>
-<p class="judge"><span class="judge-tag">判断</span>绩效、裁员、空窗，本质是同一个风险的不同阶段。</p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="card-title">站务与社区</span>
-<span class="card-count">18 条</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">LDC 商店 · 公益生图 · 删号申诉</p>
-</summary>
-<div class="card-body">
-<p>RelayFor 的 LDC 商店限时开启、签到持续到冬至；公益生图佬的公告被刷屏奶牛图，看笑了半宿。</p>
-<p class="card-links"><span class="label">其他</span><a href="https://linux.do/t/3374629" target="_blank" rel="noopener">RelayFor LDC 商店限时开启</a>、<a href="https://linux.do/t/3374954" target="_blank" rel="noopener">公益生图佬的公告</a>、<a href="https://linux.do/t/3375818" target="_blank" rel="noopener">为什么 Linux Do 突然删除了我的账号</a></p>
-<p class="judge"><span class="judge-tag">判断</span>社区在长出自己的生态：客户端、公益站、商店、头衔——这些外围设施的完善程度，比帖子数量更能说明生命力。</p>
-</div>
-</details>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linux DO 社区日报 · 2026.12.17</title><style>*{box-sizing:border-box}body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}section.level1{padding:0;background:transparent}h1{font-size:42px;margin:0;color:#173573}h2,h3{line-height:1.4;color:#142033;margin:0}h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}h2+p{color:#647088;font-size:14px}#tech{--c:#7137ce}#tools{--c:#00798a}#cases{--c:#bf5205}#todo{--c:#087943}#qa{--c:#be1761}a,strong,#qa h3{color:var(--c)}a{text-underline-offset:4px}section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}p{margin:12px 0}ol{padding-left:24px}li{margin:7px 0}li::marker{color:var(--c);font-weight:bold}.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}.level2{scroll-margin-top:100px}#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}@media(max-width:600px){body{padding:12px;font-size:15px}section{padding:17px}h1{font-size:32px}h2{font-size:21px}h3{font-size:18px}.level1>p:last-of-type{font-size:14px}}@media print{body{padding:0;background:white;font-size:11pt}.level2{break-before:page}.level3{break-inside:avoid}.level1>p:last-of-type{position:static}}</style><body><section id="linux-do-社区日报" class="level1">
+<h1>Linux DO 社区日报</h1>
+<p><strong>2026.12.17　周四</strong>　｜　24.9 小时 · 1,390 个新主题 · 每小时 55.9 条</p>
+<p><strong>今日导读</strong>　文心智能体传出停服消息，先看哪些任务需要迁移。今天最高赞的 PPT 工具展示了六份样稿，交付后能否继续修改值得实测。秋招帖提到推理基础设施，文末用一道首字延迟题练习排查思路。</p>
+<p><a href="#news">01 要闻</a>　<a href="#tech">02 技术</a>　<a href="#tools">03 工具</a>　<a href="#cases">04 案例</a>　<a href="#todo">05 行动</a>　<a href="#qa">06 面试</a></p>
+<section id="news" class="level2">
+<h2><b>01</b> 社区要闻与平台动态</h2>
+<p>模型热度 · 服务变更 · 薪酬风险</p>
+<p><strong>讨论升温</strong>　Muse 每小时主题数从 1.58 升至 3.29，增幅约 <strong>108%</strong>，与 Astra 持平。当天还有<a href="https://linux.do/t/3375463">赠送词元帖</a>，讨论量不能直接代表付费人数。</p>
+<p><strong>平台停服</strong>　<a href="https://linux.do/t/3370538">社区转述</a>称，文心智能体平台将于 <strong>12 月 31 日零点</strong>停服。涉及知识库、插件和收益的用户，请以后台通知为准。</p>
+<p><strong>职场收入</strong>　<a href="https://linux.do/t/3369274">一位员工自述</a>，绩效占工资六成，公司通知连续两个月取消绩效。单凭帖子无法判断调整是否合法，比较录用条件时应单列固定收入。</p>
+<blockquote>
+<p><strong>今日判断</strong>　讨论量反映关注度，业务依赖决定处理顺序。用过文心搭建流程的团队，今天更值得先查哪些任务可能中断。</p>
+</blockquote>
 </section>
-
-<section id="models">
-<div class="sec-head"><span class="sec-num">02</span><div class="sec-head-text"><h2>模型与工具动向</h2><p class="sec-sub">五条今天的实事，每条给一句意味着什么</p></div></div>
-<article class="plain">
-<h3>Astra 6.3 把马赛克去掉了，而且不用特殊设置</h3>
-<p class="q-what"><span class="q-tag">是什么</span>有人让好友在自己电脑上打码、发过来，再让 Astra 破译，还原度接近 100%；另一条实测用 4 分钟识别出打码的微信聊天文字，全程没开特殊模式。也有反例：pro 账号试了 10 次全失败。 <a href="https://linux.do/t/3371827" target="_blank" rel="noopener">原帖</a></p>
-<p class="q-mean"><span class="q-arrow">→</span>这不是滤镜修图，是从像素分布里推断原文；能不能成，取决于打码强度和模型有没有走多模态链路。</p>
-</article>
-<article class="plain">
-<h3>Text Arena 登顶，比上代一次升了 66 名</h3>
-<p class="q-what"><span class="q-tag">是什么</span>arena.ai 的聊天榜上，gpt-6.3-astra 超过 Gemini 全系排第一。作者的补充很有意思：上代 6.2 astra 完全是个不会说话的模型，这次一口气提了 66 位。 <a href="https://linux.do/t/3370756" target="_blank" rel="noopener">原帖</a></p>
-<p class="q-mean"><span class="q-arrow">→</span>榜单测的是偏好，不是能力上限；写作类任务上作者自己仍然首选 Gemini。</p>
-</article>
-<article class="plain">
-<h3>中国学者用它找到椭圆曲线更快算法，然后被封号</h3>
-<p class="q-what"><span class="q-tag">是什么</span>省流版：理论上显著降低了破解椭圆曲线密码的渐近复杂度，但距离实际威胁还很远。作者公开了脱敏对话过程，知乎上有详细解读。 <a href="https://linux.do/t/3373513" target="_blank" rel="noopener">原帖</a></p>
-<p class="q-mean"><span class="q-arrow">→</span>即使开源不了模型，也要开源工作流——这句话比结论本身更值得记。</p>
-</article>
-<article class="plain">
-<h3>百度文心智能体平台 12 月 31 日停运</h3>
-<p class="q-what"><span class="q-tag">是什么</span>平台公告：智能体、插件、工作流、知识库全部停服，有收益的尽快提现。早在今年 8 月 31 日它已经关闭了创建入口。 <a href="https://linux.do/t/3370538" target="_blank" rel="noopener">原帖</a></p>
-<p class="q-mean"><span class="q-arrow">→</span>李彦宏自己说过大多数创新会失败；对使用者来说，教训是别把业务流程押在单一平台上。</p>
-</article>
-<article class="plain">
-<h3>pptx-skill：一句话提示直出可编辑原生 pptx</h3>
-<p class="q-what"><span class="q-tag">是什么</span>作者贴了六份成品缩略图，从 Dify 项目介绍到学术答辩，都是一句话提示加 skill 生成，十分钟一份，豆包 2.2 lite 也能跑出效果。即将开源。 <a href="https://linux.do/t/3373168" target="_blank" rel="noopener">原帖</a></p>
-<p class="q-mean"><span class="q-arrow">→</span>能不能编辑是关键——图片式 PPT 无法改，原生 pptx 才有复用价值。</p>
-</article>
+<section id="tech" class="level2">
+<h2><b>02</b> 模型与技术进展</h2>
+<p>多模态识别 · 榜单评估 · 推理性能</p>
+<section id="马赛克下的文字模型看到了多少" class="level3">
+<h3>马赛克下的文字，模型看到了多少？</h3>
+<p><a href="https://linux.do/t/3371827">体验帖</a>称能读出部分文字，<a href="https://linux.do/t/3373279">另有用户质疑</a>。打码后可能残留轮廓，上下文也能帮助猜词。单张图猜对无法证明能稳定恢复原文。</p>
+<p><strong>验证方法</strong>　用虚构姓名和随机编号做样本，分别保留和去掉上下文，比较完全匹配率与猜错率。</p>
 </section>
-
-<section id="earn">
-<div class="sec-head"><span class="sec-num">03</span><div class="sec-head-text"><h2>行动提示</h2><p class="sec-sub">为什么 · 落地动作 · 延伸思考</p></div></div>
-<p class="sec-note">三条建议，每条都能今天就做。</p>
-<div class="act">
-<div class="act-head"><span class="act-num">01</span><h3>给 AI 生成的数据加一道自己算一遍</h3></div>
-<p class="act-why">昨天那条 1214 做不良率表格出错、被领导骂的帖子拿了 386 赞，今天同类失误还在发生。表格任务最容易错的是计算列和百分比，模型会编出一个看起来很合理的数。</p>
-<div class="act-todo"><span>落地动作</span>交付前用 Excel 或计算器复核三个数：合计、百分比、环比。把复核写进提示词，让模型自己先算一遍再输出，成本几乎为零。</div>
-<p class="act-think"><span>延伸思考</span>复核的成本远低于返工的成本，而且复核这件事模型也能帮你做，只要你别跳过。</p>
-</div>
-<div class="act">
-<div class="act-head"><span class="act-num">02</span><h3>把绩效占比问清楚再签合同</h3></div>
-<p class="act-why">福州那家公司的工资构成是 40% 基本加 60% 绩效，入职时说正常都能拿满，一句绩效超支就归零，涉及上千人。</p>
-<div class="act-todo"><span>落地动作</span>面试问三件事：基本工资与绩效的比例、绩效的考核周期与历史达成率、过去三年有没有清零记录。要求写进 offer 或合同附件。</div>
-<p class="act-think"><span>延伸思考</span>合同上只写总额不写构成，等于把那 60% 的裁量权交给了对方。</p>
-</div>
-<div class="act">
-<div class="act-head"><span class="act-num">03</span><h3>今天就试一次用 skill 直出 PPT</h3></div>
-<p class="act-why">481 赞那条给的是可复制的方法：一句话提示加一个 skill，十分钟出可编辑的原生 pptx，连豆包这种小模型也能跑。</p>
-<div class="act-todo"><span>落地动作</span>找一份你最近做过的 PPT，用同样的提示词让模型重做一遍，重点看能不能编辑：能改文字才能复用，转成图片就没意义了。</div>
-<p class="act-think"><span>延伸思考</span>演示文稿的瓶颈从来不是排版，是把内容讲清楚；工具省下的时间应该花在内容上。</p>
-</div>
-<div style="height:16px"></div>
-<div class="sec-head"><span class="sec-num">3.1</span><div class="sec-head-text"><h2 style="font-size:18px;line-height:28px">限时活动与状态</h2></div></div>
-<div class="table-wrap"><table><thead><tr><th>项目</th><th>门槛</th><th>成本</th><th>状态</th><th>备注</th></tr></thead><tbody>
-<tr><td class="cell-name"><a href="https://linux.do/t/3371755" target="_blank" rel="noopener">Crab Ai 每日 300 次 Astra</a></td><td>注册回帖</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">12-17 截止</span></td><td class="cell-dim">官渠 5 折，回帖送 5-10 刀体验卡</td></tr>
-<tr><td class="cell-name"><a href="https://linux.do/t/3375463" target="_blank" rel="noopener">Muse 1B 词元 ×42</a></td><td>回复抢码</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">先到先得</span></td><td class="cell-dim">成品号直接给，含 2FA 密钥</td></tr>
-<tr><td class="cell-name"><a href="https://linux.do/t/3369775" target="_blank" rel="noopener">RelayFor LDC 商店</a></td><td>社区账号</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">签到到冬至</span></td><td class="cell-dim">限时开启，签到换额度</td></tr>
-<tr><td class="cell-name"><a href="https://linux.do/t/3371685" target="_blank" rel="noopener">0 元瑞幸咖啡</a></td><td>京东秒送</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">已修复</span></td><td class="cell-dim">任意门店，券已补</td></tr>
-<tr><td class="cell-name"><a href="https://linux.do/t/3375461" target="_blank" rel="noopener">免费 VPS（NeoHeberg）</a></td><td>注册</td><td class="cell-num">0 元</td><td class="cell-num"><span class="pill">数量有限</span></td><td class="cell-dim">时限约一个月，先到先得</td></tr>
-</tbody></table></div>
-<div style="height:32px"></div>
-<div class="sec-head"><span class="sec-num">3.2</span><div class="sec-head-text"><h2 style="font-size:18px;line-height:28px">值得装上 / 值得省的</h2></div></div>
-<ul class="stack">
-<li><strong><a href="https://linux.do/t/3373168" target="_blank" rel="noopener">pptx-skill</a></strong><span>一句话提示直出可编辑原生 pptx，十分钟一份，作者即将开源，豆包 2.2 lite 也能跑。</span></li>
-<li><strong><a href="https://linux.do/t/3374964" target="_blank" rel="noopener">Lindo 鸿蒙 Next 客户端</a></strong><span>L 站鸿蒙原生客户端，走 AppTest 邀请制，安装和更新比侧载省事。</span></li>
-<li><strong><a href="https://linux.do/t/3374629" target="_blank" rel="noopener">RelayFor LDC 商店</a></strong><span>签到换额度，限时开启持续到冬至，社区账号直接进。</span></li>
-</ul>
-<ul class="stack" style="margin-top:12px">
-<li><strong><a href="https://linux.do/t/3371495" target="_blank" rel="noopener">第一次买 VPS 的体感</a></strong><span>晚九点下载还能跑到 20MB/s，机房 IP 比家宽还干净——一分钱一分货，难怪要抢。</span></li>
-<li><strong><a href="https://linux.do/t/3370538" target="_blank" rel="noopener">文心智能体平台停运</a></strong><span>12 月 31 日 0 点停服，有收益的尽快提现，知识库要提前导出。</span></li>
-<li><strong><a href="https://linux.do/t/3371755" target="_blank" rel="noopener">Crab Ai 的 300 次 Astra</a></strong><span>每日 300 次免费调用，官渠 5 折，限时到 12 月 17 日。</span></li>
+<section id="text-arena-排名能否指导选型" class="level3">
+<h3>Text Arena 排名能否指导选型？</h3>
+<p><a href="https://linux.do/t/3370756">榜单讨论</a>称 Astra 6.3 上升 66 名。对话偏好排名无法直接回答它能否准确生成团队周报。</p>
+<p><strong>验证方法</strong>　用同一批脱敏周报比较两个模型，隐藏模型名，逐份核对数字、漏项和人工修改时间。</p>
+</section>
+<section id="首字慢和整段慢分别查什么" class="level3">
+<h3>首字慢和整段慢，分别查什么？</h3>
+<p><a href="https://linux.do/t/3371431">秋招复盘</a>提到了推理基础设施。首字等待包含排队和输入处理，后续生成时间还受输出长度影响。</p>
+<p><strong>工程启示</strong>　同时记录首个 token 延迟、后续每个 token 平均耗时和输入输出长度。第六栏用这些指标练习排查。</p>
+</section>
+</section>
+<section id="tools" class="level2">
+<h2><b>03</b> 工具与服务观察</h2>
+<p>演示文稿 · 鸿蒙客户端 · 云主机</p>
+<section id="pptx-skill-演示文稿" class="level3">
+<h3><a href="https://linux.do/t/3373168">pptx-skill</a>　演示文稿</h3>
+<p><strong>功能与用户</strong>　作者称可生成原生 PPTX，适合反复改稿的产品经理和开发者。帖子获 481 赞，发帖时尚待开源。</p>
+<p><strong>借鉴</strong>　提供可下载的样稿，让用户自行改数字、换图表、套模板，直接检验编辑能力。</p>
+</section>
+<section id="lindo-鸿蒙客户端" class="level3">
+<h3><a href="https://linux.do/t/3374964">Lindo</a>　鸿蒙客户端</h3>
+<p><strong>功能与用户</strong>　面向鸿蒙 Next 用户的社区客户端，帖中介绍了 AppTest 邀请测试方式。</p>
+<p><strong>借鉴</strong>　邀请入口旁写明系统版本、更新渠道和退出方式，让用户在安装前判断是否适合。</p>
+</section>
+<section id="neoheberg-vps-试用" class="level3">
+<h3><a href="https://linux.do/t/3375461">NeoHeberg</a>　VPS 试用</h3>
+<p><strong>功能与用户</strong>　适合短期验证部署环境的开发者。原帖提到名额有限，试用期约一个月，余量未核实。</p>
+<p><strong>借鉴</strong>　创建实例时同步显示到期时间、续费条件和导出入口，减少到期丢失数据的风险。</p>
+</section>
+</section>
+<section id="cases" class="level2">
+<h2><b>04</b> 场景案例与可复用做法</h2>
+<p>社区经历 · 建议方案 · 验收标准</p>
+<section id="周报交付下周能不能接着改" class="level3">
+<h3>周报交付｜下周能不能接着改？</h3>
+<p><strong>场景</strong>　<a href="https://linux.do/t/3373168">PPT 作者</a>展示了项目介绍和论文解读等成品。团队周报还需要每周替换数据。</p>
+<p><strong>方案</strong>　取上周的一页图表，改一个源数据、加一个系列、换一行长标题，再用另一台电脑打开。</p>
+<p><strong>验收</strong>　图表随数据更新、标题没有溢出、字体替换后仍可读。记录修稿耗时，与手工模板对照。</p>
+</section>
+<section id="云主机选型晚九点跑得快能直接买吗" class="level3">
+<h3>云主机选型｜晚九点跑得快，能直接买吗？</h3>
+<p><strong>场景</strong>　<a href="https://linux.do/t/3371495">一位用户</a>称晚九点下载仍有 20 MB/s。更换地区、运营商或目标站点后，体验可能不同。</p>
+<p><strong>方案</strong>　在实际使用的网络上，连续三天分早晚下载同一测试文件，同时记录延迟、丢包和失败次数。</p>
+<p><strong>验收</strong>　按业务需要设定最低速度与可接受的失败次数，再比较月费和超额流量费。</p>
+<blockquote>
+<p><strong>可复用做法</strong>　用交付后最常发生的操作做验收。周报看第二次修改，主机看晚高峰持续表现。</p>
+</blockquote>
+</section>
+</section>
+<section id="todo" class="level2">
+<h2><b>05</b> 今天可以做的三件事</h2>
+<p>迁移演练 · 截图检查 · 面试复盘</p>
+<section id="给智能体做一次迁移演练" class="level3">
+<h3>01　给智能体做一次迁移演练</h3>
+<p>停服时最容易漏掉外部依赖。</p>
+<p><strong>落地动作</strong>　挑一个常用流程，列出数据源、提示词、插件和权限，在隔离环境用脱敏输入重放一次，记录缺失项。</p>
+<p><strong>延伸思考</strong>　原平台无法访问时，谁能按清单恢复服务？</p>
+</section>
+<section id="发截图前检查导出文件" class="level3">
+<h3>02　发截图前检查导出文件</h3>
+<p>头像、通知栏和引用消息都可能暴露身份。</p>
+<p><strong>落地动作</strong>　裁掉无关部分，用不透明色块覆盖敏感信息，导出为单层图片，重新打开检查。</p>
+<p><strong>延伸思考</strong>　能否直接用虚构数据重现问题？</p>
+</section>
+<section id="把没答好的问题变成练习题" class="level3">
+<h3>03　把没答好的问题变成练习题</h3>
+<p>秋招帖里，推理基础设施和现场编程分别暴露了不同的准备缺口。</p>
+<p><strong>落地动作</strong>　写下当时的回答、缺少的证据和改进后的答案，第二天脱稿复述两分钟。</p>
+<p><strong>延伸思考</strong>　如果面试官改掉一个条件，你的结论还成立吗？</p>
+<blockquote>
+<p><strong>今日一句话</strong>　试工具时，顺手把下一次修改、迁移和故障排查也试一遍。</p>
+</blockquote>
+</section>
+</section>
+<section id="qa" class="level2">
+<h2><b>06</b> 面试练习</h2>
+<p>推理工程 · AI 产品 · 系统设计　｜　根据当天话题编写的模拟题，非原帖真题</p>
+<section id="q1-模型服务上线后用户反馈首字慢你怎么定位" class="level3">
+<h3>Q1　模型服务上线后，用户反馈首字慢，你怎么定位？</h3>
+<details open><summary>参考回答</summary><ol>
+<li><strong>明确现象</strong>　区分点击到首字、首字到结束两段耗时，比较上线前后的中位数和 P95。</li>
+<li><strong>拆开链路</strong>　给请求加追踪标识，分段记录网关、检索、排队、输入处理和首个响应到达的时间。</li>
+<li><strong>分组排查</strong>　按输入长度、并发量和模型版本分组，检查慢请求是否集中在长上下文或高峰期。</li>
+<li><strong>验证假设</strong>　固定输入改变并发，再固定并发改变输入长度。排队变长先查容量，输入处理变慢再评估上下文裁剪。</li>
+<li><strong>验收效果</strong>　小流量对照首字 P95，同时观察吞吐、回答质量和单次成本。</li>
+</ol></details>
+<p><strong>追问</strong>　服务端首字很快，浏览器却等了五秒？对齐服务端发出、网关转发、浏览器收到和渲染四个时间点，检查代理缓冲及前端是否等整段返回。</p>
+</section>
+<section id="q2-你负责-ai-生成-ppt-产品怎样定义可编辑" class="level3">
+<h3>Q2　你负责 AI 生成 PPT 产品，怎样定义“可编辑”？</h3>
+<details open><summary>参考回答</summary><ol>
+<li><strong>定义用户任务</strong>　周报用户要改数字，售前用户要换品牌样式，先明确首版服务哪一类人。</li>
+<li><strong>拆分对象</strong>　要求文字可选、表格可增行、图表能修改数据。</li>
+<li><strong>准备样本</strong>　覆盖长标题、多系列图表、缺失字体和不同页面比例，为每页指定修改任务。</li>
+<li><strong>量化结果</strong>　用无须重画即可完成的任务数除以任务总数，按对象分类统计，并记录耗时。</li>
+<li><strong>上线验证</strong>　与旧模板做同任务对照，追踪交付前返工次数和下一周复用情况。</li>
+</ol></details>
+<p><strong>追问</strong>　用户满意度很高，但图表大多是截图怎么办？分开看一次性演示和周期性汇报，单独公布图表编辑通过率。</p>
+</section>
+<section id="q3-智能体平台两周后停服你如何安排迁移" class="level3">
+<h3>Q3　智能体平台两周后停服，你如何安排迁移？</h3>
+<details open><summary>参考回答</summary><ol>
+<li><strong>确定优先级</strong>　按业务影响、使用频率和可容忍中断时长排序，明确负责人和最晚切换日。</li>
+<li><strong>盘点依赖</strong>　清点知识库、分段规则、提示词、工具接口和定时任务，记录不可导出的配置。</li>
+<li><strong>重建权限</strong>　在新平台按最小权限重新授权，隔离测试和生产环境，禁止将密钥写进导出文件。</li>
+<li><strong>并行验证</strong>　用脱敏历史问题比较引用正确性、拒答和延迟。涉及写操作的工具只在模拟环境验证。</li>
+<li><strong>分批切换</strong>　先迁低风险业务，保留人工处理路径。验收后撤销旧授权，并按要求处理旧数据。</li>
+</ol></details>
+<p><strong>追问</strong>　只剩三天，知识库还没迁完怎么办？先保障高频且已验证的问答，未覆盖问题转人工，暂停依赖缺失数据的自动操作。</p>
+</section>
+</section>
+<section id="来源与统计说明" class="level2">
+<h2>来源与统计说明</h2>
+<p>依据 12 月 17 日 Linux DO 日报整理，帖子陈述未经独立核实。以下保留原日报链接。</p>
+<ul>
+<li><a href="https://linux.do/t/3370538">百度文心智能体平台宣布 12 月 31 日停运</a></li>
+<li><a href="https://linux.do/t/3371827">astra6.3 可以逆向打微信、QQ 马赛克的图片了</a></li>
+<li><a href="https://linux.do/t/3373279">我还就不信 6.3 能破解马赛克</a></li>
+<li><a href="https://linux.do/t/3369274">公司不当人全公司统一扣了 60% 的工资</a></li>
+<li><a href="https://linux.do/t/3371431">我的秋招结束，回顾一下今年</a></li>
+<li><a href="https://linux.do/t/3373168">真正好用的 pptx-skill</a></li>
+<li><a href="https://linux.do/t/3374964">Lindo Linux Do 鸿蒙 Next 客户端</a></li>
+<li><a href="https://linux.do/t/3371495">第一次买 VPS，从来没有这么爽过</a></li>
+<li><a href="https://linux.do/t/3375461">免费 VPS 更新了</a></li>
+<li><a href="https://linux.do/t/3370756">gpt-6.3-astra 超越 gemini 全系列登顶 text arena</a></li>
+<li><a href="https://linux.do/t/3372250">claude code 让我很失望 去魅了</a></li>
+<li><a href="https://linux.do/t/3369135">卖 plus 代充被公司警告了</a></li>
+<li><a href="https://linux.do/t/3375463">免费送 Muse 1B 词元 x42</a></li>
+<li><a href="https://linux.do/t/3371685">0 元瑞幸咖啡</a></li>
+<li><a href="https://linux.do/t/3373513">中国学者利用 Astra 6.3 发现椭圆密码学算法，然后被封号</a></li>
+<li><a href="https://linux.do/t/3375818">为什么 Linux Do 突然删除了我的账号</a></li>
+<li><a href="https://linux.do/t/3373789">咋不考虑 rust 重写 python</a></li>
+<li><a href="https://linux.do/t/3370927">谷歌 ultra 薅羊毛问题</a></li>
+<li><a href="https://linux.do/t/3370992">毕业后才发现，大学奖学金这么好拿</a></li>
+<li><a href="https://linux.do/t/3369775">到处在裁员，OPC 这方案可行吗</a></li>
+<li><a href="https://linux.do/t/3374629">RelayFor LDC 商店限时开启</a></li>
+<li><a href="https://linux.do/t/3374954">公益生图佬的公告</a></li>
+<li><a href="https://linux.do/t/3371755">Crab Ai 免费 300 次 gpt-6.3-astra</a></li>
+<li><a href="https://linux.do/t/3370828">待业七年，20w 网贷，我终于不逃避了</a></li>
+<li><a href="https://linux.do/t/3370843">30W 左右新能源如何选择（ModelY 和问界 M7）</a></li>
+<li><a href="https://linux.do/t/3369260">gpt6.3a 已经能识别简单的马赛克文字</a></li>
+<li><a href="https://linux.do/t/3372776">突然发现对象是梦女</a></li>
 </ul>
 </section>
-
-<section id="hot">
-<div class="sec-head"><span class="sec-num">04</span><div class="sec-head-text"><h2>今天最该看的</h2><p class="sec-sub">六条高赞，点开看实质内容和风险</p></div></div>
-<p class="sec-note">点开看每帖的实质内容与风险。</p>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="rank">01</span>
-<span class="card-title">真正好用的 pptx-skill</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">481 个赞，今天最高赞的一条。</p>
-</summary>
-<div class="card-body">
-<p class="lead-p"><span class="label">说了什么</span>作者贴了六份成品缩略图：Dify 项目介绍、AlphaFold2 论文解读、路演答辩、学术紫模板，全是一句话提示加他的 skill 生成，十分钟左右一份，输出是可编辑的原生 pptx。补充还贴了豆包 2.2 lite 的效果，照样能跑。skill 即将开源。</p>
-<ul><li>关键指标是可编辑，不是好看：图片式 PPT 无法改，原生 pptx 才能复用</li><li>小模型也能出效果，说明瓶颈在流程设计不在模型能力</li><li>十分钟一份的前提是模板和结构已经沉淀进 skill</li></ul>
-<p class="callout"><span class="label">注意</span>开源前的效果是作者自己调的，实际拿到手需要按自己的模板改；别指望零配置直接用。</p>
-<p class="card-source"><a href="https://linux.do/t/3373168" target="_blank" rel="noopener">打开原帖</a></p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="rank">02</span>
-<span class="card-title">astra6.3 可以逆向打微信、QQ 马赛克的图片了</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">314 个赞，今天争议最大的一条。</p>
-</summary>
-<div class="card-body">
-<p class="lead-p"><span class="label">说了什么</span>作者让好友在自己的电脑上打码、然后发过来，再让 Astra 破译，声称还原度百分之百，附了打码图和原图对比。另一条实测帖用 4 分钟识别出打码的微信聊天文字，没开什么持续模式。</p>
-<ul><li>不是滤镜修复，是从像素分布里推断原文</li><li>效果取决于打码强度和是否走多模态链路</li><li>同一天有人用 pro 账号试了 10 次全失败，说明不稳定</li></ul>
-<p class="callout"><span class="label">注意</span>用它去还原别人的聊天记录是明确的越界行为；技术上能做和应不应该做是两件事。</p>
-<p class="card-source"><a href="https://linux.do/t/3371827" target="_blank" rel="noopener">打开原帖</a></p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="rank">03</span>
-<span class="card-title">待业七年，20w 网贷，我终于不逃避了</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">368 个赞、7613 次浏览，今天情绪最重的一条。</p>
-</summary>
-<div class="card-body">
-<p class="lead-p"><span class="label">说了什么</span>985 土木毕业进了中建，不习惯工地生活辞职来深圳学 Java，那是 2020 年初。之后一直觉得要做好万全准备才敢找工作，越拖越久，AI 又让他觉得竞争力更小，最后以贷养贷到今天，申请不了新贷款才发现已经欠了近 20 万。</p>
-<ul><li>空窗越久越难重新开始，市场也越难接受</li><li>准备万全才行动这个念头本身是最大的拖延</li><li>以贷养贷的拐点是贷不出来那天</li></ul>
-<p class="callout"><span class="label">注意</span>评论区给的多是情绪支持，实际的债务处理要找人算清楚利率和还款顺序。</p>
-<p class="card-source"><a href="https://linux.do/t/3370828" target="_blank" rel="noopener">打开原帖</a></p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="rank">04</span>
-<span class="card-title">公司不当人，全公司统一扣了 60% 的工资</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">319 个赞，今天最具体的一份工资条。</p>
-</summary>
-<div class="card-body">
-<p class="lead-p"><span class="label">说了什么</span>福州一家公司，工资构成是 40% 左右基本工资加 60% 绩效，入职时说正常都能拿满，签合同时才体现。12 月 9 日通知全年绩效超支，11、12 月绩效清零，明年不确定。涉及上千人，到手只剩两三千，还要还房贷车贷。</p>
-<ul><li>总额写进合同、构成不写，等于把裁量权交出去</li><li>绩效清零的法律边界在于是否有明确考核制度并实际执行</li><li>发帖人是应届第一份工作，跑路和苟着都不轻松</li></ul>
-<p class="callout"><span class="label">注意</span>讨薪路径要看合同条款和当地劳动监察，帖子里的经验不构成法律建议。</p>
-<p class="card-source"><a href="https://linux.do/t/3369274" target="_blank" rel="noopener">打开原帖</a></p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="rank">05</span>
-<span class="card-title">30W 左右新能源如何选择（ModelY 和问界 M7）</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">410 个赞，今天最生活化的一条。</p>
-</summary>
-<div class="card-body">
-<p class="lead-p"><span class="label">说了什么</span>两台车都租过。ModelY 驾驶感受像他原来那台油车，底盘硬、全景天窗晒、内饰简单，本人能接受但老婆小孩不喜欢；M7 开起来像船很飘，但功能上家人喜欢，自带导航被吐槽导错地点，最后还得用百度地图。</p>
-<ul><li>租过再买是最靠谱的选车方式</li><li>家庭用车的决策权往往不在开车的人手里</li><li>车机导航的实际可用性被严重高估</li></ul>
-<p class="callout"><span class="label">注意</span>智驾能力随 OTA 变化快，看评测要注意时间；试驾路线要覆盖自己常走的路。</p>
-<p class="card-source"><a href="https://linux.do/t/3370843" target="_blank" rel="noopener">打开原帖</a></p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="rank">06</span>
-<span class="card-title">我的秋招结束，回顾一下今年</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">372 个赞，一整年的求职复盘。</p>
-</summary>
-<div class="card-body">
-<p class="lead-p"><span class="label">说了什么</span>12 月 10 日接到大厂谈薪电话，秋招结束。上半年找实习 0 offer，投小公司没人理；八月拼多多提前批线下面试，二面被问推理 infra 的问题没答出来，手撕也没过；九月再投直接挂简历。最后拿到 offer。</p>
-<ul><li>面试官问什么往往反映的是他自己在做什么</li><li>提前批挂掉不等于正式批也挂，但简历关可能被标记</li><li>把每次面试的题目记下来，是最直接的复习清单</li></ul>
-<p class="callout"><span class="label">注意</span>个体经验，样本量小；今年的岗位结构和明年不一定一样。</p>
-<p class="card-source"><a href="https://linux.do/t/3371431" target="_blank" rel="noopener">打开原帖</a></p>
-</div>
-</details>
 </section>
-
-<section id="know">
-<div class="sec-head"><span class="sec-num">05</span><div class="sec-head-text"><h2>知识拆解</h2><p class="sec-sub">三条可复用的概念</p></div></div>
-<p class="sec-note">今天新增的 3 条，其余收进 <a href="linux.do-AI知识库.md">AI 知识库</a>。</p>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="rank">01</span>
-<span class="card-title">多模态模型为什么能去马赛克</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">不是猜，是从像素分布反推原文。</p>
-</summary>
-<div class="card-body">
-<p class="lead-p"><span class="label">原理</span>打码本质是对局部像素做有损替换。马赛克块的平均色保留了原区域的色彩分布，文字类图像里每个字符的笔画走向会以亮度梯度的形式残留，模型学的是从这种残留恢复到字符的概率分布。块越小、码越轻、字体越标准，恢复越准；块大到一定程度就只剩统计规律，还原不出来。</p>
-<p class="lead-p"><span class="label">今天站内</span><a href="https://linux.do/t/3371827" target="_blank" rel="noopener">astra6.3 逆向打微信马赛克</a>、<a href="https://linux.do/t/3373279" target="_blank" rel="noopener">我还就不信 6.3 能破解马赛克</a></p>
-<p class="callout"><span class="label">怎么用</span>理解了原理就知道两件事：一是这类能力会随模型变强而变强，二是它不可靠——同一个模型换个打码强度就失效。别把它当工具用。</p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="rank">02</span>
-<span class="card-title">工资构成拆成绩效，风险在哪</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">总额写进合同、构成不写，等于把裁量权交出去。</p>
-</summary>
-<div class="card-body">
-<p class="lead-p"><span class="label">原理</span>把工资拆成基本加绩效后，绩效部分在法律上属于浮动工资，公司可以依据考核制度调整。风险点有三个：考核制度是否公示并实际执行、绩效标准是否明确可量化、清零时有没有书面通知。三者缺一，公司的操作就有争议空间；三者齐备，员工很难主张。</p>
-<p class="lead-p"><span class="label">今天站内</span><a href="https://linux.do/t/3369274" target="_blank" rel="noopener">全公司统一扣了 60% 的工资</a></p>
-<p class="callout"><span class="label">怎么用</span>签合同前确认三件事：基本与绩效的比例、考核周期与历史达成率、过去三年有没有清零。要写进 offer 或附件，口头承诺不算。</p>
-</div>
-</details>
-<details class="card reveal">
-<summary class="card-head">
-<div class="head-row">
-<span class="rank">03</span>
-<span class="card-title">Agent 平台关停时，什么带得走</span>
-<svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-</div>
-<p class="card-brief">带得走的是提示词和知识库，带不走的是工作流编排。</p>
-</summary>
-<div class="card-body">
-<p class="lead-p"><span class="label">原理</span>文心智能体平台 12 月 31 日停运，插件、工作流、知识库全部失效。这类平台的资产分三层：知识库（文档，可导出）、提示词与人设（文本，可复制）、工作流编排（平台私有 DSL，通常无法迁移）。停服公告一般只提前两三周，临时迁移基本来不及。</p>
-<p class="lead-p"><span class="label">今天站内</span><a href="https://linux.do/t/3370538" target="_blank" rel="noopener">百度文心智能体平台 12 月 31 日停运</a></p>
-<p class="callout"><span class="label">怎么用</span>选平台时先看有没有导出功能；把关键提示词和知识库存一份在本地；工作流用标准协议（MCP、OpenAPI）描述，别用平台私有 DSL。</p>
-</div>
-</details>
-<p class="sec-note">知识库今天新增 4 条：Computer Use 的两条路径、localStorage 的边界、跨境支付风控、harness 对模型表现的影响。</p>
-</section>
-
-<section id="trend">
-<div class="sec-head"><span class="sec-num">06</span><div class="sec-head-text"><h2>涨的和掉的</h2><p class="sec-sub">与昨天同一口径，按每小时条数</p></div></div>
-<div class="table-wrap"><table><thead><tr><th>话题</th><th>上期/小时</th><th>本期/小时</th><th>方向</th></tr></thead><tbody>
-<tr><td class="cell-name">Muse</td><td class="cell-num">1.58</td><td class="cell-num">3.29</td><td class="cell-num">+108%</td></tr>
-<tr><td class="cell-name">学生认证 / 教育</td><td class="cell-num">1.08</td><td class="cell-num">1.85</td><td class="cell-num">+71%</td></tr>
-<tr><td class="cell-name">Opus / Claude</td><td class="cell-num">1.63</td><td class="cell-num">1.97</td><td class="cell-num">+21%</td></tr>
-<tr><td class="cell-name">抽奖 / 送福利</td><td class="cell-num">1.46</td><td class="cell-num">1.77</td><td class="cell-num">+21%</td></tr>
-<tr><td class="cell-name">Agent / MCP / 自动化</td><td class="cell-num">1.42</td><td class="cell-num">1.61</td><td class="cell-num">+13%</td></tr>
-<tr><td class="cell-name">封号 / 风控</td><td class="cell-num">1.67</td><td class="cell-num">1.49</td><td class="cell-num">-11%</td></tr>
-<tr><td class="cell-name">6.3 / Astra</td><td class="cell-num">3.75</td><td class="cell-num">3.29</td><td class="cell-num">-12%</td></tr>
-<tr><td class="cell-name">公益站 / 中转</td><td class="cell-num">0.92</td><td class="cell-num">0.80</td><td class="cell-num">-12%</td></tr>
-<tr><td class="cell-name">硬件 / GPU / VPS</td><td class="cell-num">1.75</td><td class="cell-num">1.37</td><td class="cell-num">-22%</td></tr>
-<tr><td class="cell-name">harness / 客户端</td><td class="cell-num">1.54</td><td class="cell-num">0.80</td><td class="cell-num">-48%</td></tr>
-<tr><td class="cell-name">DeepSeek / 1214 / dsf</td><td class="cell-num">3.54</td><td class="cell-num">1.81</td><td class="cell-num">-49%</td></tr>
-<tr><td class="cell-name">Computer Use / Skydive</td><td class="cell-num">1.00</td><td class="cell-num">0.36</td><td class="cell-num">-64%</td></tr>
-</tbody></table></div>
-<p class="sec-note" style="margin-top:16px">Computer Use 的热度退得比谁都快（-64%），harness 讨论也掉了一半；接棒的是 Muse（免费送词元）和学生认证（秋招季）。Astra 只掉 12%，稳在第一梯队。</p>
-<div class="oneline"><span>今日一句话</span><p>模型能力的边界在往前推，但真正决定日子好不好过的，还是工资条上那 60%。</p></div>
-</section>
-
-<section id="src">
-<div class="sec-head"><span class="sec-num">07</span><div class="sec-head-text"><h2>来源</h2><p class="sec-sub">本文引用的全部原帖</p></div></div>
-<details class="card reveal"><summary class="card-head"><div class="head-row"><span class="card-title">来源清单</span><span class="card-count">25 条</span><svg class="chev" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></div><p class="card-brief">每条都链回原帖，可以直接点开核对。</p></summary><div class="card-body"><ol class="src"><li><a href="https://linux.do/t/3370756" target="_blank" rel="noopener">gpt-6.3-astra超越gemini全系列登顶text arena成为最会聊天的模型</a></li><li><a href="https://linux.do/t/3372250" target="_blank" rel="noopener">claude code 让我很失望 去魅了</a></li><li><a href="https://linux.do/t/3369135" target="_blank" rel="noopener">卖plus代充被公司警告了</a></li><li><a href="https://linux.do/t/3375463" target="_blank" rel="noopener">免费送Muse 1B词元x42</a></li><li><a href="https://linux.do/t/3371685" target="_blank" rel="noopener">【已修复】0元瑞幸咖啡[京东秒送]</a></li><li><a href="https://linux.do/t/3375461" target="_blank" rel="noopener">免费 VPS 更新了，数量不多，看到速去</a></li><li><a href="https://linux.do/t/3373513" target="_blank" rel="noopener">中国学者利用 Astra 6.3 发现椭圆密码学的更快速算法，然后被封号</a></li><li><a href="https://linux.do/t/3375818" target="_blank" rel="noopener">为什么Linux Do突然删除了我的账号？</a></li><li><a href="https://linux.do/t/3373279" target="_blank" rel="noopener">我还就不信6.3能破解马赛克，难道我用的6.3是降智的？？</a></li><li><a href="https://linux.do/t/3370538" target="_blank" rel="noopener">百度文心智能体平台宣布 12 月 31 日停运，插件、工作流等将无法使用</a></li><li><a href="https://linux.do/t/3374964" target="_blank" rel="noopener">【Lindo】Linux Do 鸿蒙Next客户端 APPTest 审核中（已通过）【预约名额】</a></li><li><a href="https://linux.do/t/3373789" target="_blank" rel="noopener">咋不考虑rust重写python？</a></li><li><a href="https://linux.do/t/3371495" target="_blank" rel="noopener">第一次买VPS，从来没有这么爽过。</a></li><li><a href="https://linux.do/t/3370927" target="_blank" rel="noopener">谷歌ultra薅羊毛问题</a></li><li><a href="https://linux.do/t/3370992" target="_blank" rel="noopener">毕业后才发现，大学奖学金这么好拿</a></li><li><a href="https://linux.do/t/3369775" target="_blank" rel="noopener">到处在裁员，OPC这方案可行吗？</a></li><li><a href="https://linux.do/t/3369274" target="_blank" rel="noopener">公司不当人全公司统一扣了60%的工资</a></li><li><a href="https://linux.do/t/3374629" target="_blank" rel="noopener">【RelayFor】LDC商店限时开启，签到限时开启</a></li><li><a href="https://linux.do/t/3374954" target="_blank" rel="noopener">这位公益生图佬的公告 大半晚的给我看笑了 哈哈哈</a></li><li><a href="https://linux.do/t/3371827" target="_blank" rel="noopener">astra6.3可以逆向打微信、qq马赛克的图片了</a></li><li><a href="https://linux.do/t/3373168" target="_blank" rel="noopener">真正好用的pptx-skill</a></li><li><a href="https://linux.do/t/3371755" target="_blank" rel="noopener">【Crab Ai】你用我买单！！平台限时补贴免费300次gpt-6.3-astra！付费渠道gpt-6.3-astra全站5折计费！！！新老用户回帖均可免费领取5刀试用体验卡，新用户可领10刀！体验卡可用Claude。</a></li><li><a href="https://linux.do/t/3370828" target="_blank" rel="noopener">待业七年，20w网贷，我终于不逃避了</a></li><li><a href="https://linux.do/t/3370843" target="_blank" rel="noopener">30W左右新能源如何选择（ModelY 和问界M7）</a></li><li><a href="https://linux.do/t/3371431" target="_blank" rel="noopener">我的秋招结束，回顾一下今年</a></li></ol></div></details>
-</section>
-
-<footer>
-<p>数据源：linux.do latest.json（order=created，per_page=100）11 页 + 28 条单帖 JSON，抓取于 2026 年 12 月 17 日 10:02（北京时间）。</p>
-<p>正文覆盖 1390 条标题与 28 条首帖，热帖额外核对评论区。主题条数为标题关键词粗分类，一帖只归一类，另有 604 条闲聊未单列。</p>
-<p><a href="linux.do-AI知识库.md">知识拆解库</a> · <a href="2026-12-17-linuxdo.md">Markdown 版</a></p>
-</footer>
-<nav class="tabbar" aria-label="章节导航"><div class="tabbar-inner">
-<span class="progress" id="progress" aria-hidden="true"></span>
-<a class="tab" href="#themes" data-sec="themes">主题</a>
-<a class="tab" href="#models" data-sec="models">模型</a>
-<a class="tab" href="#earn" data-sec="earn">行动</a>
-<a class="tab" href="#hot" data-sec="hot">热帖</a>
-<a class="tab" href="#know" data-sec="know">知识</a>
-<a class="tab" href="#trend" data-sec="trend">涨跌</a>
-<span class="tab-sep" aria-hidden="true"></span>
-<span class="theme-group">
-<label class="theme-dot" for="th-light" title="浅色" aria-label="浅色主题"></label>
-<label class="theme-dot" for="th-dark" title="深色" aria-label="深色主题"></label>
-<label class="theme-dot" for="th-sepia" title="护眼" aria-label="护眼主题"></label>
-</span>
-</div></nav>
-</main>
-<script>
-window.addEventListener("error", function () { document.documentElement.classList.remove("js"); });
-document.documentElement.classList.add("js");
-(function () {
-  var els = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("in", "settled"); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        entry.target.addEventListener("transitionend", function () { entry.target.classList.add("settled"); }, { once: true });
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-  els.forEach(function (el) { io.observe(el); });
-})();
-(function () {
-  var KEY = "ld-theme";
-  var ids = { light: "th-light", dark: "th-dark", sepia: "th-sepia" };
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
-  var initial = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  var start = document.getElementById(ids[initial] || ids.light);
-  if (start) start.checked = true;
-  function bindTheme(k) {
-    var r = document.getElementById(ids[k]);
-    if (!r) return;
-    r.addEventListener("change", function () { if (r.checked) { try { localStorage.setItem(KEY, k); } catch (e) {} } });
-  }
-  bindTheme("light"); bindTheme("dark"); bindTheme("sepia");
-  var bar = document.getElementById("progress");
-  var secs = Array.prototype.slice.call(document.querySelectorAll("main section"));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab[data-sec]"));
-  function setActive(id) { tabs.forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-sec") === id); }); }
-  if (secs.length) setActive(secs[0].id);
-  if (secs.length && "IntersectionObserver" in window) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
-    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
-    secs.forEach(function (sec) { spy.observe(sec); });
-  }
-  var ticking = false;
-  function updateProgress() {
-    var doc = document.documentElement;
-    var max = doc.scrollHeight - window.innerHeight;
-    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    if (bar) bar.style.transform = "scaleX(" + ratio + ")";
-    ticking = false;
-  }
-  window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(updateProgress); }
-  }, { passive: true });
-  var barEl = document.querySelector(".tabbar");
-  function checkBar() {
-    if (!barEl) return;
-    var r = barEl.getBoundingClientRect();
-    var broken = r.height === 0 || r.top < 0 || r.top > window.innerHeight - 8;
-    document.documentElement.classList.toggle("bar-broken", broken);
-    barEl.style.top = broken ? (window.scrollY + window.innerHeight - Math.max(r.height, 62)) + "px" : "";
-  }
-  window.addEventListener("scroll", checkBar, { passive: true });
-  window.addEventListener("resize", checkBar);
-  setTimeout(checkBar, 500);
-  updateProgress();
-})();
-</script>
-</div>
-</body>
-</html>
+</body></html>
