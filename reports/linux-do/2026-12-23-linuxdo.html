@@ -1,0 +1,296 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-23-linuxdo</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+</style><body><section id="linux-do-社区日报" class="level1">
+<h1>Linux DO 社区日报</h1>
+<p><strong>2026.12.23　周三</strong>　｜　23.2 小时 · 1,246 个可见新增主题 · 53.7 条/小时　｜　12-22 09:54:31 → 12-23 09:06:20（北京时间）</p>
+<p><strong>今日导读</strong>　<a href="#google-refund">Gemini 黑五退款与闲时额度</a> 成为本期高频讨论；<a href="#kimi-flash">Kimi K3.2 Flash</a> 从昨日预热转为正式上线，社区连带测起订阅扣费；<a href="#memodock">记忆坞</a> 想解决多个 AI 之间断掉的上下文；<a href="#figure-loop">Figure 真实世界强化学习</a> 把失败样本也纳入机器人训练；<a href="#host-security">远程主机失陷复盘</a> 再次提醒：AI 工具使用的凭证与网络边界必须先管理好。</p>
+<p><a href="#news">01 要闻</a>　<a href="#tech">02 技术</a>　<a href="#tools">03 工具</a>　<a href="#cases">04 案例</a>　<a href="#todo">05 行动</a>　<a href="#qa">06 面试</a></p>
+<section id="news" class="level2">
+<h2><b>01</b> 社区要闻与平台动态</h2>
+<p>社区治理 · 订阅波动 · 服务权益 · 安全规范</p>
+<section id="社区治理青春版放开后如何维护技术讨论氛围" class="level3">
+<h3>社区治理｜青春版放开后，如何维护技术讨论氛围</h3>
+<p><a href="https://linux.do/t/3405774">原帖：论青春版注册放开后L站风气变化</a> 在采集快照中为 <strong>771 个话题点赞、128 条帖子回复（帖子数减首帖）</strong>，是可见新增主题里点赞最多的一条。作者观察到部分评论的敌意和泛化攻击有所增加，主动澄清不针对任何注册类别。评论区一方面认为人数增长会带来差异，另一方面担心举报机制可能让正常意见表达变得谨慎。</p>
+<p><strong>今日判断</strong>　不要从几个例子推断整个新用户群体。更可实施的是让提问模板、举报规则、理由反馈与优质内容发现机制协同，既降低恶意交流，也避免让正常争论失去空间。上述为社区讨论，不是官方新规。</p>
+</section>
+<section id="google-refund" class="level3">
+<h3>订阅风控｜谷歌怎么突然清退黑五了？</h3>
+<p><a href="https://linux.do/t/3408121">12-22 16:58 原帖</a>　采集时约 <strong>247 条回复、7,587 次浏览</strong>。作者称没有提前收到预警便退款，此后<a href="https://linux.do/t/3408639">另一位用户也报告折价退款</a>，部分评论表示未用代理服务也出现退款；<a href="https://linux.do/t/3409633">退款条件讨论</a> 又提出账户地区、购买路径和风控历史等假设。<a href="https://linux.do/t/3411689">12-23 08:14 的后续帖</a> 显示部分账户仍可使用，不能把所有黑五用户都判定为已经失去权益。</p>
+<p><strong>另一个方向</strong>　<a href="https://linux.do/t/3409609">12-22 20:57 社区截图帖</a> 显示 Gemini 客户端实验性提高闲时用量的提示，给出的美西时间为 12:00–22:00，冬令时对应北京时间 04:00–14:00。具体倍数、账户覆盖范围尚未取得官方统一说明。</p>
+<p><strong>建议</strong>　核对自己账户的官方订阅页、付款记录和邮件；需要申诉时使用官方支持入口。没有统一公开退款依据，不把地区、付款方式或第三方接入情况当成已证实的触发条件。企业流程不要依赖尚未确认的优惠资格或闲时临时额度。</p>
+</section>
+<section id="产品权益阿里token-自由岛社区讨论" class="level3">
+<h3>产品权益｜阿里“Token 自由岛”社区讨论</h3>
+<p><a href="https://linux.do/t/3406200">12-22 12:39 原帖</a> 转述浙江嵊泗黄龙岛面向旅居游客和数字游民的 AI 权益计划。发帖者引用媒体消息称：符合规定的登岛游客可领取千问办公一年会员，长期旅居创业者可申请额外权益。该帖采集时 141 个话题点赞，评论围绕额度、实用性与宣传价值展开。</p>
+<p><strong>状态</strong>　这里只记录社区转述；未独立核验申领规则、资质、活动周期，不能视为每位游客自动获得固定 Token。真正值得观察的是地方公共服务如何把 AI 使用能力转成商家、民宿和社区可直接获取的服务。</p>
+</section>
+<section id="应用安全claude-行为规范不是生产安全证明" class="level3">
+<h3>应用安全｜Claude 行为规范不是生产安全证明</h3>
+<p><a href="https://linux.do/t/3407301">12-22 15:14 论坛消息</a> 讨论 Anthropic 更新 Claude Constitution 引发的安全争论。<a href="https://www.anthropic.com/news/updating-claudes-constitution">Anthropic 官方说明</a> 确认新版强调长时自主工作中的人类审批、合法界限与人类主导的决策。评论中有质疑政策与实际表现是否一致。</p>
+<p><strong>启示</strong>　模型发布的原则、训练方法和实际生产表现是不同层次。高影响动作不能只靠模型声明来保证，应在产品端设置审批、最小权限、日志和风险回归。</p>
+<blockquote>
+<p><strong>今日判断</strong>　热门内容从前一期的新模型发布转向账户能否持续使用、平台规则如何落实和 AI 工作流如何迁移。与其押注单个低价方案，不如先让项目资料、质量基准和调用边界脱离单一厂商。</p>
+</blockquote>
+</section>
+</section>
+<section id="tech" class="level2">
+<h2><b>02</b> 模型与技术进展</h2>
+<p>Kimi Flash · 跨服务模型评估 · 机器人学习 · 物理设计</p>
+<section id="kimi-flash" class="level3">
+<h3>Kimi K3.2 Flash：预热兑现，但 API 与开放权重仍有时间差</h3>
+<p><a href="https://linux.do/t/3405067">发布帖</a> 与<a href="https://linux.do/t/3405371">中文发布整理</a> 均在本期新增。根据 <a href="https://www.kimi.com/en/blog/kimi-k3-2-flash">Kimi 官方技术博客</a>，这款小型快速模型面向高吞吐文档处理、代码探索和低延迟辅助场景，支持约 100 万 Token 上下文和原生图像／视频输入。已在 Kimi 自身产品逐步推出，开发者 API 与权重预计之后开放，因此不要把发布会定价理解为 API 已普遍可用。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">计划的 API 每百万 Token 价格（官方博客）</th>
+<th style="text-align: right;">美元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">非缓存输入</td>
+<td style="text-align: right;">$0.30</td>
+</tr>
+<tr>
+<td style="text-align: left;">输出</td>
+<td style="text-align: right;">$1.20</td>
+</tr>
+<tr>
+<td style="text-align: left;">命中缓存输入</td>
+<td style="text-align: right;">$0.006</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://linux.do/t/3405450">社区 Allegretto 测试</a> 在 12-22 13:00 主动勘误：作者发现旧订阅短窗占月预算比例从 5h 的 4% 到 8%，7d 的 20% 到 40%，据此修订了扣费换算，而不是月总量翻倍。它是单个订阅的实测，不能套用到所有会员。另一个<a href="https://linux.do/t/3405360">鹈鹕生成测试</a> 展示速度和视觉结果，评论仍争论实际成本及高峰稳定性。</p>
+<p><strong>验证方法</strong>　固定任务集，将输入、缓存命中、输出、等待时间、验收成功和重跑分开记录。短窗充足并不代表月预算变大；API 和订阅也不是同一种计费单位。</p>
+</section>
+<section id="怎么区分模型降智与服务链路差异" class="level3">
+<h3>怎么区分“模型降智”与服务链路差异？</h3>
+<p><a href="https://linux.do/t/3407763">高赞讨论</a> 建议反馈体验变化时说明是否经过第三方服务；采集时 331 个话题点赞，但评论同时存在直连和代理都出现质量波动的说法。<a href="https://linux.do/t/3406464">三家服务同题鹈鹕对照</a> 则固定一项 SVG 动画任务，比较不同服务的结果，并显示同名模型在不同提供方和推理配置中可能呈现不同风格。今晨<a href="https://linux.do/t/3411462">Opus 5.6 游戏开发体验</a> 又报告，在其使用场景中没有显著优于旧版；这一条也是作者体验，不是通用结论。</p>
+<p><strong>关键区别</strong>　供应商路由、推理预算、并发、工具和上下文缓存都可能影响结果，不能用一次 demo 或私有响应的风格推断底层模型。先采用官方客户端或授权 API 的同一账户条件，构造对照，记录模型标识、时间和可重复性；独立核对服务通知。</p>
+</section>
+<section id="figure-loop" class="level3">
+<h3>Figure：The Loop 实体机器人集群学习</h3>
+<p><a href="https://linux.do/t/3410936">今晨 01:13 社区转载</a> 引出 <a href="https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale">Figure 官方 12-22 发布</a>。企业称其设施中有 <strong>400 台机器人</strong>，在相近的物理环境中练习清洗餐具和装洗碗机；每 5 分钟集中汇总成功与失败经验，更新策略后再向机器人群组发布。</p>
+<p><strong>技术价值</strong>　把数据回收、对照实验、模型更新和实物执行变成闭环，让奖励设计 A/B 比较在真实环境中可控。官方没有披露在陌生家庭的通用成功率、长期运行成本或事故数据；从实验设施推断商业部署仍为推演。可借鉴到软件 Agent：记录失败轨迹比只收藏优秀 demo 更有价值。</p>
+</section>
+<section id="claude-3d-builds从聊天到物理图纸" class="level3">
+<h3>Claude 3D Builds：从聊天到物理图纸</h3>
+<p><a href="https://linux.do/t/3406098">原帖 3406098</a> 介绍新 3D 工具，论坛也有人质疑许愿式 CAD 是否能用于生产。<a href="https://claude.com/changelog/design-3d-parts-in-claude">Claude 官方 12-21 更新页</a> 证实 Beta 可创建、细化设计并进行预估性的仿真或应力检查，向 Pro、Max、Ultra 开放，并且占用计划额度。</p>
+<p><strong>验证方法</strong>　挑一个不承重的普通桌面收纳件：先明确尺寸、公差、材料和打印可行性，再复核干涉、导出文件与实物尺寸。Beta 的设计预览与工程认证是两回事；涉及承重或安全的结构需专业审核。</p>
+</section>
+</section>
+<section id="tools" class="level2">
+<h2><b>03</b> 工具与服务观察</h2>
+<p>本地记忆 · RAG/MCP · 搜索接口 · 密码库 · 本地字幕 · 任务管理</p>
+<section id="memodock" class="level3">
+<h3>记忆坞 MemoDock｜跨多个 AI 保存项目决策</h3>
+<p><a href="https://linux.do/t/3405129">原帖：AI换了一家又一家，聊天记录和记忆能不能跟着我走？</a>　<a href="https://github.com/Evvvvvvvan/MemoDock">GitHub</a>　Apache-2.0。</p>
+<p>作者提供本地对话整理、跨客户端迁移、全文检索，以及通过 MCP 共享已确认项目记忆的方案。Go 和 Viva、SQLite 本地存储，原帖称支持网页 AI 收录、本地历史同步和多种原生会话格式。作者明确指出：只有文本问答可以搬运，工具记录、附件和权限不随会话转移；跨设备融合也属后续计划。</p>
+<p><strong>亮点</strong>　把事实、经验、操作过程、项目状态与原始对话关联，而不是把任何聊天都自动当作可靠记忆。导入前备份目标会话；先用合成项目验证，不把工作秘密迁到未经批准的服务。复用经验时要区分已验证和待验证。</p>
+</section>
+<section id="rag-agent-mcp-工作台把第一条有出处的回答跑通" class="level3">
+<h3>RAG + Agent + MCP 工作台｜把第一条有出处的回答跑通</h3>
+<p><a href="https://linux.do/t/3406983">原帖 3406983</a>　<a href="https://github.com/Wyatt-Happy/mcp-rag-agent">GitHub</a>。</p>
+<p>作者展示知识库、文件摄取、混合检索、引用、工具调用与身份／审计等能力，注明全量本地部署资源要求较高，也可接 API。项目 README 可供进一步核验，但安全宣称与业务质量未在本期独立测试。</p>
+<p><strong>适用</strong>　做企业知识库或内部问答的技术预研。验收时先选 10 条可回答、5 条无答案、5 条越权数据问题，核对引用正确率、权限拒绝和无证据时的拒答，再评估复杂工具能力。</p>
+</section>
+<section id="keenable网页搜索与抓取-api" class="level3">
+<h3>Keenable｜网页搜索与抓取 API</h3>
+<p><a href="https://linux.do/t/3411027">今晨原帖 3411027</a>　<a href="https://keenable.ai/pricing">官方定价</a>。</p>
+<p>作者称已在 AI 助手接入成功，可获取网页正文；官方明确每组织每月 100,000 次免费请求，公开用量计费档为每千次 $4；一次搜索或抓取目前各消耗一个额度，组织创建日按月重置。不同请求模式包括索引副本和实时抓取，需区分数据时效。</p>
+<p><strong>亮点</strong>　对检索 Agent 适合把「找页面」与「核读原文」拆开，用接口测量实时性和调用成本。免费额度变化须看官网实际账单；不把密钥写进聊天、日志或代码提交；不要为额度而开多个账户。</p>
+</section>
+<section id="keeva跨平台本地优先的密码库" class="level3">
+<h3>Keeva｜跨平台本地优先的密码库</h3>
+<p><a href="https://linux.do/t/3410790">今晨 00:22 原帖 3410790</a>　<a href="https://github.com/iamdennisme/keeva">GitHub</a>。</p>
+<p>该仓库以 Rust 共享内核实现 KDBX 4.0/4.1 兼容，作者称有多端客户端、TOTP、加密离线缓存和生物识别解锁。项目采用 Apache-2.0，已确认仓库公开；未独立审计加密实现、发布链或客户端遥测。</p>
+<p><strong>适用</strong>　想保留标准密码库文件而不被单一厂商绑定的人。先使用不存在真实凭证的测试数据库验证迁移、离线恢复、并发冲突及导出兼容性，不要直接迁移主密码库。</p>
+</section>
+<section id="whicc-winwindows-本地语音识别与实时字幕" class="level3">
+<h3>whicc-win｜Windows 本地语音识别与实时字幕</h3>
+<p><a href="https://linux.do/t/3408953">原帖 3408953</a>　<a href="https://github.com/nbzz/whicc-win">Windows 仓库</a>　<a href="https://github.com/nbzz/whicc">macOS 仓库</a>。</p>
+<p>作者把系统音频转成流式文字，再增量翻译并悬浮显示；Windows 版主要用 NVIDIA CUDA 推理，称可选择本地或在线翻译服务。作者介绍默认完整模型及运行库约 10.65 GB；实际显存要求和字幕延迟未独立测量。Windows 仓库为带有 NO CLAUDE 条款的 MITNC 标识许可，商业使用或二次分发须先阅读实际许可证，不能笼统当作标准 MIT。</p>
+<p><strong>验证方法</strong>　同一段三分钟合成／公开授权音频，记录首字延迟、字幕跟随延迟、专有名词准确率和显存峰值。接入在线模型时另测网络延迟与音频数据流向。</p>
+</section>
+<section id="今序-dayweave将待办捕获与实际排期分开" class="level3">
+<h3>今序 Dayweave｜将待办捕获与实际排期分开</h3>
+<p><a href="https://linux.do/t/3405128">原帖 3405128</a>　<a href="https://github.com/haoyz629/dayweave">GitHub</a>。</p>
+<p>作者把灵感放入待安排池，随后拖到具体时间轴；逾期任务可以重新排期，内置番茄计时与专注趋势，还提供默认关闭的 MCP 服务。该设计把「记住事情」与「决定何时做」分开，减少无限延后创建任务的负担。</p>
+<p><strong>验证方法</strong>　从 10 条待办开始；记录安排耗时、过期重复项、专注时长准确性和重新规划次数。开启 MCP 前检查它允许修改哪些日程，先用测试数据。</p>
+</section>
+</section>
+<section id="cases" class="level2">
+<h2><b>04</b> 场景案例与可复用做法</h2>
+<p>授权边界 · 交接完整性 · 安全恢复 · 设计交付</p>
+<section id="host-security" class="level3">
+<h3>案例一｜远程主机失陷后，凭证风险扩散到其他服务器</h3>
+<p><a href="https://linux.do/t/3406340">原帖：悲报…记录一下昨晚主机被入侵全过程</a>。</p>
+<p><strong>痛点</strong>　作者为从外部操控家中 Windows 主机建立远程访问通道，随后发现账户、主机文件和部分服务器访问出现异常。</p>
+<p><strong>处理</strong>　作者报告关闭暴露通道、收紧来源限制、更换凭据并检查日志；自述部分程序被清除，而资料损失程度仍在评估。没有观察到大量出站流量并不能排除凭证或少量数据泄漏。本期不复述攻击步骤或具体地址。</p>
+<p><strong>可复用方法</strong>　先阻断已知暴露，保存必要日志和证据，在干净设备轮换或吊销关联凭据，确认备份可恢复后再重建。平时使用最小授权、独立密钥和可撤销会话；已发生异常时让专业人员判断恢复完整性。AI 只辅助证据梳理，不自行认定攻击归因。</p>
+</section>
+<section id="案例二多人多模型接手时不能只转最后一稿" class="level3">
+<h3>案例二｜多人多模型接手时，不能只转最后一稿</h3>
+<p><a href="https://linux.do/t/3405129">MemoDock 原帖</a> 的作者在开发过程中遇到额度不足，尝试将另一客户端的对话迁入 Codex，并报告 4 轮共 32 条消息逐条匹配，续聊后的两条新增消息同步成功。</p>
+<p><strong>边界</strong>　这是开发者自测，不是跨版本或真实企业项目的完整恢复。源聊天中的工具执行、附件、权限及文件修改没有自动迁移。</p>
+<p><strong>可复用方法</strong>　建立独立的交接清单：仓库与分支、工作目标、约束、最终决定、失败尝试、未完成测试、证据链接和执行权限。验收标准不是「对话能打开」，而是新接手者在不重复执行副作用操作的前提下正确找出下一步并通过基准。</p>
+</section>
+<section id="案例三非专业建模者用多模型制作可分层的-3d-形象" class="level3">
+<h3>案例三｜非专业建模者用多模型制作可分层的 3D 形象</h3>
+<p><a href="https://linux.do/t/3405431">原帖 3405431</a> 展示作者使用 GPT-6.3-Astra、Gemini-4-Neon、Tripo 与 Blender 处理 Q 版形象，分别整理人物、头发和服装，并展示三视图及分层截图。</p>
+<p><strong>问题与方案</strong>　生成工具提供初始形状与构思，传统 3D 软件修整结构及动画。作者称总体满意；没有真实打印尺寸、生产返工成本或专业模型对照，因此不能视为工业级成果。</p>
+<p><strong>可复用方法</strong>　明确参考图、网格结构、模型单位、可编辑图层和导出格式，先验形态再验拓扑。保留中间资产与人工决策。将同样的思路映射到文档和产品设计，AI 生成交付物应允许二次修改而不是锁死为漂亮截图。</p>
+</section>
+<section id="案例四大睡理论其实是长时任务管理问题" class="level3">
+<h3>案例四｜“大睡理论”其实是长时任务管理问题</h3>
+<p><a href="https://linux.do/t/3411350">今晨 04:34 原帖 3411350</a> 提议在睡前给 AI 分配长任务，醒来后再核对输出。评论补充，人不应只拼额度，应培养判断力、表达与审美。</p>
+<p><strong>可复用方法</strong>　把长任务切成可检查的工作批次，任务前约定写入目录、最大预算、失败停机条件、人工审批阈值。权限受限的资料收集和本地测试可以低风险并行；推送、付款、发送与破坏性操作独立确认。醒来后先看日志和验证结果再接受产物，不能用运行时间替代验收。</p>
+<blockquote>
+<p><strong>共通方法</strong>　把原始证据、可执行权限和最终交付拆开。任何自动化都必须能追溯、可中断、能恢复，并让负责人判断是否达到实际业务目标。</p>
+</blockquote>
+</section>
+</section>
+<section id="todo" class="level2">
+<h2><b>05</b> 今日行动</h2>
+<p>先保护凭证，再做成本对照，最后验证项目连续性</p>
+<section id="p0做一次远程访问和密钥自查15-分钟" class="level3">
+<h3>P0｜做一次远程访问和密钥自查（15 分钟）</h3>
+<p><strong>依据与动作</strong>　结合 <a href="https://linux.do/t/3406340">远程主机失陷复盘</a>，列出自己有管理权限的远程访问入口和 AI 工具的凭据使用范围。逐项确认来源限制、身份验证、密钥用途、失效方式、日志与备份。不测试不属于自己的主机，不复制真实密钥。</p>
+<p><strong>完成标准</strong>　每个入口均能对应所有者、必要用途及可撤销的身份；无法说明用途的权限列待处理，不主动触发不可逆更改。</p>
+</section>
+<section id="p1建立五条固定任务的模型配额与质量测试" class="level3">
+<h3>P1｜建立五条固定任务的模型配额与质量测试</h3>
+<p><strong>依据与动作</strong>　结合 <a href="https://linux.do/t/3405450">Kimi 短窗勘误</a> 和 <a href="https://linux.do/t/3406464">模型服务对照</a>。选择文档提取、短代码、长上下文、数据校验和 Agent 查资料五种合成任务。仅用现有授权额度和官方可用接口，记录输入／输出、缓存、耗时、错误及通过结果；不因配额压力而追加付费或换号。</p>
+<p><strong>完成标准</strong>　形成五行实验表；在相同质量下比较单次通过成本，而不是比较宣传榜单或额度百分比。</p>
+</section>
+<section id="p2设计可迁移的个人项目进度记录" class="level3">
+<h3>P2｜设计可迁移的个人项目进度记录</h3>
+<p><strong>依据与动作</strong>　借鉴 <a href="https://linux.do/t/3405129">记忆坞</a>。选任一无隐私的练习项目，记录目标、当前状态、已确认决定、失败方案、下一步和对应证据；让另一模型仅凭清单理解任务，不需要导入整个私人聊天或修改电脑配置。</p>
+<p><strong>完成标准</strong>　另一模型能解释当前阻塞和下一步，且不会把待办当作已完成，也不会重复有副作用的操作。</p>
+<blockquote>
+<p><strong>今日一句话</strong>　模型能力会更新，真正属于你的资产是可迁移的决策、可验证的质量标准和可控的权限。</p>
+</blockquote>
+</section>
+</section>
+<section id="qa" class="level2">
+<h2><b>06</b> 面试练习</h2>
+<p>模型选择 · 知识库交付 · Agent 安全　｜　基于当期话题的模拟题，非真实企业题库</p>
+<section id="q1-你如何判断一个较便宜的-flash-模型能否替代旗舰模型" class="level3">
+<h3>Q1　你如何判断一个较便宜的 Flash 模型能否替代旗舰模型？</h3><details open><summary>参考回答与追问</summary>
+<p>某企业每天处理大量文档抽取和少量复杂研判，业务要求低时延、低错误成本，还受短窗与月用量限制。</p>
+<ol type="1">
+<li><strong>澄清目标</strong>　按文档抽取、分类、研判和异常复核拆任务，确定准确率、可接受延迟和人工复核成本。</li>
+<li><strong>建立评测集</strong>　取代表性且已获许可的数据，固定输入、推理配置、缓存策略和执行环境，给每类任务定义人工或程序评分标准。</li>
+<li><strong>分层路由</strong>　Flash 优先处理确定性强、高吞吐任务；低置信结果与复杂异常交给更强模型或人工，而不是普遍切换。</li>
+<li><strong>测量成本</strong>　按一次合格结果的综合成本统计，包含重试、缓存、人工复核、P95 延迟和失败影响；区分 API 单价与订阅窗口。</li>
+<li><strong>回归与退出</strong>　设质量下限、错误预算、供应商故障降级、可回滚的路由配置和持续评估机制。</li>
+</ol>
+<p><strong>追问</strong>　新模型的短窗额度多了，能直接提高月任务量吗？不能。先核对月度费用和使用上限、短窗占比、单任务 Token 与质量。窗口调整不一定增加月总额度。</p>
+<p>参考：<a href="https://linux.do/t/3405067">Kimi 发布帖</a> · <a href="https://linux.do/t/3405450">订阅实测勘误</a></p>
+</details></section>
+<section id="q2-企业-rag-接上-mcp-工具后怎样设计有出处的回答和权限管理" class="level3">
+<h3>Q2　企业 RAG 接上 MCP 工具后，怎样设计有出处的回答和权限管理？</h3><details open><summary>参考回答与追问</summary>
+<p>客户希望从合同、项目文档、知识库问答中取得可追溯信息，并让 Agent 在必要时使用内部工具。</p>
+<ol type="1">
+<li><strong>澄清范围</strong>　明确用户身份、可访问文档、工具读写范围、敏感字段和结果格式。</li>
+<li><strong>数据治理</strong>　摄取时记录文档 ID、版本、位置与所属权限；混合检索必须提前过滤越权候选。</li>
+<li><strong>检索与引用</strong>　重排候选、将答案句子绑定到实际文档片段；无证据时拒绝或提示缺失，不伪造出处。</li>
+<li><strong>工具边界</strong>　服务端验证调用者权限，工具输入采用约束 schema；副作用动作单独审批、审计、限速并支持幂等。</li>
+<li><strong>交付验收</strong>　分别评测引用正确率、召回、越权拒绝率、无答案拒答、延迟与成本；保留版本和日志，实现回归及回滚。</li>
+</ol>
+<p><strong>追问</strong>　如果内部 RAG 已经检索到合同，但用户无权限看其中一项字段怎么办？只返回允许访问的数据，必要时使用专门的按字段授权服务；不能让模型读完整合同再期待它不泄密。</p>
+<p>参考：<a href="https://linux.do/t/3406983">RAG/MCP 工作台</a></p>
+</details></section>
+<section id="q3-你如何让一个后台-agent-长任务接力给另一模型" class="level3">
+<h3>Q3　你如何让一个后台 Agent 长任务接力给另一模型？</h3><details open><summary>参考回答与追问</summary>
+<p>一项本地工具测试耗时数小时，途中模型额度耗尽，需要切换模型接手，但不得重复写文件或丢失已有决策。</p>
+<ol type="1">
+<li><strong>划定状态</strong>　明确哪些操作已提交、哪些只在临时目录、哪些验证未运行；记录对应版本和执行记录。</li>
+<li><strong>保存上下文</strong>　将需求、最终决定、拒绝方案、测试结果及未解决风险写成结构化交接材料，并关联来源；不迁移不需要的私人数据。</li>
+<li><strong>权限与隔离</strong>　新执行者只得到指定目录和必要读写权限，不继承原客户端的访问授权，不复制凭据。</li>
+<li><strong>恢复与幂等</strong>　在执行前验证目标文件与当前工作状态，使用检查点、操作记录和唯一标识，避免双重提交。</li>
+<li><strong>验证和停止</strong>　预先规定额度底线、超时、失败门槛和高影响动作审批；通过最新基准后才声明完成。</li>
+</ol>
+<p><strong>追问</strong>　如果聊天迁移后任务上下文完整，但新客户端没有原来的工具权限呢？按当前客户端权限重新判断；继续允许的只读核查，不应假借旧会话的授权自动执行。</p>
+<p>参考：<a href="https://linux.do/t/3405129">记忆坞</a> · <a href="https://linux.do/t/3411350">长时 Agent 工作讨论</a></p>
+</details></section>
+<section id="数据口径与来源索引" class="level3">
+<h3>数据口径与来源索引</h3>
+<p>本期读取 <a href="https://linux.do/latest?order=created">Linux DO 新主题列表</a> 及其 JSON 列表，按 <code>created_at</code> 严格晚于上一期公布的 12-22 09:54:31.059（北京时间）筛选，按主题 ID 去重；本次最晚主题创建于 12-23 09:06:20.385。获取 13 页，每页 100 条原始记录，共 1,300 条，窗口内去重后 1,246 条。34 个选中原帖成功读取；正文按完整性和实际阅读价值择优呈现，非 34 个都收录。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">时间窗口</th>
+<th style="text-align: right;">可见主题数</th>
+<th style="text-align: right;">时长</th>
+<th style="text-align: right;">每小时主题数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">12-22 09:54:31 – 24:00</td>
+<td style="text-align: right;">1,083</td>
+<td style="text-align: right;">14.09 小时</td>
+<td style="text-align: right;">76.9</td>
+</tr>
+<tr>
+<td style="text-align: left;">12-23 00:00 – 09:06:20</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">9.11 小时</td>
+<td style="text-align: right;">17.9</td>
+</tr>
+<tr>
+<td style="text-align: left;">合计</td>
+<td style="text-align: right;">1,246</td>
+<td style="text-align: right;">23.20 小时</td>
+<td style="text-align: right;">53.7</td>
+</tr>
+</tbody>
+</table>
+<p>数据为分页实时快照，浏览、点赞和回复会变化；分页期间新增、删除、权限变化可能影响覆盖完整性，未做站方全量导出核对。「回复」按帖子数减首帖计，不与 API 其他 reply_count 定义混用。昨日白天与今日夜间窗口不同，不以条数直接判断活跃趋势。新主题以创建时间而非最后回复时间计，已过滤上期截止前主题。价格、账户政策与开源能力仅为来源所载和核验日状态；未完成独立复现的地方均区分作者自述、官方资料和编辑建议。</p>
+<p><strong>社区与订阅原帖</strong>：<a href="https://linux.do/t/3405774">3405774</a> · <a href="https://linux.do/t/3408121">3408121</a> · <a href="https://linux.do/t/3408639">3408639</a> · <a href="https://linux.do/t/3409633">3409633</a> · <a href="https://linux.do/t/3411689">3411689</a> · <a href="https://linux.do/t/3409609">3409609</a> · <a href="https://linux.do/t/3406200">3406200</a> · <a href="https://linux.do/t/3407301">3407301</a>。</p>
+<p><strong>技术原帖</strong>：<a href="https://linux.do/t/3405067">3405067</a> · <a href="https://linux.do/t/3405371">3405371</a> · <a href="https://linux.do/t/3405450">3405450</a> · <a href="https://linux.do/t/3405360">3405360</a> · <a href="https://linux.do/t/3407763">3407763</a> · <a href="https://linux.do/t/3406464">3406464</a> · <a href="https://linux.do/t/3411462">3411462</a> · <a href="https://linux.do/t/3410936">3410936</a> · <a href="https://linux.do/t/3406098">3406098</a>。</p>
+<p><strong>工具与场景原帖</strong>：<a href="https://linux.do/t/3405129">3405129</a> · <a href="https://linux.do/t/3406983">3406983</a> · <a href="https://linux.do/t/3411027">3411027</a> · <a href="https://linux.do/t/3410790">3410790</a> · <a href="https://linux.do/t/3408953">3408953</a> · <a href="https://linux.do/t/3405128">3405128</a> · <a href="https://linux.do/t/3406340">3406340</a> · <a href="https://linux.do/t/3405431">3405431</a> · <a href="https://linux.do/t/3411350">3411350</a>。</p>
+<p><strong>一手资料与仓库</strong>：<a href="https://www.kimi.com/en/blog/kimi-k3-2-flash">Kimi K3.2 Flash</a> · <a href="https://www.anthropic.com/news/updating-claudes-constitution">Anthropic Constitution</a> · <a href="https://claude.com/changelog/design-3d-parts-in-claude">Claude 3D Builds</a> · <a href="https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale">Figure The Loop</a> · <a href="https://keenable.ai/pricing">Keenable</a> · <a href="https://github.com/Evvvvvvvan/MemoDock">MemoDock</a> · <a href="https://github.com/Wyatt-Happy/mcp-rag-agent">mcp-rag-agent</a> · <a href="https://github.com/iamdennisme/keeva">Keeva</a> · <a href="https://github.com/nbzz/whicc-win">whicc-win</a> · <a href="https://github.com/nbzz/whicc">whicc</a> · <a href="https://github.com/haoyz629/dayweave">Dayweave</a>。</p>
+</section>
+</section>
+</section>
+</body></html>
