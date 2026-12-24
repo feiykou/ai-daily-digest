@@ -1,0 +1,261 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-24-linuxdo</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+</style><body><section id="linux-do-社区日报" class="level1">
+<h1>Linux DO 社区日报</h1>
+<p><strong>2026.12.24　周四</strong>　｜　公开可读样本 · 13 个独立主题　｜　12-23 09:06:20 → 12-24 09:16（北京时间）</p>
+<p><strong>今日导读</strong>　<a href="#ios-app">官方 iOS App 1.0.6</a> 把宽屏和跨设备阅读带到新版本；<a href="#dsh-go">DSH Go 仓库访问风波</a> 的公开页面现可读取；<a href="#harness-test">四模型 × 四 Harness</a> 的个人评测让交付成本成为主角；<a href="#difftutor">DiffTutor</a> 从 Git 改动出发帮助理解代码；<a href="#refactor">重构先建立基线</a> 是本期值得转化为工程习惯的建议。</p>
+<p><a href="#news">01 要闻</a>　<a href="#tech">02 技术</a>　<a href="#tools">03 工具</a>　<a href="#cases">04 案例</a>　<a href="#todo">05 行动</a>　<a href="#qa">06 面试</a></p>
+<p><strong>统计范围</strong>　以 12-23 日报截止时刻为起点，覆盖约 24.16 小时。通过公开网页索引的最新话题、周榜、日榜及开发调优栏目选题，逐篇打开首帖核验创建时间，纳入 <strong>13 个不同主题</strong>（昨天 10 个、今天 3 个）；与 12-23 日报引用的 26 个主题 ID 无重复。由于未获得完整的公开主题分页及全量创建记录，本期是<strong>公开可追溯选题样本，而非社区全量新增数或热度排名</strong>；不与前一期 1,246 个可见主题做增幅比较。首帖日期按网页显示 UTC 时间转为北京时间，当日采集时点为约 09:16。</p>
+<section id="news" class="level2">
+<h2><b>01</b> 社区要闻与平台动态</h2>
+<p>社区公告 · 仓库可用性 · 订阅管理</p>
+<section id="ios-app" class="level3">
+<h3>官方 iOS App 1.0.6：宽屏、手表与跨设备接力</h3>
+<p><strong>12-23 10:16｜官方社区公告。</strong> 新版重点改进阅读与通知：宽屏达到 <strong>740pt</strong> 时可选择分栏布局，支持 Apple Watch 查看升级进度，新增锁屏和桌面小组件、快捷指令，增加 Handoff 接力，并将网页版收藏侧栏带入移动端。公告还称安装包明显缩小、部分忽略及拉黑行为和网页对齐。</p>
+<p><strong>产品观察</strong>　移动端升级的价值是减少设备切换时的重新定位和操作次数。实际体验仍应检查宽屏布局、阅读位置延续和通知准确性，不能直接用公告替代测试结果。</p>
+<p>来源：<a href="https://linux.do/t/topic/3412507">官方发布帖</a> · <a href="https://apps.apple.com/app/linux-do-community/id6758321192">App Store（公告所附入口）</a>。商店页面本次未能独立打开，以上版本信息取自社区公告。</p>
+</section>
+<section id="dsh-go" class="level3">
+<h3>DSH Go 仓库访问风波：可用性需要独立核实</h3>
+<p><strong>12-23 20:48｜社区消息。</strong> 论坛有人称一个拥有约七万星的 DSH Go 仓库被删除，引发关于托管平台可用性的讨论。本次另行打开该项目的 GitHub 公开页面，页面已显示 Public，并可读取项目介绍，因此<strong>不能继续断言该项目当前被删除</strong>；不可用是暂时性还是其他原因，也没有平台公告证实。</p>
+<p><strong>可复用提醒</strong>　为项目保留受授权的本地版本、提交号和必要的发行清单，检查匿名访问与 CI 依赖，发生异常先验证仓库可用性，再进行恢复或通知，避免把登录态正常当作公开服务正常。</p>
+<p>来源：<a href="https://linux.do/t/topic/3417003">社区报道</a> · <a href="https://github.com/ccch1mneyyy/dsh-Go">GitHub 项目页</a>。</p>
+</section>
+<section id="aws-quick开通试用与终止收费是不同操作" class="level3">
+<h3>AWS Quick：开通试用与终止收费是不同操作</h3>
+<p><strong>12-24 08:28｜用户体验。</strong> 原帖提到开启 AWS Quick 后发现产生了一笔意料之外的订阅费用，已向客服提交工单，最终退款状态未披露。AWS 官方资料确认 Quick 存在多种计划、按用户计费及功能额度，不同账户类型的计费管理方式有所区别。</p>
+<p><strong>建议</strong>　试用前检查计划、续费周期、实际用量及附加服务计费；结束时核对账单页和订阅状态，保存确认记录，不能仅认为退出页面就已结束订阅。我们未访问任何个人账单或申请退款。</p>
+<p>来源：<a href="https://linux.do/t/topic/3418469">公开讨论</a> · <a href="https://aws.amazon.com/quick/pricing/">AWS 官方价格</a> · <a href="https://docs.aws.amazon.com/quick/latest/userguide/standalone-plans.html">AWS 计划说明</a>。</p>
+<blockquote>
+<p><strong>今日判断</strong>　从 App 功能接力、仓库可用性到订阅账单，核心问题是状态能否被独立验证：用户最终看到的是功能是否可用、数据是否可回到上一步，以及费用是否符合预期。</p>
+</blockquote>
+</section>
+</section>
+<section id="tech" class="level2">
+<h2><b>02</b> 模型与技术进展</h2>
+<p>模型 × Harness · 单次任务成本 · MCP · 源码许可</p>
+<section id="harness-test" class="level3">
+<h3>四模型 × 四 Harness：48 组是如何测出来的？</h3>
+<p><strong>12-24 01:20｜个人工作流实测。</strong> 一篇公开实验比较 DeepSeek V4.1 Flash、MiniMax M4、Kimi K3.2 Flash 与 Step-5，在 Pi、Devin、Qoder CLI、Codex 四种 Harness 上分别做三类任务：图形生成、依赖求解和单文件仪表盘，形成 <strong>4×4×3＝48</strong> 组运行样本。实验作者称使用隔离目录、关闭记忆，并设置相同的思考档位；个人主观体验与模型裁判结果分开展示。</p>
+<p>帖子认为不同模型在时延、代码正确性、视觉设计上各有优势，并观察到运行框架本身会影响交付时间。<strong>边界</strong>：这是个人有限工作流、并非系统性的随机重复评估；不同框架的“high”不保证同等计算量，题目数量少也可能导致排序不稳定，不能据此宣布全面赢家。</p>
+<p>来源：<a href="https://linux.do/t/topic/3418112">原帖与实验设计</a>。</p>
+</section>
+<section id="同一模型更换-harness为什么-token-可能不同" class="level3">
+<h3>同一模型更换 Harness，为什么 Token 可能不同？</h3>
+<p><strong>12-23 21:21｜历史小样本复盘。</strong> 另一位作者在四道较轻的编程题上报告，Claude Code 搭配若干第三方模型的消耗高于对照 Harness：部分测试多 <strong>40%—100%</strong>。其测试实际发生于此前两个月，本期是复盘帖。作者提出工具描述负担是一种可能解释，但没有公开完整独立复现与归因实验，评论也有不同体验。</p>
+<p><strong>如何验证</strong>　固定模型版本、端点及任务，并记录缓存、输入与输出 Token、可用工具数量、工具执行轮次、实耗金额、失败重试和人工验收。衡量每个<strong>成功交付任务</strong>的成本，而不是只报总 Token 或单次响应时间。</p>
+<p>来源：<a href="https://linux.do/t/topic/3417169">小样本测试原帖</a>。</p>
+</section>
+<section id="mcp-是否依然必要要看工具复用与权限需求" class="level3">
+<h3>MCP 是否依然必要？要看工具复用与权限需求</h3>
+<p><strong>12-23 23:39｜社区讨论。</strong> 有人认为可用 CLI 完成的固定操作不必额外引入 MCP，也有人看重跨工具调用能力。依据 MCP 的官方架构说明，协议负责标准化主机与外部工具、上下文等之间的接口交互；并不规定所有工具必须通过 MCP 接入。</p>
+<p>单团队、低耦合、一次性的本地流程可考虑直接使用 CLI；多个客户端复用同一业务工具、需要能力发现及统一边界时，MCP 可以降低重复适配工作。两者都应有独立的授权和审计策略，不能把接口标准化等同于工具权限安全。</p>
+<p>来源：<a href="https://linux.do/t/topic/3417812">社区观点</a> · <a href="https://modelcontextprotocol.org/specification/2026-07-28/architecture/index">MCP 官方架构</a>。</p>
+</section>
+<section id="表格基础模型的-mitnc-许可讨论必须读实际授权文本" class="level3">
+<h3>表格基础模型的 MITNC 许可讨论：必须读实际授权文本</h3>
+<p><strong>12-23 14:46｜社区消息与模型仓库交叉核实。</strong> inclusionAI 的 LingSante-Pulse-RefineICL-2 模型卡将其定位为面向表格分类、回归的模型，并明确原始运行时、权重、技术报告等使用 MITNC-1.0。该许可文本在一般性授权基础上包含针对某些使用主体和用途的额外限制，第三方代码和数据仍可能有独立规则。</p>
+<p><strong>工程启示</strong>　把代码公开、模型权重可下载、商用可用、特定服务可接入分别记录。团队采购或接入模型前应逐项核对 LICENSE、模型卡和依赖数据授权。本期不对该许可适用法律或具体产品集成作法律判断，也不采信帖子关于某模型一定会停止工作或必然侵权的推断。</p>
+<p>来源：<a href="https://linux.do/t/topic/3414589">社区许可讨论</a> · <a href="https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2">公开模型卡</a> · <a href="https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/LICENSE">实际许可证</a>。</p>
+</section>
+</section>
+<section id="tools" class="level2">
+<h2><b>03</b> 工具与服务观察</h2>
+<p>Git Diff 学习 · Agent 安全检验 · 原生窗口工具</p>
+<section id="difftutor" class="level3">
+<h3>DiffTutor：把实际改动转成代码审阅与学习材料</h3>
+<p><strong>12-23 22:53｜开源作者介绍；公开 GitHub 仓库复核。</strong> VS Code 扩展把 Git diff 组织成上下文导读、知识讲解、追问和练习。它面向刚接触技术领域或需要审阅 AI 产出的人，重点不是多写代码，而是帮助读者理解一次提交的关键控制流、测试和设计取舍。项目公开标注 MIT。</p>
+<p><strong>试用边界</strong>　仓库说明指出所选源码及上下文会交付给配置的模型端，本地记录包含代码快照且扩展未单独加密。建议先用公开或自建合成仓库测试解释是否正确，不能把真实业务代码未经授权交给服务。具体价格取决于配置的模型。</p>
+<p>来源：<a href="https://linux.do/t/topic/3417608">原帖介绍</a> · <a href="https://github.com/helloworld211388/DiffTutor">GitHub 项目</a> · <a href="https://marketplace.visualstudio.com/items?itemName=difftutor.git-diff-explainer">VS Code 扩展市场</a>。</p>
+</section>
+<section id="probebox用可观测证据测试-agent-的安全边界" class="level3">
+<h3>ProbeBox：用可观测证据测试 Agent 的安全边界</h3>
+<p><strong>12-23 22:52｜开源工具。</strong> 公开项目以本地安全测试、MCP 审计和技能配置发现为主，强调通过可观测证据而非另一模型的口头判断确认边界是否生效。官方仓库标注 MIT，内置离线模拟示例不使用真实模型或第三方数据。项目仍需要在自己的受授权测试环境中验证覆盖能力；工具不能证明生产环境完全安全。</p>
+<p>可借鉴的产品点是每条检查都应有预期结果、事件记录和通过／失败标准。适合在隔离实验室评估自己有权管理的工具，<strong>不针对第三方系统探测</strong>。</p>
+<p>来源：<a href="https://linux.do/t/topic/3417605">社区项目帖</a> · <a href="https://github.com/ShunyangLiu/probebox">GitHub 项目</a>。</p>
+</section>
+<section id="focus-window原生技术栈做多聊天窗口聚合" class="level3">
+<h3>Focus Window：原生技术栈做多聊天窗口聚合</h3>
+<p><strong>12-23 11:21｜开源作者分享。</strong> 项目用 Rust、Win32 和 Direct2D 开发 Windows 桌面窗口聚合器，作者称单 EXE 约 <strong>1.35 MB</strong>（该数值为作者披露，未独立下载复核）。其公开仓库写明测试边界为 Win11 x64；讨论中有用户报告其他环境的接入或窗口还原问题。</p>
+<p><strong>交付观察</strong>　原生方案的亮点是更轻的运行包和较直接的窗口控制；同时需要关注多显示器缩放、不同客户端版本、最小化与恢复等兼容性。应用前应确认来源、权限及使用环境，不将帖子中的体验等同于得到平台认证。</p>
+<p>来源：<a href="https://linux.do/t/topic/3413122">原帖与讨论</a> · <a href="https://github.com/Oct1AtJoe/FocusWindow">GitHub 项目</a>。</p>
+</section>
+</section>
+<section id="cases" class="level2">
+<h2><b>04</b> 场景案例与可复用做法</h2>
+<p>AI 交付复盘 · 基线验收 · 并行协作</p>
+<section id="案例-aai-协助写出应用但能否解释实现仍是验收点" class="level3">
+<h3>案例 A｜AI 协助写出应用，但能否解释实现仍是验收点</h3>
+<p><strong>12-23 20:16｜社区经验。</strong> 发帖者复盘了一次技术面试：虽然平时有 AI 编程和业务实践，但工具调用、幂等和实时通信等基础原理的回答不够完整。讨论的不同观点集中在工程基础与快速产品交付的权重。</p>
+<p>这里提炼的是通用实践，而非转述私人履历：交付完成后，开发者应能解释关键数据流、重试、错误处理和测试，能在 AI 提出错误建议时独立纠偏。将代码审查变成一页技术说明：接口目的、输入输出、状态迁移、可恢复错误、保护条件、验证结果。</p>
+<p>来源：<a href="https://linux.do/t/topic/3416850">公开经验讨论</a>。个人自述不代表求职市场整体要求；不披露账号与个人背景。</p>
+</section>
+<section id="refactor" class="level3">
+<h3>案例 B｜重构先建立基线，不以“改动很多”当成成果</h3>
+<p><strong>12-24 05:09｜重构提示词分享。</strong> 原帖强调保护现有文件、先做可复现实测再修改、用回归测试判断改进，且在没有授权时不自动发布。本期不复刻作者整套提示词，改为以下通用验收方法：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>建议验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建立基线</td>
+<td>固定测试数据、代码版本、运行环境和已知失败项</td>
+</tr>
+<tr>
+<td>选定瓶颈</td>
+<td>用指标定位最耗时或最易出错的位置，提出最小修改</td>
+</tr>
+<tr>
+<td>实施与隔离</td>
+<td>新分支处理单一改动，保留现有功能与配置</td>
+</tr>
+<tr>
+<td>真实比较</td>
+<td>同输入重复执行，记录通过率、耗时、错误和资源</td>
+</tr>
+<tr>
+<td>发布判断</td>
+<td>无法满足目标就记录差距，确认回滚方案后再决策</td>
+</tr>
+</tbody>
+</table>
+<p>这是一套编辑建议，并非原帖的具体项目优化结果。没有实测数据就不声明性能提升。</p>
+<p>来源：<a href="https://linux.do/t/topic/3418319">公开重构经验</a>。</p>
+</section>
+<section id="案例-c等-ai-执行时提前安排并行验收任务" class="level3">
+<h3>案例 C｜等 AI 执行时，提前安排并行验收任务</h3>
+<p><strong>12-23 14:35｜社区工作习惯讨论。</strong> 有人分享 AI 执行期间的空档感，另一部分讨论指出自主学习或并行查资料也可帮助效率。问题不是让每分钟都更忙，而是能否把等待时间变成对交付有价值的工作。</p>
+<p><strong>建议流程</strong>　先确定需求澄清、用例编写、来源核实等互不冲突的任务；AI 修改代码的时候，人准备验收样例或审查高风险逻辑。约定同一工作树仅一方写入；最终以结果、稳定性和复核成本决定是否值得并行。</p>
+<p>来源：<a href="https://linux.do/t/topic/3414511">等待 AI 的工作流程讨论</a>。</p>
+<blockquote>
+<p><strong>共用方法</strong>　把业务目标 → 可复现用例 → 技术设计 → 独立验证 → 风险与下一步写清楚。模型、工具和提示词都是实现手段，不能替代证明交付结果的证据。</p>
+</blockquote>
+</section>
+</section>
+<section id="todo" class="level2">
+<h2><b>05</b> 今日行动</h2>
+<p>复现实验 · 安全清单 · 学习复盘</p>
+<section id="建立一个最小的-harness-对比实验" class="level3">
+<h3>1. 建立一个最小的 Harness 对比实验</h3>
+<ul>
+<li><strong>依据</strong>：今日两份个人评测都表明效率差异值得独立测试。</li>
+<li><strong>行动</strong>：使用三条自有或合成任务，固定模型、输入、版本和超时，分别记录两种执行框架的完成状态、Token、耗时与人工复核。</li>
+<li><strong>完成标准</strong>：至少每组合两次重复，保留失败样例，不因测试样本很少就宣布普适结论。</li>
+<li><strong>延伸</strong>：如果速度改善却提高了返工，计入人工时之后是否仍节约？</li>
+</ul>
+</section>
+<section id="为-agent-工具补齐安全与费用边界" class="level3">
+<h3>2. 为 Agent 工具补齐安全与费用边界</h3>
+<ul>
+<li><strong>依据</strong>：ProbeBox、MCP 讨论和 AWS Quick 计费体验都指向可观测、可检查的外部操作。</li>
+<li><strong>行动</strong>：列出允许调用的外部接口、访问范围、是否有收费、权限撤销流程与日志；使用离线合成数据测试一条允许操作和一条拒绝操作。</li>
+<li><strong>完成标准</strong>：拒绝操作没有真实副作用，事件记录和用量记录可独立查看。不测试未获授权系统。</li>
+<li><strong>延伸</strong>：新增工具会不会意外扩大模型能力？成本异常能否自动停止？</li>
+</ul>
+</section>
+<section id="从-git-随机选一份旧改动自己讲清实现" class="level3">
+<h3>3. 从 Git 随机选一份旧改动，自己讲清实现</h3>
+<ul>
+<li><strong>依据</strong>：DiffTutor 与技术面试经验提醒，交付不等于掌握。</li>
+<li><strong>行动</strong>：用公开或自建项目，把最近一次修改画成输入→处理→输出流程；手写一组幂等或失败重试测试，再对照实现。</li>
+<li><strong>完成标准</strong>：不看 AI 对话也能解释失败条件、保护机制以及验证结果。</li>
+<li><strong>延伸</strong>：自己找不到实现依据时，应该补文档、补测试，还是改设计？</li>
+</ul>
+<blockquote>
+<p><strong>今日一句话</strong>　AI 带来的交付加速，只有在你能独立核验结果、成本和风险时，才真正变成长期能力。</p>
+</blockquote>
+</section>
+</section>
+<section id="qa" class="level2">
+<h2><b>06</b> 面试练习</h2>
+<p>以下为本期公开讨论衍生的<strong>原创模拟题</strong>，不是企业真题或高频统计。</p>
+<section id="q1-如何设计一次公平的-agent-harness-选型测试" class="level3">
+<h3>Q1 如何设计一次公平的 Agent Harness 选型测试？</h3><details open><summary>参考回答与追问</summary>
+<p>场景：团队希望替换当前代码 Agent，但候选工具的缓存、重试和工具配置不同；预算有限，需要一周内得到结论。</p>
+<ol type="1">
+<li><strong>目标对齐</strong>：先定义业务可接受结果、失败等级、时延与预算，不把某模型的主观印象视为目标。</li>
+<li><strong>对照隔离</strong>：固定模型版本、API 端点、数据、提示及硬件，声明无法统一的工具和思考档。</li>
+<li><strong>指标拆解</strong>：记录首轮和含重试成本、通过率、端到端延迟、人工返工、工具调用次数。</li>
+<li><strong>重复验证</strong>：准备真实但脱敏或合成的测试集，每组重复运行，报告分布、代表性与失败样本。</li>
+<li><strong>可恢复决策</strong>：先小范围试点，加入监控与回退，不凭单个小样本全员切换。</li>
+</ol>
+<p><strong>追问</strong>：某个 Harness 完成率略高但用量也翻倍，怎么判断？参考：转换为单位成功任务的总成本，包括人工复核与失败造成的业务损失，按高风险和低风险任务分层决策。</p>
+</details></section>
+<section id="q2-mcp-与-cli-应该如何取舍并确保-agent-调用安全" class="level3">
+<h3>Q2 MCP 与 CLI 应该如何取舍，并确保 Agent 调用安全？</h3><details open><summary>参考回答与追问</summary>
+<p>场景：需要在不同 AI 客户端中访问一组内部查询工具和少数写操作，必须能够审计、撤销，且不能越权。</p>
+<ol type="1">
+<li><strong>业务范围</strong>：按用途、访问对象、风险分类，先确定只读与写工具。</li>
+<li><strong>接口设计</strong>：CLI 可做特定本地流程；多客户端统一能力发现、上下文接口可考虑 MCP。</li>
+<li><strong>授权</strong>：服务端独立检查身份及对象权限，拒绝默认开放，敏感写操作要求明确审批。</li>
+<li><strong>验证</strong>：使用隔离数据核对允许、拒绝、网络失败、超时、重复调用。日志记录最少必要字段，不记录敏感原文。</li>
+<li><strong>运行约束</strong>：设定预算、调用限额、审计和撤销途径，发生异常及时停用。</li>
+</ol>
+<p><strong>追问</strong>：模型称“没有执行”，审计里却有请求怎么办？参考：以服务端事件、状态变更和独立校验为准，暂停高影响操作，核对实际副作用并走受控恢复流程；模型解释不能代替证据。</p>
+</details></section>
+<section id="q3-设计一个断线重试不会重复扣费的报告生成流程" class="level3">
+<h3>Q3 设计一个断线重试不会重复扣费的报告生成流程</h3><details open><summary>参考回答与追问</summary>
+<p>场景：用户点击生成数据报告，服务可能耗时 90 秒，移动端网络不稳定；同一个任务只能收取一次费用，可能需要用户确认。</p>
+<ol type="1">
+<li><strong>业务确认</strong>：声明计费时机、确认流程、失败及取消规则、报告所有权与读权限。</li>
+<li><strong>状态设计</strong>：使用服务端任务 ID 和请求幂等键，记录待确认、已提交、执行中、完成、失败等状态。</li>
+<li><strong>可靠交付</strong>：服务器以可靠状态记录是否已经扣费和是否生成完成；客户端断线重连查询同一任务，不直接重复创建。</li>
+<li><strong>变更控制</strong>：涉及扣费时校验金额和用户授权；发生重试或重复点击，以原任务回执为准；必要时按已约定规则补偿。</li>
+<li><strong>验收指标</strong>：合成测试覆盖双击、网络断开、确认取消、重复请求、完成后重连；校验业务状态、报告链接及计费记录一致。</li>
+</ol>
+<p><strong>追问</strong>：SSE 断开以后应该改 WebSocket 吗？参考：先区分任务状态与传输通道。SSE、WebSocket 和轮询都可能断线；真正关键是任务 ID、持久状态、重新查询或补发机制，协议选择服从实际双向通信需求。</p>
+<hr />
+<p><strong>来源清单（去重统计：13 个公开 Linux DO 主题）</strong></p>
+<ul>
+<li>社区动态： <a href="https://linux.do/t/topic/3412507">3412507 iOS 更新</a> · <a href="https://linux.do/t/topic/3417003">3417003 DSH Go</a> · <a href="https://linux.do/t/topic/3418469">3418469 AWS Quick</a></li>
+<li>技术：<a href="https://linux.do/t/topic/3418112">3418112 Harness 对比</a> · <a href="https://linux.do/t/topic/3417169">3417169 小样本对照</a> · <a href="https://linux.do/t/topic/3417812">3417812 MCP</a> · <a href="https://linux.do/t/topic/3414589">3414589 许可</a></li>
+<li>工具：<a href="https://linux.do/t/topic/3417608">3417608 DiffTutor</a> · <a href="https://linux.do/t/topic/3417605">3417605 ProbeBox</a> · <a href="https://linux.do/t/topic/3413122">3413122 Focus Window</a></li>
+<li>案例：<a href="https://linux.do/t/topic/3416850">3416850 AI 技术面试</a> · <a href="https://linux.do/t/topic/3418319">3418319 重构</a> · <a href="https://linux.do/t/topic/3414511">3414511 工作流程</a></li>
+<li>样本检索入口：<a href="https://linux.do/latest?order=created">按创建排序的最新话题</a>、<a href="https://linux.do/top?period=daily">每日热门</a>、<a href="https://linux.do/top?period=weekly">每周热门</a>、<a href="https://linux.do/c/develop/4/l/hot">开发调优热门</a>。</li>
+</ul>
+<p>统计口径：正文引用的论坛主题 ID 去重；原帖首发时间仅用于筛选窗口；没有把最后回复时间当作创建时间。论坛索引可能延迟，选择的是公开可打开的、与技术及产品实践相关的样本，因此不提供全论坛新增量或排名。引用采用原创中文摘要与公开链接，未复刻帖主截图、评论名单及未公开内容。产品自述和社区实验未代替独立试验。</p>
+</details></section>
+</section>
+</section>
+</body></html>
