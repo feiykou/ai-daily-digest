@@ -1,0 +1,299 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-25-linuxdo</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+</style><body><section id="linux-do-社区日报" class="level1">
+<h1>Linux DO 社区日报</h1>
+<p><strong>2026.12.25　周五</strong>　｜　公开可读样本 · 13 个独立主题　｜　12-24 09:16 → 12-25 09:07（北京时间）</p>
+<p><strong>今日导读</strong>　<a href="#quota">Gemini／Antigravity 额度刷新</a> 有多份社区体验，但不等于统一权益；<a href="#benchmark">全栈任务的模型盲测</a> 再次暴露渠道和时限变量；<a href="#portdock">PortDock</a> 尝试整合本地项目、端口与 Agent；<a href="#review">AI 审核卡住合并</a> 需要可验证的收敛规则；<a href="#judging">智能体评审</a> 应以用户价值和可重现交付为准。</p>
+<p><a href="#news">01 要闻</a>　<a href="#tech">02 技术</a>　<a href="#tools">03 工具</a>　<a href="#cases">04 案例</a>　<a href="#todo">05 行动</a>　<a href="#qa">06 面试</a></p>
+<p><strong>统计范围</strong>　从上一期截止时刻起约 23 小时 51 分钟。检索按创建排序的最新话题、日榜、开发调优及其他公开索引，逐篇打开原帖核对首帖创建时间，选入 <strong>13 个主题 ID</strong>（12-24 新帖 6 个、12-25 新帖 7 个），与前一期引用主题无重复。两条额度刷新帖作为同一事件合并。因未完整获取全站创建时间分页，本期为公开可读选题样本，<strong>不代表全站新增总量或热度排名</strong>。网页原帖显示的 UTC 时间统一转换为北京时间。</p>
+<section id="news" class="level2">
+<h2><b>01</b> 社区要闻与平台动态</h2>
+<p>额度权益 · 模型服务可用性 · 产品本地化</p>
+<section id="quota" class="level3">
+<h3>Gemini／Antigravity 社区反馈：额度刷新但原周期可能不变</h3>
+<p><strong>12-25 07:49、08:41｜两份社区体验。</strong> 部分用户反映当天额度恢复，同时下次正常刷新日期未延后。两条讨论的描述相似，但未取得面向全体账户的官方公告，不能断言所有计划、地区或账户都获得相同权益。</p>
+<p><strong>可执行核对</strong>　记录账号实际显示的剩余额度、下次恢复时刻和适用计划；对自动化任务设置用量上限与失败停止条件。不要为了用完临时额度而发出无意义请求，也不要依据社区截图推定具体账户权益。</p>
+<p>来源：<a href="https://linux.do/t/topic/3425471">额度刷新反馈一</a> · <a href="https://linux.do/t/topic/3425610">额度刷新反馈二</a>。</p>
+</section>
+<section id="nvidia-试用模型可用性目录存在不保证接口当下可用" class="level3">
+<h3>NVIDIA 试用模型可用性：目录存在不保证接口当下可用</h3>
+<p><strong>12-25 08:47｜社区快照。</strong> 有用户称 NVIDIA 模型试用页面的若干模型暂时不可使用。官方 NVIDIA NIM 目录本次仍列出 DeepSeek V4.1 Flash、Nemotron 3.5 Lightning 等模型及产品介绍。这能够核实公开目录存在，<strong>不能证明具体接口当前免费、稳定或停用</strong>；本期不执行推理调用，也未核验账户限制。</p>
+<p>对于产品集成：将模型清单、权限与健康状态分离，短时不可用时走错误处理或经授权的备用服务，而不是立即认为整个供应商已永久下线。</p>
+<p>来源：<a href="https://linux.do/t/topic/3425636">社区观察</a> · <a href="https://build.nvidia.com/explore/discover">NVIDIA NIM 官方目录</a>。</p>
+</section>
+<section id="antigravity-简体中文产品体验需要核对版本与-rollout" class="level3">
+<h3>Antigravity 简体中文：产品体验需要核对版本与 rollout</h3>
+<p><strong>12-25 08:31｜用户反馈。</strong> 有用户观察到当日应用界面出现简体中文，评论中也有人称更新后可切换，尚无本次独立核实的全量发布公告。标题里的“全部推送”暂不当作事实。</p>
+<p>产品交付应区分本地版本、账号开关、语言设置和服务器灰度范围。语言更新完成与否，应以实际的菜单、设置、错误提示及重要权限操作的可理解性验收，而不仅是首页被译成中文。</p>
+<p>来源：<a href="https://linux.do/t/topic/3425578">社区体验帖</a>。</p>
+<blockquote>
+<p><strong>今日判断</strong>　订阅额度、模型目录和客户端语言都是动态运行状态。对于以 AI 为基础的交付流程，需要稳定的状态核查和降级机制，而不是仅依赖社区热帖。</p>
+</blockquote>
+</section>
+</section>
+<section id="tech" class="level2">
+<h2><b>02</b> 模型与技术进展</h2>
+<p>模型对照实验 · 工具连接 · 环境与数据边界</p>
+<section id="benchmark" class="level3">
+<h3>全栈项目盲测：Flash 模型速度与真实交付质量如何平衡？</h3>
+<p><strong>12-24 10:42｜个人测试，非独立基准。</strong> 帖子比较 Kimi K3.2 Flash、DeepSeek V4.1 Flash 与 Gemini Helium 在 High 档下的全栈任务表现，评测脚本、统计与裁判使用另一模型，并事后补充含子 Agent 的 Token 统计。作者也说明候选的接入渠道不同；评论讨论了时间限制、回溯开销和模型供应渠道对结果的影响。</p>
+<p>本次公开可读文字足以确认实验设计和争议，但核心结果以图片展示，未独立复现，也未核定所有图片数值，因此<strong>不引用未经核实的具体评分和排序</strong>。</p>
+<p>值得借鉴的选型流程：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>记录方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>功能正确性</td>
+<td>需求拆分后逐项跑验收用例</td>
+</tr>
+<tr>
+<td>时延</td>
+<td>分开记录首次响应和完整任务时间</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>输入／输出／缓存及子任务均计入</td>
+</tr>
+<tr>
+<td>稳定性</td>
+<td>同条件重复运行，保留失败样本</td>
+</tr>
+<tr>
+<td>交付质量</td>
+<td>人工复核、测试与可维护性共同评价</td>
+</tr>
+</tbody>
+</table>
+<p>来源：<a href="https://linux.do/t/topic/3419327">盲测原帖及讨论</a>。</p>
+</section>
+<section id="gemini-网页端-mcp-消失先排查连接状态" class="level3">
+<h3>Gemini 网页端 MCP 消失？先排查连接状态</h3>
+<p><strong>12-25 08:34｜社区故障讨论。</strong> 发帖者称自定义 MCP 入口和既往调用出现异常；其他评论者则表示自己的连接仍可使用，并建议核查自定义应用设置。两边体验不同，无法据此判定功能已被全局移除。</p>
+<p><strong>排查方法</strong>　先检查账号和版本支持，再核对授权、连接器是否仍配置、服务健康检查和请求日志。用一条最小的合成只读查询复现；不重新配置未授权连接器或尝试绕过产品限制。</p>
+<p>来源：<a href="https://linux.do/t/topic/3425589">公开原帖</a>。</p>
+</section>
+<section id="网页-ai-接入本地文件夹连接可用不等于数据安全" class="level3">
+<h3>网页 AI 接入本地文件夹：连接可用不等于数据安全</h3>
+<p><strong>12-25 08:54｜用户问题。</strong> 讨论围绕网页端 AI 能否读取本地目录，以及是否要依赖公开网络入口的安全和成本。社区给出了不同连接思路，但本次没有验证其实际实现或隐私承诺。</p>
+<p>对于需要文档检索的 Agent，更稳妥的是先使用获授权的本地或企业内受控工具，只允许访问明确的目录、业务对象及文件类型；服务端核验身份，操作按风险分级。默认从只读、合成数据和短期授权开始，不开放无边界的本地目录。</p>
+<p>来源：<a href="https://linux.do/t/topic/3425658">公开问题讨论</a> · <a href="https://modelcontextprotocol.org/docs/learn/architecture">MCP 官方架构说明</a>。</p>
+</section>
+</section>
+<section id="tools" class="level2">
+<h2><b>03</b> 工具与服务观察</h2>
+<p>本地项目工作台 · Windows 桌面外壳 · macOS 应用生命周期</p>
+<section id="portdock" class="level3">
+<h3>PortDock：从“我项目在哪”到可查询的本地应用资产</h3>
+<p><strong>12-24 10:23｜开源初版。</strong> 社区作者介绍了 Rust + Tauri v2 的 Windows 本地 Web 项目工作台。公开仓库说明提供项目发现、端口监测、启停、说明及 MCP 接口，旨在把 AI 编程产出的多个本地项目组织起来。项目 v0.1.0、MIT 许可可在仓库查看；原帖称当前仅适配 Windows，Docker 接入在当时尚未完善。</p>
+<p><strong>产品借鉴</strong>　项目列表应同时有所有者、版本、启动方式、占用端口和运行状态。停进程、改端口等副作用操作应先显示影响对象，单纯读取项目信息不需赋予执行权限。Mac 用户可对照原帖提供的 Loyado 项目，但两者功能不可直接等同。</p>
+<p>来源：<a href="https://linux.do/t/topic/3419183">社区分享</a> · <a href="https://github.com/QingYuya/portdock">PortDock GitHub</a> · <a href="https://github.com/evanchoigo/Loyado">Loyado GitHub</a>。</p>
+</section>
+<section id="deskglazewindows-11-可定制桌面外壳" class="level3">
+<h3>DeskGlaze：Windows 11 可定制桌面外壳</h3>
+<p><strong>12-24 21:36｜开源推广。</strong> 作者介绍 Rust 实现的桌面外壳，提供 Dock、顶栏、配色、布局和插件。公开仓库标注 MIT，说明支持多屏显示与任务栏恢复，并有多种布局预设。发行包约 1 MB 的说法是项目方披露，未独立下载实测；初版兼容性仍需要在目标 Windows 环境核验。</p>
+<p><strong>产品观察</strong>　关键不是特效多少，而是全屏切换、不同 DPI、多屏布局、任务栏恢复，以及允许用户退出后恢复系统行为的能力。</p>
+<p>来源：<a href="https://linux.do/t/topic/3424093">社区项目帖</a> · <a href="https://github.com/perfree/deskglaze">DeskGlaze GitHub</a>。</p>
+</section>
+<section id="appcycle用-rust-gpui-管理-macos-应用生命周期" class="level3">
+<h3>AppCycle：用 Rust + GPUI 管理 macOS 应用生命周期</h3>
+<p><strong>12-24 10:22｜开源作者持续迭代。</strong> 原帖在公开页面上更新到 v0.1.10，介绍应用发现、更新、卸载、清理与自启动管理；GitHub 公开说明确认采用 Rust + GPUI。帖子曾披露不同包大小，目前未独立复核具体二进制，因此不把早期截图大小当作最新发行大小。评论中有使用者报告卸载状态显示问题，作者随后称进行了修复。</p>
+<p><strong>试用边界</strong>　应用清理有真实数据删除风险。先核对发行签名、权限及适配架构，列出待清理文件；通过废纸篓或可撤销模式回归验证，不能仅以列表项被隐藏当作卸载成功。</p>
+<p>来源：<a href="https://linux.do/t/topic/3419179">社区项目帖</a> · <a href="https://github.com/Jiabinone/AppCycle">AppCycle GitHub</a>。</p>
+</section>
+</section>
+<section id="cases" class="level2">
+<h2><b>04</b> 场景案例与可复用做法</h2>
+<p>代码评审收敛 · 老项目变更 · 产品评估</p>
+<section id="review" class="level3">
+<h3>案例 A｜AI Review 反复卡住合并，怎么避免审核变成无止境循环？</h3>
+<p><strong>12-24 10:02｜社区工作流经验。</strong> 发帖者所在仓库使用自动化审核作为合并前置条件，反馈较大的改动往往经历多轮新增意见，处理时间明显增加。评论建议在复核中配置独立判断方或限制迭代轮次。</p>
+<p>可借鉴的审核设计（编辑方案，尚非该帖实际解决结果）：</p>
+<ul>
+<li>把阻塞合并的问题限定为可重现的功能、安全、数据一致性及其他明确规则；其余建议标注非阻塞。</li>
+<li>每条意见必须提供相关代码、触发条件、问题等级及最小验证方法。</li>
+<li>修正后只针对相关差异重新运行；多轮不能收敛时，交给授权人工判断，不悄悄绕过已有审核。</li>
+<li>记录误报率、审核耗时、实际缺陷遗漏率，避免单纯追求意见数量。</li>
+</ul>
+<p>来源：<a href="https://linux.do/t/topic/3419022">AI Review 反复反馈讨论</a>。</p>
+</section>
+<section id="案例-b老项目修一个问题先确定调用范围再动代码" class="level3">
+<h3>案例 B｜老项目修一个问题，先确定调用范围再动代码</h3>
+<p><strong>12-24 13:19｜社区实践。</strong> 一篇提示词经验分享指出，生成代码本身用时很短，但新增问题的排查会占据更长时间；建议先理解调用链和现有逻辑，明确改动范围后再实施。本文不复制原帖整段提示词，只提炼为一套工程流程：</p>
+<ol type="1">
+<li>在只读阶段还原复现步骤、调用链、输入输出和已有测试；</li>
+<li>明确批准的变更文件、业务边界及禁止触及的稳定接口；</li>
+<li>只修改已定位的问题，添加覆盖原缺陷的回归用例；</li>
+<li>比较改动前后和关键控制组，记录未修复风险；</li>
+<li>交付说明实际修了什么、验了什么、还缺什么。</li>
+</ol>
+<p>没有实际项目数据，本期不宣称上述方法已带来某个特定效率增益。</p>
+<p>来源：<a href="https://linux.do/t/topic/3420988">老项目 AI 编程实践分享</a>。</p>
+</section>
+<section id="judging" class="level3">
+<h3>案例 C｜智能体比赛应该如何评估“真正好用”？</h3>
+<p><strong>12-25 08:47｜社区评审讨论。</strong> 原帖提及智能体应用比赛的评价维度，包括创新、实际业务价值、工作流设计、文档规范与技能调用，并讨论是否可以用另一个 Agent 辅助评审。本次未取得主办方正式评分表，以下为按问题衍生的建议。</p>
+<table>
+<thead>
+<tr>
+<th>建议维度</th>
+<th>如何验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务价值</td>
+<td>用户问题、原工作量、预期改善是否清楚</td>
+</tr>
+<tr>
+<td>交付正确性</td>
+<td>预设与隐藏输入能否完成</td>
+</tr>
+<tr>
+<td>稳定性</td>
+<td>断线、错误、空数据、重复请求的表现</td>
+</tr>
+<tr>
+<td>可审查性</td>
+<td>文档、工具授权、运行记录、来源是否完整</td>
+</tr>
+<tr>
+<td>用户体验</td>
+<td>是否可控、易理解、易恢复</td>
+</tr>
+</tbody>
+</table>
+<p>可以让模型协助检查材料一致性和缺失项，但关键评分由授权评审判断，提前固定标准，不采用参赛者自行控制的评分模型。对高影响操作要求模拟或受控数据，不能把演示成功当成生产验收。</p>
+<p>来源：<a href="https://linux.do/t/topic/3425637">智能体评审公开讨论</a>。</p>
+<blockquote>
+<p><strong>共用方法</strong>　无论审核、修改还是评审，都先定义成功条件和证据，再让 Agent 执行。没有收敛机制的自动化，可能把一个简单工作变成长时间的反复检查。</p>
+</blockquote>
+</section>
+</section>
+<section id="todo" class="level2">
+<h2><b>05</b> 今日行动</h2>
+<p>选型记录 · 低风险接入 · 交付核验</p>
+<section id="做一张真实的模型和额度状态表" class="level3">
+<h3>1. 做一张真实的模型和额度状态表</h3>
+<ul>
+<li><strong>依据</strong>：NVIDIA 模型目录与试用状态、Gemini 临时刷新均存在可用性和账户差异。</li>
+<li><strong>行动</strong>：只核对自己已有合法账户的服务、计划、可用能力、更新时间及恢复时刻；对失败原因分类记录。</li>
+<li><strong>完成标准</strong>：任一候选出故障能辨别是权限、配置、配额还是接口异常；没有未经证实的全站结论。</li>
+<li><strong>延伸</strong>：备用模型如何切换，才能使业务质量不因费用或服务临时变化而失控？</li>
+</ul>
+</section>
+<section id="对现有项目走一次小变更审核演练" class="level3">
+<h3>2. 对现有项目走一次小变更审核演练</h3>
+<ul>
+<li><strong>依据</strong>：两篇社区案例指出重复审核和无边界改动会拖慢交付。</li>
+<li><strong>行动</strong>：用自建演练仓库，在修改前固定一个最小缺陷、允许改动的范围、验收用例和审核阻塞等级。</li>
+<li><strong>完成标准</strong>：审核反馈可复现，变更只覆盖目标，控制组无新故障，不能收敛时有授权人工裁决。</li>
+<li><strong>延伸</strong>：新增建议是否真的阻塞当前交付？不相关意见是否可转为独立待办？</li>
+</ul>
+</section>
+<section id="为一个-agent-需求写出评审记录" class="level3">
+<h3>3. 为一个 Agent 需求写出评审记录</h3>
+<ul>
+<li><strong>依据</strong>：智能体应用评审不仅看模型输出，还应看业务价值、可靠性和可验证证据。</li>
+<li><strong>行动</strong>：选合成文档或公开数据需求，写出用户目标、输入输出、两条异常场景、最小权限、验收标准。</li>
+<li><strong>完成标准</strong>：不展示真实私人材料也能完整说明交付过程；本地文件接入、联网或外部写操作均有明确授权边界。</li>
+<li><strong>延伸</strong>：如果模型生成的答案很好，但调用了超出范围的数据，是否应判定任务失败？</li>
+</ul>
+<blockquote>
+<p><strong>今日一句话</strong>　好的 AI 交付，不只看生成速度，更要让每个结果可验证、可解释、可恢复。</p>
+</blockquote>
+</section>
+</section>
+<section id="qa" class="level2">
+<h2><b>06</b> 面试练习</h2>
+<p>以下为本期公开讨论衍生的<strong>原创模拟题</strong>，不是实际企业面试题或频率统计。</p>
+<section id="q1-如何为一组生产模型建立健康检测和降级策略" class="level3">
+<h3>Q1 如何为一组生产模型建立健康检测和降级策略？</h3><details open><summary>参考回答与追问</summary>
+<p>场景：多个大模型供应商均提供试用目录，但部分请求可能受账户和额度限制；企业要求不能误把偶发不可用视为永久下架。</p>
+<ol type="1">
+<li><strong>范围定义</strong>：确定业务允许的服务、模型和数据分类，不对未授权端点进行试探。</li>
+<li><strong>分层检测</strong>：将公开目录、授权状态、服务身份和实际受控调用健康分开。</li>
+<li><strong>故障分类</strong>：保留速率限制、超时、权限失败和错误响应的差异，避免无意义重复请求。</li>
+<li><strong>降级策略</strong>：使用经过业务验收的候选模型，设置限额、熔断和可人工接续路径。</li>
+<li><strong>验收</strong>：合成数据演练额度耗尽、暂时不可用、恢复与切换，记录质量和总成本变化。</li>
+</ol>
+<p><strong>追问</strong>：只要 HTTP 接口返回成功就能认为模型工作正常吗？参考：不行，还要验证响应格式、关键业务答案、权限和时延符合预期；一条成功调用无法代表稳定可用。</p>
+</details></section>
+<section id="q2-如何让自动代码审查系统既严格又能按时交付" class="level3">
+<h3>Q2 如何让自动代码审查系统既严格又能按时交付？</h3><details open><summary>参考回答与追问</summary>
+<p>场景：自动评审经常为低风险样式或边缘情况提出新意见，导致已通过测试的修复无法合并。</p>
+<ol type="1">
+<li><strong>定义目标</strong>：区分功能正确、安全、维护性与风格偏好，为每类设定审查等级。</li>
+<li><strong>证据要求</strong>：每条阻塞意见须有代码位置、触发条件和验证方式，不能仅凭模型直觉。</li>
+<li><strong>独立验证</strong>：补充最小可重复用例和已有测试，控制只审查相关差异。</li>
+<li><strong>收敛规则</strong>：设置合理迭代与超时机制，冲突意见由授权人工评审处理，不规避现有门禁。</li>
+<li><strong>持续评估</strong>：按误报、漏报、处理时间与实际线上问题来调整检查，不以评论数衡量质量。</li>
+</ol>
+<p><strong>追问</strong>：审查工具与作者模型意见相反时怎么办？参考：先执行确定性的测试或验证，再结合实际需求和风险等级作判断；证据不足的问题应保留记录或升级，而非互相投票决定。</p>
+</details></section>
+<section id="q3-如何设计一项需要本地文档读取的-ai-助手并证明其价值" class="level3">
+<h3>Q3 如何设计一项需要本地文档读取的 AI 助手并证明其价值？</h3><details open><summary>参考回答与追问</summary>
+<p>场景：团队希望将多个本地文档目录作为问答来源，要求给出处、限制访问范围、不能未经授权复制私人资料。</p>
+<ol type="1">
+<li><strong>需求与指标</strong>：明确目标问题、用户角色、原工作步骤，以及准确率、完成时间、人工复核等验收标准。</li>
+<li><strong>数据边界</strong>：仅接入获授权目录，过滤敏感文件，独立校验用户身份和对象权限。</li>
+<li><strong>接口设计</strong>：优先只读查询和结构化证据返回，用最小接口权限，并给来源定位。</li>
+<li><strong>异常处理</strong>：处理文档不存在、权限不足、连接中断和无来源时的明确失败或不确定回答。</li>
+<li><strong>验证与交付</strong>：用合成或公开样本测试正常检索、越权拒绝、引用正确性和恢复机制，记录结果，避免未授权外传。</li>
+</ol>
+<p><strong>追问</strong>：客户要求随时把完整本地目录对外开放，让模型自己决定查什么？参考：拒绝默认全量开放，先澄清最小数据需求，选受控连接、短时授权和可审计访问；涉及敏感资料时由业务方确认规则。</p>
+<hr />
+<p><strong>来源清单（去重后 13 个公开 Linux DO 主题）</strong></p>
+<ul>
+<li>社区动态：<a href="https://linux.do/t/topic/3425471">3425471 额度刷新一</a> · <a href="https://linux.do/t/topic/3425610">3425610 额度刷新二</a> · <a href="https://linux.do/t/topic/3425636">3425636 NVIDIA 试用</a> · <a href="https://linux.do/t/topic/3425578">3425578 客户端语言</a></li>
+<li>技术：<a href="https://linux.do/t/topic/3419327">3419327 全栈模型测试</a> · <a href="https://linux.do/t/topic/3425589">3425589 MCP 故障</a> · <a href="https://linux.do/t/topic/3425658">3425658 本地文件连接</a></li>
+<li>工具：<a href="https://linux.do/t/topic/3419183">3419183 PortDock</a> · <a href="https://linux.do/t/topic/3424093">3424093 DeskGlaze</a> · <a href="https://linux.do/t/topic/3419179">3419179 AppCycle</a></li>
+<li>案例：<a href="https://linux.do/t/topic/3419022">3419022 AI 审核</a> · <a href="https://linux.do/t/topic/3420988">3420988 老项目实践</a> · <a href="https://linux.do/t/topic/3425637">3425637 智能体评审</a></li>
+<li>检索入口：<a href="https://linux.do/latest?order=created">最新话题（创建顺序）</a>、<a href="https://linux.do/top?period=daily">每日热门</a>、<a href="https://linux.do/c/develop/4/l/hot">开发调优</a>、<a href="https://linux.do/latest">其它公开列表</a>。</li>
+</ul>
+<p>统计口径：每个原帖主题 ID 计一次，非全量或在线人数统计。索引与真实社区状态可能存在延时；不使用仅登录可见原文或截图，不公开用户身份、账号信息与会话链接。外部项目说明、论坛自述与编辑建议已区分，未独立运行工具或模型的结果不标为实测。</p>
+</details></section>
+</section>
+</section>
+</body></html>
