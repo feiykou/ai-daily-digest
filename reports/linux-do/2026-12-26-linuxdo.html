@@ -1,0 +1,258 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-26-linuxdo</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+</style><body><section id="linux-do-社区日报" class="level1">
+<h1>Linux DO 社区日报</h1>
+<p><strong>2026.12.26　周六</strong>　｜　公开可读样本 · 13 个独立主题　｜　12-25 09:07 → 12-26 09:15（北京时间）</p>
+<p><strong>今日导读</strong>　<a href="#kalino">Kalino 语音控制电脑</a> 关注操作授权与中断；<a href="#benchmark">模型 Token 效率争议</a> 提醒按验收结果算成本；<a href="#search">多源搜索</a> 还差可复现的评测集；<a href="#budget">共享 API 出现异常支出</a> 需要额度隔离；<a href="#download">Agent 下载长期无进度</a> 应有退出和恢复条件。</p>
+<p><a href="#news">01 要闻</a>　<a href="#tech">02 技术</a>　<a href="#tools">03 工具</a>　<a href="#cases">04 案例</a>　<a href="#todo">05 行动</a>　<a href="#qa">06 面试</a></p>
+<p><strong>统计范围</strong>　本期按上一期截止时间起算，约 24 小时 08 分钟。检索公开的创建排序最新话题、日榜、开发调优与翻页索引，逐篇打开原帖检查首帖时间，选入 <strong>13 个主题 ID</strong>（12-25 新帖 9 个，12-26 新帖 4 个），与上一期无 ID 重复。无法完整按创建时间枚举全站话题；仅为公开可读选题样本，<strong>不等于全站新增数或热度排序</strong>。原帖英文页时间统一转换至北京时间，不以最近回复时间充当创建时间。</p>
+<section id="news" class="level2">
+<h2><b>01</b> 社区要闻与平台动态</h2>
+<p>站务 · Coding Plan 权益 · 限时额度</p>
+<section id="社区年度回顾入口上线" class="level3">
+<h3>社区年度回顾入口上线</h3>
+<p><strong>12-25 10:03｜社区反馈。</strong> 论坛出现 2026 年个人年度回顾入口，讨论中多位用户表示可从个人头像菜单访问。本期未登录个人账户核验具体功能，不展示任何个人统计或截图。年度总结类产品应明确统计窗口、数据口径及用户可控制的分享范围。</p>
+<p>来源：<a href="https://linux.do/t/topic/3426103">公开讨论原帖</a>。</p>
+</section>
+<section id="zcode-圣诞-token-礼包社区转载实际领用以官方界面为准" class="level3">
+<h3>ZCode 圣诞 Token 礼包：社区转载，实际领用以官方界面为准</h3>
+<p><strong>12-25 22:03｜社区转载消息。</strong> 话题称 GLM-5.4 临时额度为每账户 1 亿 Token，分两次限量开放，首轮已有用户反馈领完；第二轮预告北京时间 12-27 00:00。官方 ZCode 文档确认存在 GLM-5.4 与 Start Plan，但本期未取得该节日活动的独立官方公告，也未核实剩余额度，不能保证任何账户能领取。</p>
+<p>如果确有需要，仅在官方客户端核对活动日期、领取条件、消耗顺序与到期时间，优先验证本身就有价值的小任务，避免因为临时额度而扩大权限或增加无效消耗。</p>
+<p>来源：<a href="https://linux.do/t/topic/3430673">社区活动讨论</a> · <a href="https://zcode.z.ai/en/docs/configuration">ZCode 官方模型配置文档</a>。</p>
+</section>
+<section id="codex-额度体感差异不能把用户估算当官方承诺" class="level3">
+<h3>Codex 额度体感差异：不能把用户估算当官方承诺</h3>
+<p><strong>12-25 09:42｜社区体验。</strong> 有人报告 GPT 6.3 Astra 的实际额度消耗速度与此前预期不同，也有人认为依旧可以感知提升。帖内没有同一计划、任务、时间段的完整对照数据，不能确认官方统一调低额度。</p>
+<p>建议从产品账户页读取剩余百分比和恢复时间；分别记录固定任务的运行次数、输入输出量、缓存命中与完成结果。在没有一致计量口径前，不把体感差异转换成确切使用倍数。</p>
+<p>来源：<a href="https://linux.do/t/topic/3425942">公开额度体验讨论</a>。</p>
+<blockquote>
+<p><strong>今日判断</strong>　平台活动与用量临时变化应以账户实际状态和官方规则为准。对持续工作的 Agent，预算与恢复机制比追逐促销更重要。</p>
+</blockquote>
+</section>
+</section>
+<section id="tech" class="level2">
+<h2><b>02</b> 模型与技术进展</h2>
+<p>任务产出成本 · 模型体验与基准 · 多源检索评估</p>
+<section id="benchmark" class="level3">
+<h3>Token 效率到底应该比什么？别把模型消费量当作产量</h3>
+<p><strong>12-26 08:45｜用户分析。</strong> 新帖对比 Gemini Helium、DeepSeek V4.1 Flash 与 Kimi K3.2 Flash 的任务完成效率，质疑只凭单次盲测得出能力倍数，并参考多种公开榜单。原帖数字来自作者推演与体验，本期没有同条件重复试验，因此<strong>不采用其倍数作为普遍结论</strong>。</p>
+<table>
+<thead>
+<tr class="header">
+<th>指标</th>
+<th>建议采集口径</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>正确交付</td>
+<td>固定验收集通过数量、严重缺陷数</td>
+</tr>
+<tr class="even">
+<td>真实成本</td>
+<td>每个通过任务的费用，含规划、重试及工具</td>
+</tr>
+<tr class="odd">
+<td>耗时</td>
+<td>中位数及 P95 全程耗时，包含排队与测试</td>
+</tr>
+<tr class="even">
+<td>稳定性</td>
+<td>重复运行的一致性、失败及人工接管比率</td>
+</tr>
+<tr class="odd">
+<td>归因</td>
+<td>模型版本、服务渠道、工具权限、时间限制</td>
+</tr>
+</tbody>
+</table>
+<p>只有在任务分布和验收条件一致时，才比较成本或吞吐。对不同模型先确定相同的测试预算，再比较结果。</p>
+<p>来源：<a href="https://linux.do/t/topic/3431850">公开效率讨论</a>。</p>
+</section>
+<section id="gemini-4-neon-的长任务反馈模型质量与工程控制要分开" class="level3">
+<h3>Gemini 4 Neon 的长任务反馈：模型质量与工程控制要分开</h3>
+<p><strong>12-25 21:12｜个人实践。</strong> 有用户描述让模型长期修改项目后集中运行，暴露出大量错误；调整为模型分工后仍出现执行偏差。具体代码及截图的结果没有独立复现，无法从个案推导模型整体能力。</p>
+<p>可借鉴的工程方法：先提交可运行基线，把长任务拆成有限差异、小步运行验收脚本；模型负责实现，测试负责给出客观结果。分工越多并不一定越好，交接要有清晰的文件范围、规格和完成证据。</p>
+<p>来源：<a href="https://linux.do/t/topic/3430402">Gemini 4 Neon 体验帖</a>。</p>
+</section>
+<section id="search" class="level3">
+<h3>多源 Agent 搜索：没有标准答案集，怎样避免重复造轮子？</h3>
+<p><strong>12-26 08:55｜社区方案自述。</strong> 有开发者将多种搜索和检索工具纳入同一流程，目标是找到现成工具方案和普通搜索容易遗漏的信息，并希望收集更多复杂需求来做对照。目前主要瓶颈是已知正确答案的数量不足，公开原帖未给出可复现的评测数据。</p>
+<p>建议构造三组公开测试：已知成熟工具的精确检索、没有预设答案的探索式任务、信息很新或很冷门的任务。记录命中率、来源可靠性、查证与复核时间，并明确私有数据源需要独立授权。答案只有明确的公共来源与验证证据，才可进入共享报告。</p>
+<p>来源：<a href="https://linux.do/t/topic/3431938">公开搜索工作流讨论</a>。</p>
+</section>
+</section>
+<section id="tools" class="level2">
+<h2><b>03</b> 工具与服务观察</h2>
+<p>语音桌面 Agent · 局域网协作 · 桌面插件 · 硬件日志</p>
+<section id="kalino" class="level3">
+<h3>Kalino：把语音指令与桌面操作结合起来</h3>
+<p><strong>12-25 22:11｜开源项目发布。</strong> 项目将实时语音识别、桌面控件与图像识别结合，面向 macOS 和 Linux，支持不同模型接入方式。公开 GitHub 页面可访问。作者称支持语音打断、本地语音识别及本地部署模型；未独立运行，不把响应速度或数据不出设备视为已验证结论。</p>
+<p><strong>值得借鉴</strong>　将用户中断、执行反馈和权限分级作为语音操作的基本功能。对发送消息、删除文件等有副作用的动作，应先向用户明确目标，在授权范围内执行；用合成数据测试取消后是否还有残留操作。</p>
+<p>来源：<a href="https://linux.do/t/topic/3430707">社区开源帖子</a> · <a href="https://github.com/anycua/kalino">Kalino GitHub</a>。</p>
+</section>
+<section id="uulan-v1.1.0跨设备控制与无线副屏" class="level3">
+<h3>uulan v1.1.0：跨设备控制与无线副屏</h3>
+<p><strong>12-26 02:13｜开发者发布。</strong> 原帖介绍新版支持无线副屏、浏览器控制、多设备控制和交互更新，同时声称修复闲置内存泄露、画面冻结及延迟累积等问题。公开 GitHub Releases 可打开；双端需要更新版本，Intel Mac 兼容性仍有待实机验证。</p>
+<p><strong>验收方向</strong>　隔离网络权限，验证控制端身份、掉线重连、输入停止及画面恢复。无线副屏不能只验证能连上，还应测断网、休眠恢复、缩放和长时间延迟。</p>
+<p>来源：<a href="https://linux.do/t/topic/3431507">发布说明</a> · <a href="https://github.com/jizizr/uulan/releases">uulan GitHub Releases</a>。</p>
+</section>
+<section id="shima-2.0.0windows-桌面组件走向可扩展插件" class="level3">
+<h3>Shima 2.0.0：Windows 桌面组件走向可扩展插件</h3>
+<p><strong>12-25 12:28｜开源版本更新。</strong> 该 Windows 桌面工具发布 V2.0.0，作者介绍插件注册库、定制快捷键、便签和额度显示等功能，并重组设置页。部分体验涉及屏幕缩放和兼容问题。公开仓库可打开，未下载安装，暂不对功能稳定性和插件安全作保证。</p>
+<p>产品启示：插件默认关闭，安装前列出需要的系统权限和访问数据；提供回滚、卸载和恢复系统默认行为的路径。额度插件显示的数据仍应和实际账户来源对照。</p>
+<p>来源：<a href="https://linux.do/t/topic/3427427">社区发布帖</a> · <a href="https://github.com/Miruku-H/Shima">Shima GitHub</a>。</p>
+</section>
+<section id="pulseuart调试日志与现场排障工具" class="level3">
+<h3>PulseUART：调试日志与现场排障工具</h3>
+<p><strong>12-25 22:03｜开源分享。</strong> 面向 Windows 的 PulseUART 将串口日志、时间戳、筛选和导出等功能组合为便于排障的桌面工具。公开 GitHub 仓库可访问。作者标注 GPL-3.0，并提示通用硬件组合的实际覆盖尚不充分；本期不评估固件写入功能，也未执行实机测试。</p>
+<p>值得借鉴的是<strong>保留完整原始日志，同时允许筛选当前视图</strong>：筛选结果用于定位问题、原始记录用于复核，导出前单独清理凭据及设备标识。</p>
+<p>来源：<a href="https://linux.do/t/topic/3430674">社区项目帖</a> · <a href="https://github.com/LiuLiu-QAQ/PulseUART">PulseUART GitHub</a>。</p>
+</section>
+</section>
+<section id="cases" class="level2">
+<h2><b>04</b> 场景案例与可复用做法</h2>
+<p>API 成本控制 · 自动执行停止机制 · 数据库工具选型</p>
+<section id="budget" class="level3">
+<h3>案例 A｜共享 API 出现异常支出，如何建立止损边界？</h3>
+<p><strong>12-25 15:19｜社区故障自述。</strong> 一个使用 LiteLLM 的共享 API 场景出现非预期高额支出；原帖明确未配置用量限制，但实际异常原因尚未证实。本期不转引账户资料、账单截图或个人信息。</p>
+<p>可复用处置方案（编辑建议，未声称该案例已经解决）：</p>
+<ul>
+<li>先暂停可疑调用，进入授权的管理界面检查请求时间、模型、调用量及消耗，不把完整凭据写入日志。</li>
+<li>如确认凭据可能外泄，由有权限者撤销并轮换相关密钥；独立权限和项目隔离能缩小影响面。</li>
+<li>为每个调用主体设置预算、频率、并发、可使用模型及提醒阈值，并对超限请求拒绝执行。</li>
+<li>基于脱敏日志对账，区别正常业务高峰、自动循环、异常来源与实际账单差异。</li>
+<li>恢复前在测试项目验证限额生效，包括并发突发和跨周期重置。</li>
+</ul>
+<p>来源：<a href="https://linux.do/t/topic/3428546">公开异常支出讨论</a> · <a href="https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety">OpenAI API Key 安全实践</a> · <a href="https://docs.litellm.ai/docs/proxy/key_budgets">LiteLLM 虚拟密钥预算</a>。</p>
+</section>
+<section id="download" class="level3">
+<h3>案例 B｜Agent 下载迟迟无进度：有动作不等于任务完成</h3>
+<p><strong>12-26 08:49｜用户遭遇。</strong> 在打包过程中自动下载依赖资源，受下载源影响，长时间未取得有效进展。帖子没有独立日志以判断网络、镜像还是重试策略问题。</p>
+<p>建议的任务状态机制：分成解析依赖、下载、校验、构建、验收五个阶段。对下载设置无进度超时、重试预算和可验证的字节数；失败时保留已完成的安全中间结果。只有已授权备选源可使用，重新校验哈希或签名后才能继续构建。若无法恢复，报告哪个依赖、哪个阶段失败，不把进程活跃误判为交付成功。</p>
+<p>来源：<a href="https://linux.do/t/topic/3431926">社区下载问题讨论</a>。</p>
+</section>
+<section id="案例-c找一个免费的数据库连接工具先写清需求再选" class="level3">
+<h3>案例 C｜找一个免费的数据库连接工具，先写清需求再选</h3>
+<p><strong>12-25 16:51｜社区选型讨论。</strong> 用户寻求数据库客户端，多位参与者提到 DBeaver 等方案。DBeaver 官方网站可核实 Community 是免费开源版，并列出多种关系数据库支持；其他商业工具的授权和功能范围本期未核实。</p>
+<p><strong>选型清单</strong>　目标数据库及版本、认证方式、只读授权、查询审计、大数据量导出、内网使用规则、团队采购许可。用同一份去标识化测试数据，比较连接建立、查询编辑、事务回滚和导出准确率，再决定是否采用。</p>
+<p>来源：<a href="https://linux.do/t/topic/3429183">数据库工具讨论</a> · <a href="https://dbeaver.io/">DBeaver Community 官方站</a>。</p>
+<blockquote>
+<p><strong>跨案例原则</strong>　给每项自动化设置可观察的业务结果、预算上限与安全退出条件。到了限制值，停止并报告，而不是为了继续运行而扩大风险。</p>
+</blockquote>
+</section>
+</section>
+<section id="todo" class="level2">
+<h2><b>05</b> 今日行动</h2>
+<p>以可交付结果为中心，优先做三件小而完整的事。</p>
+<section id="p0给共享模型调用加止损规则" class="level3">
+<h3>P0｜给共享模型调用加止损规则</h3>
+<p><strong>依据</strong> <a href="#budget">API 异常支出案例</a>。</p>
+<ul>
+<li>动作：在测试环境梳理使用主体、项目权限、每周期预算和并发上限。仅使用合成请求或本地模拟，验证超额时停止。</li>
+<li>完成标准：测试展示正常通过、超额拒绝、阈值通知三种状态，日志不含密钥。</li>
+<li>延伸：使用统一关联 ID，让预算统计可以对应业务任务和重试。</li>
+</ul>
+</section>
+<section id="p1建立一组-agent-检索金标准" class="level3">
+<h3>P1｜建立一组 Agent 检索金标准</h3>
+<p><strong>依据</strong> <a href="#search">多源搜索方案</a>。</p>
+<ul>
+<li>动作：选 10 个可公开复核的问题，每题写目标答案或可接受范围、主要证据以及不应采信的结果。</li>
+<li>完成标准：用同样的问题与预算比较两种搜索流程，输出带链接的正确性、成本和失败原因。</li>
+<li>延伸：将无法确认答案的题单独标注未知，不混入准确率分母。</li>
+</ul>
+</section>
+<section id="p2给自动构建阶段增加无进展退出" class="level3">
+<h3>P2｜给自动构建阶段增加无进展退出</h3>
+<p><strong>依据</strong> <a href="#download">下载长期等待案例</a>。</p>
+<ul>
+<li>动作：构造本地模拟慢响应，设置单阶段超时、最大重试次数和状态输出。</li>
+<li>完成标准：正常场景顺利完成，停滞场景自动退出，同时保留明确的失败阶段和恢复操作。</li>
+<li>延伸：记录人工接手成本和恢复耗时，而不是仅报告自动化成功率。</li>
+</ul>
+<blockquote>
+<p><strong>今日一句话</strong>　值得投入的不是 Token 和运行时长，而是权限明确、成本可控、验收可信的有效产出。</p>
+</blockquote>
+</section>
+</section>
+<section id="qa" class="level2">
+<h2><b>06</b> 面试练习</h2>
+<p>当日话题衍生模拟题 · 非公司真题 · 系统设计、产品与交付</p>
+<section id="q1-共享模型服务在夜间出现费用异常如何处置并预防复发" class="level3">
+<h3>Q1 共享模型服务在夜间出现费用异常，如何处置并预防复发？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>澄清影响</strong>　确认时间窗口、受影响项目、允许停用的服务以及业务连续性要求。</li>
+<li><strong>快速止损</strong>　隔离异常主体，暂停可疑请求，由权限所有者按需撤销和轮换凭据。</li>
+<li><strong>追溯原因</strong>　对比脱敏请求记录、内部任务 ID、模型和费用，区分代码循环、授权错误与未知来源，不先入为主判断泄露。</li>
+<li><strong>分层限额</strong>　针对项目、用户和模型配置预算、速率及并发，测试告警和拒绝行为。</li>
+<li><strong>交付验证</strong>　通过合成流量验证超额被拦截、正常调用保留，并记录恢复时间、异常费用及事后责任边界。</li>
+</ol>
+<p><strong>追问：</strong> 停止服务会影响重要客户，怎么办？参考：先隔离异常调用者，通过已获授权的备用路径保障必要业务，并保留独立预算；不能把所有调用转入无上限账户。</p>
+</details></section>
+<section id="q2-两个-ai-搜索方案都能给答案怎么证明新方案更好" class="level3">
+<h3>Q2 两个 AI 搜索方案都能给答案，怎么证明新方案更好？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>目标定义</strong>　根据用户要找现成工具或查证信息的任务，确定答案可用性和来源可信度。</li>
+<li><strong>测试设计</strong>　从真实但公开的问题中建立基准，覆盖易题、长尾、信息更新与无答案情况。</li>
+<li><strong>控制变量</strong>　统一网络与时间预算，记录工具调用次数、模型版本及检索范围。</li>
+<li><strong>评价取舍</strong>　对比答案准确率、证据强度、耗时和调用成本；未能确认的答案单独分类。</li>
+<li><strong>上线防护</strong>　限制数据源权限，监测错误引用和敏感内容，保留用户可查证的出处与失败说明。</li>
+</ol>
+<p><strong>追问：</strong> 没有唯一标准答案怎么办？参考：使用专家可接受答案区间、双人独立复核及来源质量评分，同时保留争议案例，避免把模型评分直接当作事实。</p>
+</details></section>
+<section id="q3-语音-agent-在用户发出停止指令后如何确保没有继续执行" class="level3">
+<h3>Q3 语音 Agent 在用户发出停止指令后，如何确保没有继续执行？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>风险分级</strong>　辨别读取、编辑和不可逆操作，确定哪些阶段需明确授权。</li>
+<li><strong>状态设计</strong>　设待确认、执行中、请求停止、已停止、失败等可观察状态，提供独立的取消信号。</li>
+<li><strong>执行约束</strong>　每次工具调用前检查有效授权和停止状态，避免未完成的并行任务继续发出副作用动作。</li>
+<li><strong>恢复取舍</strong>　对已成功操作记录结果，可撤销操作准备补偿策略，不自动回滚会损伤用户数据的动作。</li>
+<li><strong>验证指标</strong>　在合成文件或测试桌面验证取消时延、停止后的动作计数、状态准确率与用户可见回执。</li>
+</ol>
+<p><strong>追问：</strong> 网络断开时无法确认远程操作是否结束，怎么处理？参考：明确标为状态未知，恢复连接后先查询操作记录，再由授权规则决定是否重试，不盲目重复执行。</p>
+</details></section>
+<section id="来源与统计说明" class="level3">
+<h3>来源与统计说明</h3>
+<p>公开主题按上述各栏的 13 条原帖链接去重：社区动态 3、模型与技术 3、工具观察 4、场景案例 3。附带官方文档与开发者公开仓库仅用于核对资料，不单独计入话题数量。未登录论坛、未发帖、未进行额度领取或工具安装实测，也未引用非公开材料、个人身份资料或未经授权的上下文。公开网页可能随时间变动，快照无法代替当前状态；请通过原帖与官方资料交叉核实。</p>
+</section>
+</section>
+</section>
+</body></html>
