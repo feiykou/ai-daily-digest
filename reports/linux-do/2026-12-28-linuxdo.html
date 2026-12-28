@@ -1,0 +1,261 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-28-linuxdo</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+</style><body><section id="linux-do-社区日报" class="level1">
+<h1>Linux DO 社区日报</h1>
+<p><strong>2026.12.28　周一</strong>　｜　公开可读样本 · 16 个独立主题　｜　12-27 09:11 → 12-28 09:09（北京时间）</p>
+<p><strong>今日导读</strong>　<a href="#deploy">Antigravity 云端部署</a> 将生成与上线连接得更紧；<a href="#course">斯坦福 CS329Z</a> 是 Agent 工程学习资料；<a href="#rokbot">RokBot 自部署 AI 团队</a> 强调多端接力；<a href="#pipeline">小团队年终交付总结</a> 将瓶颈转向验证；<a href="#pr">Stitch 工作流</a> 的关键不是自动合并，而是有证据地合并。</p>
+<p><a href="#news">01 要闻</a>　<a href="#tech">02 技术</a>　<a href="#tools">03 工具</a>　<a href="#cases">04 案例</a>　<a href="#todo">05 行动</a>　<a href="#qa">06 面试</a></p>
+<p><strong>统计范围</strong>　从上一期截止时刻起约 23 小时 58 分钟。检索公开最新话题、社区日榜、开发调优、资源荟萃及公开翻页列表；打开原帖核对首帖创建时间，选入 <strong>16 个主题 ID</strong>（12-27 新帖 8 个、12-28 新帖 8 个），与上一期无 ID 重复。三个额度相关帖子合并为同一事件；没有完整枚举整个站点的新增主题，因此仅为<strong>公开可读样本，不代表全站总量或热度排名</strong>。时间统一换算成北京时间，不将更新或回复时间作为首帖时间。</p>
+<section id="news" class="level2">
+<h2><b>01</b> 社区要闻与平台动态</h2>
+<p>模型额度 · 一键部署 · Agent 存储</p>
+<section id="gpt-12.28-额度刷新区分周额度与五小时窗口" class="level3">
+<h3>GPT 12.28 额度刷新：区分周额度与五小时窗口</h3>
+<p><strong>12-28 07:13、08:20、08:20｜三份社区反馈。</strong> 两个新帖报告 GPT 用量恢复，其中有人称 Pro 账户已刷新；另一份讨论提醒 Plus 即使恢复仍可能受到短时间窗口限制。社区反馈不能证明所有地区、账户与计划同时更新，也不意味着未来会继续每天重置。</p>
+<p>执行有资源上限的 Agent 任务时，应该基于账户实际显示用量及时停止，将长任务拆成可断点续做、可独立验收的步骤，不因短期额度临近失效而制造无效工作。</p>
+<p>来源：<a href="https://linux.do/t/topic/3440571">额度更新消息</a> · <a href="https://linux.do/t/topic/3440570">Pro 账户体验</a> · <a href="https://linux.do/t/topic/3440496">五小时窗口讨论</a>。</p>
+</section>
+<section id="deploy" class="level3">
+<h3>Antigravity 云端部署：能直接上线，不等于天然适合生产</h3>
+<p><strong>12-27 11:10｜社区快讯，官方文档交叉核对。</strong> 社区提到从远程 Agent 直接将应用部署到 Google Cloud。Antigravity 官方部署文档确认支持通过远程 Agent 创建、部署和托管 Web 应用；符合条件的个人账户可使用无需绑卡的 Starter Tier，最多容纳 <strong>10 个应用</strong>。适用条件、区域及资源限制仍以官方文档与账户页面为准，本期未实际部署。</p>
+<p>产品交付必须区分实验链接和面向客户的正式服务。上线前明确访问范围、真实数据使用、运维主体、费用责任、备份及回滚。免费起步资源不应当被理解为无限生产容量。</p>
+<p>来源：<a href="https://linux.do/t/topic/3437026">社区快讯原帖</a> · <a href="https://antigravity.google/docs/apps/">Antigravity 官方部署文档</a>。</p>
+</section>
+<section id="腾讯网盘内测面向-agent-的统一文件资料库" class="level3">
+<h3>腾讯网盘内测：面向 Agent 的统一文件资料库</h3>
+<p><strong>12-27 19:17｜内测转载与产品页。</strong> 社区消息称腾讯网盘开始发放内测名额，免费档容量为 5GB，会员可扩展空间。腾讯网盘公开产品页确认其面向 WorkBuddy 和 Agent 的文件管理场景，并与 WorkBuddy 会员体系关联；具体价格、容量及内测资格仍须从账户端确认。</p>
+<p><strong>产品观察</strong>　Agent 资料库价值不只是容量，而是让任务在授权范围内发现、整理和复用文件。需同时考察来源追踪、版本、权限继承、撤销授权、分享控制，以及应用切换时能否保持可信上下文。</p>
+<p>来源：<a href="https://linux.do/t/topic/3438991">社区内测消息</a> · <a href="https://drive.tencent.com/">腾讯网盘官方产品页</a>。</p>
+<blockquote>
+<p><strong>今日判断</strong>　Agent 正在从单次生成向持续工作、文件资料库和云端发布延伸。越接近生产与真实用户，越需要清楚验收、资源边界和授权责任。</p>
+</blockquote>
+</section>
+</section>
+<section id="tech" class="level2">
+<h2><b>02</b> 模型与技术进展</h2>
+<p>Agent 工程学习 · 实时交互 · 视频生成评测</p>
+<section id="course" class="level3">
+<h3>斯坦福 CS329Z：从提示词到可评测的 AI Agent 工程</h3>
+<p><strong>12-27 22:47｜社区学习资源。</strong> 社区分享斯坦福 2026 秋季 CS329Z 的中文整理。学校官方课程页独立确认了课程名称 <strong>Engineering AI Agents</strong>、课程安排和项目要求。本期不复制社区整理的课程内容，以官方资料为主。</p>
+<table>
+<thead>
+<tr>
+<th>学习重点</th>
+<th>可复用练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务分解和工具使用</td>
+<td>用一个小型公开数据任务划分输入、执行、输出</td>
+</tr>
+<tr>
+<td>Agent 设计与上下文</td>
+<td>比较固定流程和可迭代 Agent 的调用轨迹</td>
+</tr>
+<tr>
+<td>数据与评估</td>
+<td>先构造测试集，再建立准确率、失败率及人工复核指标</td>
+</tr>
+<tr>
+<td>安全和长期任务</td>
+<td>模拟超时、权限失效、工具错误并验证退出策略</td>
+</tr>
+</tbody>
+</table>
+<p>先选择能独立验证的小场景，不急着搭大型框架。课程项目资料尤其适合学习「先定义评价标准，再实现系统」。</p>
+<p>来源：<a href="https://linux.do/t/topic/3439809">社区课程分享</a> · <a href="https://cs329z.stanford.edu/">Stanford 官方课程</a> · <a href="https://cs329z.stanford.edu/project.html">课程项目要求</a>。</p>
+</section>
+<section id="gptgemini-的-live-模式怎样比较真实交互体验" class="level3">
+<h3>GPT、Gemini 的 Live 模式，怎样比较真实交互体验？</h3>
+<p><strong>12-28 07:22｜社区产品体验。</strong> 发帖者讨论不同 AI 的实时语音交互，提到会话额度和模型版本更新，同时指出持续语音聊天需要足够稳定的资源。本次没有逐个核验所提模型版本、最新权益或完成设备实测，因此不排序厂商表现。</p>
+<p>对实时助手，建议统一麦克风、网络和测试对话：测首次语音反馈、打断时延、连续对话一致性、背景噪声识别和异常重连。评价时还应检查误触发操作及隐私指示是否清晰。语音自然而操作不可控，不能算可靠产品。</p>
+<p>来源：<a href="https://linux.do/t/topic/3440498">实时模式体验讨论</a>。</p>
+</section>
+<section id="ai-视频模型体验按镜头任务评估而不是一次性选冠军" class="level3">
+<h3>AI 视频模型体验：按镜头任务评估，而不是一次性选冠军</h3>
+<p><strong>12-28 01:16｜个人经验总结。</strong> 社区讨论 Seedance、HappyWan 和 Kling 等视频工具在不同镜头中的适用性，原帖体验受所用版本、渠道和工作流影响。本期未独立运行对照，不转述未经核实的具体版本能力上限或比较排名。</p>
+<p>建议构造相同镜头测试集，从主体一致性、运动连续性、指定时长、前后镜头衔接及生成后可编辑性五方面评分，另外统计每一条验收通过镜头的费用和返工次数。对使用外部素材的项目，先核实素材授权再进入生产流程。</p>
+<p>来源：<a href="https://linux.do/t/topic/3440280">公开视频模型经验帖</a>。</p>
+</section>
+</section>
+<section id="tools" class="level2">
+<h2><b>03</b> 工具与服务观察</h2>
+<p>自部署智能体 · 云资源监控 · 专注工作记录</p>
+<section id="rokbot" class="level3">
+<h3>RokBot：自部署、多 Agent 与跨端工作空间</h3>
+<p><strong>12-27 10:30｜开源项目版本更新。</strong> 社区作者介绍重写后的自托管系统，覆盖多个桌面和移动平台，包含多 Bot 协作、任务、工具连接与隔离执行空间等。项目公开 GitHub 仓库可访问；未进行独立安装与安全测试，不引用宣传中的性能数值，也不把自部署等同于数据绝不离开设备。</p>
+<p><strong>值得借鉴</strong>　让不同 Agent 拥有明确任务、文件授权与隔离状态；跨端接力时，至少传递任务目标、最近有效进度及待验收结果。第三方模型调用和外部连接器仍应单独梳理数据流，停用某个 Agent 后需检查它的定时任务和工具权限也已撤销。</p>
+<p>来源：<a href="https://linux.do/t/topic/3436896">社区开源帖子</a> · <a href="https://github.com/hongfaqiu/rokbot">RokBot GitHub</a>。</p>
+</section>
+<section id="oci-管理面板更新把账单监控变成日常运维信号" class="level3">
+<h3>OCI 管理面板更新：把账单监控变成日常运维信号</h3>
+<p><strong>12-28 01:06｜开发者更新帖。</strong> 作者介绍新增账单监控和通知，另有实例操作与管理功能。本期未核实账单接口、通知可靠性和完整项目权限配置，不提供未经验证的安装或批量操作步骤。</p>
+<p><strong>产品借鉴</strong>　云资源工具应提供消耗趋势、预算阈值、可能超额的资源项和最后一次同步时间。通知与实际费用硬上限是两回事。高风险实例操作与费用变更需要分开的权限，使用合成账单数据验证超额提醒和响应。</p>
+<p>来源：<a href="https://linux.do/t/topic/3440261">OCI 面板更新帖</a>。</p>
+</section>
+<section id="nitor-专注计时让长期投入有可见记录" class="level3">
+<h3>Nitor 专注计时：让长期投入有可见记录</h3>
+<p><strong>12-27 23:05｜应用封闭测试招募。</strong> 原帖介绍 Android 专注计时产品，将长期目标、分项计时、复盘和可选离线体验结合。当前仍处于开发者所述的 Google Play 封闭测试阶段，本期未参加测试，不评估实际可用性与费用，亦不转发测试群组。</p>
+<p><strong>产品启示</strong>　时间记录需要帮助用户理解长期投入，而不是制造额外的填写成本。建议检查退出专注模式、暂停续时、跨日统计及离线恢复是否正确。若包含限制其他应用的能力，必须有明确的退出和恢复方式。</p>
+<p>来源：<a href="https://linux.do/t/topic/3439875">Nitor 社区测试招募</a>。</p>
+</section>
+</section>
+<section id="cases" class="level2">
+<h2><b>04</b> 场景案例与可复用做法</h2>
+<p>交付流水线 · PR 冲突处理 · 视频创作 · 设备健康 · 平台权限</p>
+<section id="pipeline" class="level3">
+<h3>案例 A｜小团队年度总结：Agent 交付瓶颈从生成转向验证和收敛</h3>
+<p><strong>12-27 16:55｜团队经验自述。</strong> 原帖称随着 AI 代码生成规模上升，合并审阅、集成测试和回滚成为交付压力，团队据此构建了分层验证机制。其内部吞吐量及效果未独立复核，不作为通用效率基准。</p>
+<p>可复用思路（编辑归纳）：</p>
+<ul>
+<li>让单元级反馈保持快速，再由主干集成测试确认跨模块变更。</li>
+<li>把风险较高的用户流程放进端到端回归，明确阻断发布与非阻断问题。</li>
+<li>经授权的正式发布必须有已通过的验证条件，以及可观测、可恢复的流程。</li>
+<li>将实际故障转化为新增回归用例；按验证阶段的承载能力排队，避免提交过快导致长期积压。</li>
+</ul>
+<p><strong>验收指标</strong>　关注已通过验收的变更数、等待时间、逃逸缺陷与回滚率，不能仅以提交或 PR 数量衡量进度。</p>
+<p>来源：<a href="https://linux.do/t/topic/3438378">2026 年末团队技术分享</a>。</p>
+</section>
+<section id="pr" class="level3">
+<h3>案例 B｜Google Stitch 工作流如何自动合并 PR 并处理冲突？</h3>
+<p><strong>12-28 08:36｜社区工作流提问。</strong> 一位使用者描述从工具连接 GitHub 仓库、生成优化方案并创建 PR，进一步希望自动完成合并与冲突处理。相关工具是否支持全部自动化能力未在本期复现，不把提问当作已交付方案。</p>
+<p>建议流程：创建小范围分支及 PR→依照仓库原有规则运行测试→核对差异及冲突影响→满足必需审核和状态检查→按已批准的范围合并。若发生同一文件冲突、接口契约改变或验证失效，应重新检查需求和基线，而不是用自动合并绕过审核。</p>
+<p>来源：<a href="https://linux.do/t/topic/3440608">Stitch 工作流提问</a> · <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks">GitHub 必需状态检查说明</a>。</p>
+</section>
+<section id="案例-cremotion-hyperframes-视频看起来像-ppt问题在哪里" class="level3">
+<h3>案例 C｜Remotion / HyperFrames 视频看起来像 PPT，问题在哪里？</h3>
+<p><strong>12-27 20:09｜用户创作问题。</strong> 体验帖称已有文稿、旁白和视频框架，生成作品的动效和叙事仍不理想，寻求制作流程建议。没有足够数据复现作品，以下为编辑建议而非已验证处理结果。</p>
+<p>先把文稿拆为节奏段落，每段设定一个主视觉和一种必要动效；用简单的无音乐样片核对构图、镜头和时序，再按最终旁白逐段细化。优先验证一个 20 到 30 秒的样片，确认风格与画面信息量后再扩展到完整视频，避免生成十分钟内容后才返工。</p>
+<p>来源：<a href="https://linux.do/t/topic/3439216">Remotion / HyperFrames 公开讨论</a>。</p>
+</section>
+<section id="案例-dai-提示磁盘可能有问题先备份再验证硬件状态" class="level3">
+<h3>案例 D｜AI 提示磁盘可能有问题：先备份，再验证硬件状态</h3>
+<p><strong>12-27 13:03｜求助及后续反馈。</strong> 原帖讨论 AI 在文件处理过程中报告磁盘有异常，发帖者随后称开始备份。诊断截图与完整设备指标没有独立核查，不能确定设备故障、剩余寿命或更换是否必要。</p>
+<p><strong>可复用排查</strong>　先做重要资料的可验证备份，确认备份可读取；保存系统与存储设备的只读诊断结果，结合设备厂商说明或专业技术人员分析，不依据模型解释即执行有写入或破坏风险的修复操作。恢复验证包括能否打开关键文件，并核对备份版本与完整性。</p>
+<p>来源：<a href="https://linux.do/t/topic/3437458">磁盘健康问题公开讨论</a>。</p>
+</section>
+<section id="案例-e第三方-agent-接入消息平台后出现风险提醒" class="level3">
+<h3>案例 E｜第三方 Agent 接入消息平台后出现风险提醒</h3>
+<p><strong>12-28 03:39｜社区反馈。</strong> 有用户报告使用 agent-wechat 工具后收到提醒，其他参与者讨论非官方接入与平台限制。本期未独立核实提醒内容、触发原因与平台统一策略，不将猜测当作正式公告。</p>
+<p>真实交付中应首先使用获平台授权的集成方式；核对允许的读取、发送和批量操作范围，避免把未经授权的个人会话与联系人数据提供给第三方系统。工具出现异常提示时暂停相关功能，确认平台规则及账户状态后再决定恢复。</p>
+<p>来源：<a href="https://linux.do/t/topic/3440414">公开工具使用风险讨论</a>。</p>
+<blockquote>
+<p><strong>跨案例原则</strong>　不以 Agent 生成的变更数量、操作次数或者运行时间作为成功；真正的交付要能证明需求已满足，允许的资源与数据边界未被破坏，并能在失败后恢复到可信状态。</p>
+</blockquote>
+</section>
+</section>
+<section id="todo" class="level2">
+<h2><b>05</b> 今日行动</h2>
+<p>先确定验证证据，再让自动化扩大执行范围。</p>
+<section id="p0为一个小项目建立分层验收清单" class="level3">
+<h3>P0｜为一个小项目建立分层验收清单</h3>
+<p>依据：<a href="#pipeline">团队交付流水线经验</a>。</p>
+<ul>
+<li>动作：选一个公开或合成小项目，定义功能单测、集成验证、关键用户流程以及回滚条件。</li>
+<li>完成标准：正常变更通过测试，含预置错误的变更在对应阶段被拒绝；所有结果都指向具体需求和测试。</li>
+<li>延伸：每次遇到实际缺陷时补一条可重现回归用例，并记录返工原因。</li>
+</ul>
+</section>
+<section id="p1给-ai-生成的-pr-配置独立合并闸门" class="level3">
+<h3>P1｜给 AI 生成的 PR 配置独立合并闸门</h3>
+<p>依据：<a href="#pr">Stitch 工作流讨论</a>。</p>
+<ul>
+<li>动作：在测试仓库模拟两个改动同一文件但需求不同的 PR，检查审核、状态检查和冲突处理流程。</li>
+<li>完成标准：无冲突且通过验证的改动才进入批准的合并步骤；冲突改动保留证据，停止自动发布、等待重新验收。</li>
+<li>延伸：用小范围变更、交接说明与独立测试减少并行任务相互覆盖。</li>
+</ul>
+</section>
+<section id="p2学习-cs329z用两种实现比较同一个小任务" class="level3">
+<h3>P2｜学习 CS329Z，用两种实现比较同一个小任务</h3>
+<p>依据：<a href="#course">斯坦福官方课程</a>。</p>
+<ul>
+<li>动作：选择十条公共样本，分别实现固定工作流和有限步数 Agent，先写清正确答案、允许工具和预算。</li>
+<li>完成标准：输出每条样本的验证结果、失败原因、调用次数、耗时及最小安全限制。</li>
+<li>延伸：找出 Agent 带来真实收益的样本，不仅用功能数量决定是否升级复杂度。</li>
+</ul>
+<blockquote>
+<p><strong>今日一句话</strong>　一个自动化系统能否长期可靠，取决于它如何验证、如何停止，以及如何把失败变成下一次的回归资产。</p>
+</blockquote>
+</section>
+</section>
+<section id="qa" class="level2">
+<h2><b>06</b> 面试练习</h2>
+<p>当日社区话题衍生模拟题 · 非企业真题 · 工程交付与产品系统设计</p>
+<section id="q1-一个团队使用-ai-编程后每天产生大量-pr验证积压怎么建立可持续交付流水线" class="level3">
+<h3>Q1 一个团队使用 AI 编程后每天产生大量 PR，验证积压，怎么建立可持续交付流水线？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>澄清目标</strong>　确认用户价值、交付节奏、允许风险和现有瓶颈，区分生成量与有效通过量。</li>
+<li><strong>分层验证</strong>　先快速单元测试，再做集成与关键业务端到端验证，记录每层失败原因。</li>
+<li><strong>任务取舍</strong>　按风险和依赖关系控制并行，给慢阶段设置排队与限流，避免后续工作不断制造积压。</li>
+<li><strong>交付证据</strong>　绑定需求、PR、测试结果和批准记录；验证失败时停止正式发布，按已批准流程处理。</li>
+<li><strong>长期反馈</strong>　将生产缺陷沉淀为回归用例，通过通过率、耗时、回滚率和故障复发评估改善效果。</li>
+</ol>
+<p><strong>追问：</strong> 端到端测试耗时太长，业务催着先上线怎么办？参考：先对明显低风险、独立的改动按既定规则处理，风险较高或无法排除回归的改动不绕过现有验证；增加针对性测试和缓存，再用数据评估提速。</p>
+</details></section>
+<section id="q2-用户想通过自然语言让-ai-把应用直接发布到云上如何设计从原型到生产的流程" class="level3">
+<h3>Q2 用户想通过自然语言让 AI 把应用直接发布到云上，如何设计从原型到生产的流程？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>明确意图</strong>　区分个人演示、受邀测试与公开生产，确认目标用户、数据类型、持续成本和上线权限。</li>
+<li><strong>环境隔离</strong>　先在受控项目、测试环境或合成数据上构建，避免开发阶段默认连接真实生产数据。</li>
+<li><strong>能力与成本</strong>　核对部署资源、身份权限、费用上限、基础容量以及外部服务所需授权。</li>
+<li><strong>验收与维护</strong>　上线前验证关键功能、访问控制、日志、异常处理和可恢复版本，在授权范围内发布。</li>
+<li><strong>持续运行</strong>　提供健康监控、资源告警、问题反馈、暂停及回滚操作，明确谁负责后续维护。</li>
+</ol>
+<p><strong>追问：</strong> 个人演示突然有大量外部流量怎么办？参考：先保护服务和费用边界，检查实际流量、性能与共享范围。未经批准不自动扩大付费资源；根据访问需求提供扩大服务的备选方案。</p>
+</details></section>
+<section id="q3-一个企业需要测试两种-agent-工作流怎样设计可信可复现的评估" class="level3">
+<h3>Q3 一个企业需要测试两种 Agent 工作流，怎样设计可信、可复现的评估？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>需求定义</strong>　明确业务任务、期望结果和不可接受的错误，先构造公开或合成样本。</li>
+<li><strong>实验控制</strong>　尽可能统一输入、模型版本、环境、工具权限、资源与运行时间。</li>
+<li><strong>指标设计</strong>　以验收成功率、来源可查证程度、人工接管率、全流程时延及任务成本综合评分。</li>
+<li><strong>失败处理</strong>　记录权限被拒、工具异常、超时、错误输出和无法确认等类型，确保错误不被成功平均值掩盖。</li>
+<li><strong>交付决策</strong>　多次运行并复核结果，在风险、成本和用户价值之间取舍，明确仍未经测试的场景。</li>
+</ol>
+<p><strong>追问：</strong> 模型实时变化，昨天结果今天就不可复现怎么办？参考：固定可选模型版本与测试配置，记录完整运行时间和环境；对不可固定版本持续运行同一基准并分批记录，注明线上滚动变化，不把新旧数据直接混为一组。</p>
+</details></section>
+<section id="来源与统计说明" class="level3">
+<h3>来源与统计说明</h3>
+<p>本期采用 16 个独立公开主题，平台动态 5 个（其中 3 个额度主题合并）、模型技术 3 个、工具观察 3 个、案例 5 个；官方文档及开发者公开项目仓库为辅助来源，不计入论坛主题数量。所有社区链接均为公开原帖，未登录读取受限内容、未转引论坛用户身份、私有文件或截图，也未实际部署、下载安装或操作外部服务。因未完整遍历创建时间分页，本期为可核实公开选题样本，而非全站新增统计。</p>
+</section>
+</section>
+</section>
+</body></html>
