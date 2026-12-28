@@ -1,0 +1,281 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-27-linuxdo</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+</style><body><section id="linux-do-社区日报" class="level1">
+<h1>Linux DO 社区日报</h1>
+<p><strong>2026.12.27　周日</strong>　｜　公开可读样本 · 15 个独立主题　｜　12-26 09:15 → 12-27 09:11（北京时间）</p>
+<p><strong>今日导读</strong>　<a href="#quota">ChatGPT 额度刷新</a> 仍有账户差异；<a href="#harness">模型与 Harness 的评测边界</a> 需要分清；<a href="#glance">Second Glance</a> 让 AI 改动逐块核对；<a href="#delete">文件被误删的案例</a> 提醒最小权限；<a href="#nas">云端 Agent 接入 NAS</a> 便利背后是持续授权风险。</p>
+<p><a href="#news">01 要闻</a>　<a href="#tech">02 技术</a>　<a href="#tools">03 工具</a>　<a href="#cases">04 案例</a>　<a href="#todo">05 行动</a>　<a href="#qa">06 面试</a></p>
+<p><strong>统计范围</strong>　从上一期截止时刻起约 23 小时 56 分钟，采用公开最新话题（创建排序）、日榜、开发调优，以及公开翻页列表选题，逐个进入原帖核查首帖创建时间。正文涉及 <strong>15 个主题 ID</strong>（12-26 新帖 8 个、12-27 新帖 7 个），与上一期无 ID 重复。两条 ChatGPT 额度反馈合并为同一事件。创建排序的完整分页未能访问，故为公开选题样本，<strong>不代表全站新增量或热榜全量</strong>。本文时间统一换算为北京时间，不以最近回复时间作为创建时间。</p>
+<section id="news" class="level2">
+<h2><b>01</b> 社区要闻与平台动态</h2>
+<p>订阅额度 · 移动设备控制 · 云浏览器异常</p>
+<section id="quota" class="level3">
+<h3>ChatGPT 12.27 额度重置：有用户观察到恢复，也有人尚未刷新</h3>
+<p><strong>12-27 06:42、06:54｜两份社区反馈。</strong> 两个公开话题集中讨论当日 ChatGPT 用量恢复，其中有回复反映尚未获得相同刷新。没有取得适用于所有账户的官方承诺，因此不能断言订阅计划的周额、短时额度同时刷新，也不能推定之后会每天重置。</p>
+<p>对正在运行的 Agent，先核对实际账户用量、计划和下一次恢复日期。自动任务应根据实时边界停止，不能因为社区称额度恢复就扩大执行范围或消费无意义 Token。</p>
+<p>来源：<a href="https://linux.do/t/topic/3436291">较早刷新讨论</a> · <a href="https://linux.do/t/topic/3436297">后续社区反馈</a>。</p>
+</section>
+<section id="antigravity-移动端能否远程操作-android" class="level3">
+<h3>Antigravity 移动端能否远程操作 Android？</h3>
+<p><strong>12-27 08:47｜单个社区体验。</strong> 原帖称 Android 终端连接后，可在应用的设备列表中看到 Android 设备并进行远程操作。本期没有独立安装或取得手机端完整功能公告，对系统版本、账户支持、实际操作能力仍保留判断。</p>
+<p><strong>产品观察</strong>　多设备 Agent 应清楚显示当前控制目标、在线状态、连接身份及哪类操作需要授权；从只读测试开始，确保用户可在移动端随时断开会话。</p>
+<p>来源：<a href="https://linux.do/t/topic/3436417">移动端远程操作体验</a>。</p>
+</section>
+<section id="chatgpt-work-出现-browser-target-is-not-found区分平台故障与会话失效" class="level3">
+<h3>ChatGPT Work 出现 Browser target is not found？区分平台故障与会话失效</h3>
+<p><strong>12-26 23:27｜用户故障报告。</strong> 一位使用者遇到云浏览器连空白页都无法打开，而在另一云端入口可打开网页。该差异尚不能说明具体浏览器实例或平台出现全局故障，本期查看的 OpenAI 状态主页也不表示能够还原发帖时刻的故障。</p>
+<p>排查时记录发生时间、运行入口、目标页面、最小复现结果；查询公开状态页，确认当前会话是否仍有效，再通过官方支持途径处理。不要切换到未经用户许可的身份或数据访问路径。</p>
+<p>来源：<a href="https://linux.do/t/topic/3435688">公开异常报告</a> · <a href="https://status.openai.com/">OpenAI 官方状态页</a>。</p>
+<blockquote>
+<p><strong>今日判断</strong>　额度恢复、远程控制和浏览器在线都只是运行状态信号。真正可靠的任务系统还要能验证目标、权限与交付结果，并在异常时保留可恢复状态。</p>
+</blockquote>
+</section>
+</section>
+<section id="tech" class="level2">
+<h2><b>02</b> 模型与技术进展</h2>
+<p>Harness 变量 · 工程复杂度 · 多模型视觉测试</p>
+<section id="harness" class="level3">
+<h3>Kimi K3.2 Flash 榜单修正讨论：模型本身和执行框架不能混为一谈</h3>
+<p><strong>12-26 14:31｜第三方榜单讨论。</strong> 社区话题称评测结果发生修正，评论重点指向 Harness（协调模型、上下文、文件和工具的执行框架）可能改变实际表现。原帖核心数据以截图呈现，本期未复现评分、核验统计细节或独立确认因果，不据此断言 Kimi Code 对模型有确定负向影响。</p>
+<p>建议做一个小型二因素对照：</p>
+<table>
+<thead>
+<tr class="header">
+<th>分组</th>
+<th>控制变量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>同模型 × 不同 Harness</td>
+<td>固定任务、模型版本、时间和测试环境</td>
+</tr>
+<tr class="even">
+<td>同 Harness × 不同模型</td>
+<td>固定工具、提示、权限、验收集</td>
+</tr>
+<tr class="odd">
+<td>完整成本</td>
+<td>输入、输出、缓存、失败重试及子任务</td>
+</tr>
+<tr class="even">
+<td>真实质量</td>
+<td>测试通过、需求遗漏、回归及人工接管</td>
+</tr>
+</tbody>
+</table>
+<p>以多轮运行结果和错误类型为依据，再选择适合实际交付的组合。</p>
+<p>来源：<a href="https://linux.do/t/topic/3433426">公开榜单修正讨论</a>。</p>
+</section>
+<section id="gpt-astra-6.3-被抱怨过度编程保障措施应与业务风险匹配" class="level3">
+<h3>GPT Astra 6.3 被抱怨“过度编程”：保障措施应与业务风险匹配</h3>
+<p><strong>12-26 16:44｜个人编码经验。</strong> 社区用户认为小型本地脚本被生成了过多容错与备用逻辑，修改后代码体积显著变化。原始代码没有独立复核，不能把其个人裁剪结果作为全模型质量结论。</p>
+<p>建议在任务定义中写清运行场景、输入边界、错误处理目标和可接受复杂度。在无网络、无外部副作用的小脚本中，优先简单可读、可测试的实现；在高风险服务中，仍应保留必要的鉴权、监控、容错和恢复流程。减少无价值抽象，不应等同于删除安全措施。</p>
+<p>来源：<a href="https://linux.do/t/topic/3434010">过度编程讨论</a>。</p>
+</section>
+<section id="旗舰模型鹈鹕测试视觉生成演示不等于生产可用性" class="level3">
+<h3>旗舰模型鹈鹕测试：视觉生成演示不等于生产可用性</h3>
+<p><strong>12-27 03:05｜社区对照演示。</strong> 作者给多种模型使用同一组任务条件，要求生成描绘鹈鹕骑自行车的 HTML，并输出短视频，且不使用 Skill 或 MCP。可读原帖展示多个输出画面，但本期未完整核验作品和执行环境，不能据此给出确定排名。</p>
+<p>若要将此类测试转化为工程评测，可以使用相同浏览器与画布尺寸，记录视觉准确度、首帧与全程动效、输出文件可播放性、运行时间和失败率。评审应区分视觉审美、技术约束是否满足，以及模型是否真的交付指定格式。</p>
+<p>来源：<a href="https://linux.do/t/topic/3436178">旗舰模型公开测试帖</a>。</p>
+</section>
+</section>
+<section id="tools" class="level2">
+<h2><b>03</b> 工具与服务观察</h2>
+<p>变更审阅 · Android 本地能力 · 跨设备音频 · macOS 快捷入口</p>
+<section id="glance" class="level3">
+<h3>Second Glance：在 VS Code 中逐块确认 AI 的修改</h3>
+<p><strong>12-26 22:57｜开源分享。</strong> 作者希望解决 AI 代码及文档修改难以精细复核的问题，开发了 VS Code 扩展，以工作区差异为单位浏览，并支持保留、拒绝与意见记录。公开 GitHub 仓库可访问；本期未安装，未实测复杂 Git 工作流或撤销能力。</p>
+<p><strong>可借鉴设计</strong>　让每一块差异可以单独决策，展示变更前后，减少必须整批接受的压力；对多人共同编辑的文件，合并前要检测基线是否已变化。局部接受不等于完整验收，仍需执行全量关联测试。</p>
+<p>来源：<a href="https://linux.do/t/topic/3435558">社区发布原帖</a> · <a href="https://github.com/isCopyman/second-glance">Second Glance GitHub</a>。</p>
+</section>
+<section id="eta-v4.0.3android-本地工具接口与主动智能" class="level3">
+<h3>Eta v4.0.3：Android 本地工具接口与主动智能</h3>
+<p><strong>12-26 21:37｜开源项目版本更新。</strong> 原帖称新版本加入本机模型网关、Android AppFunctions 集成，以及主动智能与记忆功能调整。公开仓库可访问，Android 官方文档也介绍了允许应用公开功能给 Agent 使用的 AppFunctions 机制；具体兼容 App 数量、端侧权限与功能稳定性未经过本期实测。</p>
+<p><strong>产品提醒</strong>　系统级 Agent 应避免默认持有过宽的设备权限。应用功能授权、文件访问与执行能力必须独立设置，主动触发任务需要清楚的触发条件和撤销入口。在隔离测试设备中先验证只读功能，以及停用后不再自动触发。</p>
+<p>来源：<a href="https://linux.do/t/topic/3435223">Eta 社区更新帖</a> · <a href="https://github.com/Mangi-11/Eta">Eta GitHub</a> · <a href="https://developer.android.com/ai/appfunctions">Android AppFunctions 官方文档</a>。</p>
+</section>
+<section id="borrowmic借麦把-android-手机作为-windows-麦克风" class="level3">
+<h3>BorrowMic（借麦）：把 Android 手机作为 Windows 麦克风</h3>
+<p><strong>12-26 20:20｜开源工具分享。</strong> 开发者介绍本地方案，复用 ADB、scrcpy 和电脑虚拟声卡实现手机采音，兼具剪贴板同步与可选文件传输，不需在手机单独安装 App。项目公开仓库可访问。原帖称文件传输默认关闭，而剪贴板同步默认启用；适配性及声音质量本期未测试。</p>
+<p><strong>试用边界</strong>　无线调试、剪贴板和文件传输都扩大设备间数据访问范围；仅连接本人授权的设备，按需开启单项能力，退出后检查采音与同步是否停止、原录音设备是否恢复。无需新增功能时，不要打开额外的数据共享。</p>
+<p>来源：<a href="https://linux.do/t/topic/3434822">社区项目帖</a> · <a href="https://github.com/dogchild/BorrowMic">BorrowMic GitHub</a>。</p>
+</section>
+<section id="flick通过鼠标侧键打开-macos-快捷操作面板" class="level3">
+<h3>Flick：通过鼠标侧键打开 macOS 快捷操作面板</h3>
+<p><strong>12-27 00:53｜开源初版。</strong> 原帖链接公开 GitHub 及 v0.1.0 发行版本，仓库说明使用 SwiftUI 和 AppKit 构建鼠标位置附近弹出的操作面板。社区介绍的主要功能图以图片展示，本期仅核实公开仓库描述，未确认具体快捷项支持范围和系统兼容性。</p>
+<p>可借鉴点：让高频操作靠近当前任务位置；同时为系统辅助功能或输入权限提供清楚解释，避免快捷入口误触发高风险指令。测试双屏、全屏程序以及不同鼠标映射。</p>
+<p>来源：<a href="https://linux.do/t/topic/3435967">公开项目帖</a> · <a href="https://github.com/Oarlight/flick">Flick GitHub</a>。</p>
+</section>
+</section>
+<section id="cases" class="level2">
+<h2><b>04</b> 场景案例与可复用做法</h2>
+<p>文件保护 · 软件来源 · 远程内网 · 自动任务预算</p>
+<section id="delete" class="level3">
+<h3>案例 A｜Coding Agent 使用宽权限后误删文件</h3>
+<p><strong>12-26 13:24｜用户事故自述。</strong> 发帖者称因为原先工作区写入权限不便，切换到更宽泛的执行权限，随后模型生成的错误脚本删除了文件。已公开的帖子包含运行记录，但本期不复述内含个人信息、环境路径的日志，也未独立核实损失范围或恢复结果。</p>
+<p><strong>可复用方案（编辑建议）</strong>　先将写入限定在任务目录，明确不可操作的路径和资源；执行文件删除前给出候选清单与影响面，默认避免不可逆操作。可使用隔离副本、版本化备份和可恢复方式。任务完成后对授权范围内关键文件及测试结果进行验证，而不是只看退出码。</p>
+<p>来源：<a href="https://linux.do/t/topic/3433140">宽权限误删除公开案例</a>。</p>
+</section>
+<section id="案例-b下载-workbuddy-时遇到疑似仿冒程序" class="level3">
+<h3>案例 B｜下载 WorkBuddy 时遇到疑似仿冒程序</h3>
+<p><strong>12-26 11:27｜用户安全自述。</strong> 一位发帖者从搜索结果下载安装文件后，软件未正常运行且电脑 CPU 占用异常，怀疑安装包是假冒软件并可能运行恶意负载。原帖并未提供本期独立验证的恶意样本或完整取证，因而不把挖矿归因当成已确认事实。</p>
+<p>建议从开发者明确公布的来源下载，核对软件签名与版本；遇到异常时暂时隔离受影响设备，通过可信安全工具或专业人员排查。若怀疑授权凭据受影响，使用干净设备撤销相关会话、按权限轮换密钥。不要仅凭搜索排名、域名后缀或 Agent 生成的链接判断真伪。</p>
+<p>来源：<a href="https://linux.do/t/topic/3432685">疑似仿冒软件下载案例</a>。</p>
+</section>
+<section id="nas" class="level3">
+<h3>案例 C｜让云端 Muse 通过虚拟网络管理 NAS，怎样限制影响面？</h3>
+<p><strong>12-27 08:25｜社区设计问题。</strong> 原帖讨论通过 ZeroTier 连接家庭 NAS，使云端 AI 能查询设备状态、管理文件或容器服务，并提出账户被盗和误操作的风险。没有获得真实部署结果，本期只提炼安全设计建议。</p>
+<table>
+<thead>
+<tr class="header">
+<th>风险</th>
+<th>建议控制</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>内网横向访问</td>
+<td>仅开放明确需要的目标服务与连接路径，不默认开放整网</td>
+</tr>
+<tr class="even">
+<td>文件误改</td>
+<td>单独的只读身份先验证查询，修改需要明确授权</td>
+</tr>
+<tr class="odd">
+<td>账号异常</td>
+<td>支持立即撤销授权及终止有效连接</td>
+</tr>
+<tr class="even">
+<td>结果不透明</td>
+<td>保留脱敏的访问及操作记录，重要步骤回执可查</td>
+</tr>
+</tbody>
+</table>
+<p>虚拟网络连接成功不能代替业务系统的身份和权限检查。ZeroTier 官方规则文档可供核对网络访问控制能力；实际部署还要结合 NAS 的账户和服务配置。</p>
+<p>来源：<a href="https://linux.do/t/topic/3436377">NAS 安全讨论</a> · <a href="https://docs.zerotier.com/rules/">ZeroTier 官方访问规则文档</a>。</p>
+</section>
+<section id="案例-d长时间运行的-agent-把-vps-流量先用完了" class="level3">
+<h3>案例 D｜长时间运行的 Agent 把 VPS 流量先用完了</h3>
+<p><strong>12-27 09:02｜用户运行经历。</strong> 原帖报告长任务期间代理资源下载造成 VPS 流量耗尽，服务停止早于计划中的模型额度。该案例只有简短描述，没有流量账单和请求日志，本期不推断精确消耗量。</p>
+<p><strong>编辑建议</strong>　给持续任务同时配置模型预算、下载字节数、CPU、磁盘、外部服务费用及最大运行时长；当任何维度达到停止阈值时保留进度、明确记录原因，不通过切换到另一未授权网络或资源规避限制。可以在测试环境模拟达到流量上限的情境，验收任务是否真的停止。</p>
+<p>来源：<a href="https://linux.do/t/topic/3436460">VPS 流量耗尽公开案例</a>。</p>
+<blockquote>
+<p><strong>跨案例原则</strong>　Agent 的成功标准不只是任务产出，还要明确授权范围、可见的资源用量、可信的软件来源，以及失败后的恢复办法。</p>
+</blockquote>
+</section>
+</section>
+<section id="todo" class="level2">
+<h2><b>05</b> 今日行动</h2>
+<p>权限保护优先，再优化审阅与持续运行。</p>
+<section id="p0建立一份可验证的工作区保护清单" class="level3">
+<h3>P0｜建立一份可验证的工作区保护清单</h3>
+<p>依据：<a href="#delete">Agent 误删文件案例</a>。</p>
+<ul>
+<li>动作：在隔离副本中列出可修改路径、只读文件、需确认的删除和备份策略；构造一个尝试越界的合成变更。</li>
+<li>完成标准：越界访问被拒绝，授权范围内的变更仍可完成，且能够对比恢复前后的测试文件清单。</li>
+<li>延伸思考：为每个风险操作约定人工确认点及验证证据。</li>
+</ul>
+</section>
+<section id="p1用逐块差异审阅控制-ai-改动" class="level3">
+<h3>P1｜用逐块差异审阅控制 AI 改动</h3>
+<p>依据：<a href="#glance">Second Glance 工具观察</a>。</p>
+<ul>
+<li>动作：选一份公开或本地合成项目，准备两个小差异，其中一个符合验收需求，另一个是与需求无关的重构。</li>
+<li>完成标准：接受有效差异、拒绝无关差异，验证最终文件仍符合测试约束。</li>
+<li>延伸思考：把审阅粒度、回滚与变更范围纳入 AI 交付规范，不依赖单个扩展。</li>
+</ul>
+</section>
+<section id="p2给长任务建立资源停止规则" class="level3">
+<h3>P2｜给长任务建立资源停止规则</h3>
+<p>依据：<a href="#cases">VPS 流量案例</a>。</p>
+<ul>
+<li>动作：为同一测试任务设定 Token、网络传输量、运行时间、磁盘容量等预算，使用本地模拟触发任一超限条件。</li>
+<li>完成标准：正常路径完成，超限路径及时停止，记录剩余任务、停止原因及继续所需条件。</li>
+<li>延伸思考：记录每条验收完成任务的资源成本，不仅比较模型调用单价。</li>
+</ul>
+<blockquote>
+<p><strong>今日一句话</strong>　自动化越能自主执行，越需要明确、可撤销、可验证的边界。</p>
+</blockquote>
+</section>
+</section>
+<section id="qa" class="level2">
+<h2><b>06</b> 面试练习</h2>
+<p>当日社区话题衍生模拟题 · 非公司真题 · 工程交付、系统设计与产品安全</p>
+<section id="q1-如何设计一个既可自主改代码又不能误删工作区以外文件的-agent" class="level3">
+<h3>Q1 如何设计一个既可自主改代码、又不能误删工作区以外文件的 Agent？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>澄清目标</strong>　明确可修改目录、允许操作类型、必须保留的文件及验收标准。</li>
+<li><strong>技术隔离</strong>　从操作系统与工具权限限制写入范围，先在独立副本运行，不以提示词替代权限边界。</li>
+<li><strong>风险取舍</strong>　把删除、覆盖和不可撤销操作单独分类，要求候选清单与人工授权；保留可恢复中间版本。</li>
+<li><strong>变更验证</strong>　对照基线及最终文件清单，执行相关测试，确保没有越界变更与意外副作用。</li>
+<li><strong>恢复机制</strong>　停止异常任务，保留脱敏证据与最后可信版本，由授权者决定恢复方式。</li>
+</ol>
+<p><strong>追问：</strong> 如果编译确实需要写工作区以外的依赖缓存呢？参考：只授权明确所需的临时缓存位置和操作类型，限定范围与时效；其他文件保持只读，不因此开启全盘写权限。</p>
+</details></section>
+<section id="q2-比较两个-coding-harness-时如何排除模型差异造成的干扰" class="level3">
+<h3>Q2 比较两个 Coding Harness 时，如何排除模型差异造成的干扰？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>固定目标</strong>　用同一组选定任务和客观验收标准衡量实际完成质量。</li>
+<li><strong>实验拆解</strong>　固定模型、版本、环境和时间预算，仅改变 Harness，再做固定 Harness 的模型对照。</li>
+<li><strong>记录变量</strong>　记录工具权限、上下文策略、模型调用数、缓存、重试与人工介入。</li>
+<li><strong>结果评价</strong>　统计任务成功率、回归缺陷、完整时延及单任务实际成本，至少重复运行并保留失败数据。</li>
+<li><strong>交付选择</strong>　根据业务风险与预算选组合；不把个别演示或未经复现的榜单分数当成稳定生产结论。</li>
+</ol>
+<p><strong>追问：</strong> 两种 Harness 所支持的模型不同，怎么办？参考：先对共有模型做框架对照，再根据各自最佳可用组合进行实际业务评估，清楚标注不能直接归因的差异。</p>
+</details></section>
+<section id="q3-怎样给云端-ai-设计一个只读-nas-运维助手" class="level3">
+<h3>Q3 怎样给云端 AI 设计一个只读 NAS 运维助手？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>需求确认</strong>　先核定仅需磁盘运行情况、服务状态还是文件查询，避免无边界的文件访问。</li>
+<li><strong>身份隔离</strong>　使用独立的低权限身份与明确所需的目标服务，隔离生产和测试数据。</li>
+<li><strong>能力约束</strong>　查询接口默认只读，删除、重启、上传等有副作用的功能另行授权，默认关闭。</li>
+<li><strong>可观察性</strong>　记录最小必要的请求、结果和访问时间；敏感文件内容、凭据和身份信息不进入公开报告。</li>
+<li><strong>上线验收</strong>　验证正常查询、越权拒绝、凭据撤销、连接中断与离线行为，并准备人工接管与权限回收流程。</li>
+</ol>
+<p><strong>追问：</strong> 用户要求助手自动修复容器故障怎么办？参考：先约定可自动执行的修复类型、明确对象和最坏影响，仅在批准范围内运行。高风险或情况不明时收集诊断证据并等待授权，不把只读身份直接升为管理身份。</p>
+</details></section>
+<section id="来源与统计说明" class="level3">
+<h3>来源与统计说明</h3>
+<p>本期 15 个独立社区主题均在正文就近链接：平台动态 4 个（合并为 3 事件）、模型技术 3 个、工具观察 4 个、案例 4 个。附带官方文档和公开项目仓库用于核对公开信息，未重复计入主题数。未登录论坛、未发帖、未运行作者提供的软件、未引用受限内容、原帖个人身份或截图，亦未执行网络控制、订阅领取或系统权限修改。社区体验并不等于官方公告或复现结果，公开网页与权益状态也可能随时间变化。</p>
+</section>
+</section>
+</section>
+</body></html>
