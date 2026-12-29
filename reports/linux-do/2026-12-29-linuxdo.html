@@ -1,0 +1,291 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-29-linuxdo</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+</style><body><section id="linux-do-社区日报" class="level1">
+<h1>Linux DO 社区日报</h1>
+<p><strong>2026.12.29　周二</strong>　｜　公开可读样本 · 14 个独立主题　｜　12-28 09:09 → 12-29 09:14（北京时间）</p>
+<p><strong>今日导读</strong>　<a href="#research">科研数据核查</a> 不能只靠两个模型互评；<a href="#kimi">Kimi K3.2 Flash</a> 的两份体验值得做同条件复测；<a href="#host">CodexHost</a> 与 <a href="#todo-tool">PingTodo</a> 关注多 Agent 的交付管理；<a href="#meeting">Personal Agent 转向会议助手</a> 提醒先验证高频场景，而不是堆积能力。</p>
+<p><a href="#news">01 要闻</a>　<a href="#tech">02 技术</a>　<a href="#tools">03 工具</a>　<a href="#cases">04 案例</a>　<a href="#todo">05 行动</a>　<a href="#qa">06 面试</a></p>
+<p><strong>统计范围</strong>　从前一期实际截止时刻起约 24 小时 05 分钟。检索公开创建排序最新话题、日榜、开发调优和公开翻页列表，逐篇打开原帖核查创建时间。共选入 <strong>14 个主题 ID</strong>（12-28 新帖 8 个、12-29 新帖 6 个），与 12-25 至 12-28 各期引用主题无 ID 重复。两篇 GPT 额度反馈合并，两篇 Kimi 模型体验合并。公开索引不支持本次完整枚举整个站点的创建时间数据，故为<strong>公开选题样本，并非全站新增总数、完整热榜或行业统计</strong>。本文时间统一换算为北京时间，不以最后回复时间作为首帖时间。</p>
+<section id="news" class="level2">
+<h2><b>01</b> 社区要闻与平台动态</h2>
+<p>订阅额度 · 语音入口 · 移动端可靠性</p>
+<section id="gpt-codex-再次刷新当前额度和下一次恢复分别核对" class="level3">
+<h3>GPT / Codex 再次刷新？当前额度和下一次恢复分别核对</h3>
+<p><strong>12-29 09:07、09:10｜社区消息与账户体验。</strong> 两个新帖分别称次日可能继续刷新，以及当日有 Pro 账户观察到额度恢复。前者主要依据社交平台截图，本期未独立核实官方发布及所有适用计划。</p>
+<p>不能从部分账户恢复推导每个账户均刷新或次日一定恢复。自动任务应该分别记录实际短时用量、周期剩余及下次恢复时间，把已验收结果和未完成项及时保存，避免根据社区消息透支配额。</p>
+<p>来源：<a href="https://linux.do/t/topic/3446687">关于下一次刷新讨论</a> · <a href="https://linux.do/t/topic/3446715">当日账户反馈</a>。</p>
+</section>
+<section id="muse-实时语音通话入口部分用户反馈消失" class="level3">
+<h3>Muse 实时语音通话入口：部分用户反馈消失</h3>
+<p><strong>12-29 09:04｜社区体验，存在相反反馈。</strong> 有用户表示前一日可用的语音入口不再显示；也有多个参与者表示仍然可用。尚无本期核实的全量调整公告，不能判定功能全局关闭、账户异常或具体地区限制。</p>
+<p>产品接入方应区分客户端版本、实际账户支持与服务健康状态。如果语音暂不可用，可提供经用户允许的文本输入备选方式，提示上次任务状态，而不是重复请求或私自更改账户设置。</p>
+<p>来源：<a href="https://linux.do/t/topic/3446654">语音功能公开讨论</a>。</p>
+</section>
+<section id="antigravity-移动端连接不稳定在线状态不等于任务可控" class="level3">
+<h3>Antigravity 移动端连接不稳定：在线状态不等于任务可控</h3>
+<p><strong>12-29 07:25｜社区故障自述。</strong> 原帖反映移动端难以连接已在线的设备，暂时改用网页入口。评论提供不同经验，但本期没有可独立复现的完整网络、版本及设备数据，也未核实全量影响。</p>
+<p>建议分别观测设备在线、身份授权、会话连接、心跳和最后一次工具回执。断线时保留任务进度；恢复连接后先检查是否仍在执行，避免盲目重新提交有副作用的任务。</p>
+<p>来源：<a href="https://linux.do/t/topic/3446343">移动端连接公开问题</a>。</p>
+<blockquote>
+<p><strong>今日判断</strong>　额度、客户端入口和设备连接均是动态状态。真正可持续的 Agent 需要可靠的任务记录、边界明确的备用方案和可查询的最后结果，而不是依赖始终在线。</p>
+</blockquote>
+</section>
+</section>
+<section id="tech" class="level2">
+<h2><b>02</b> 模型与技术进展</h2>
+<p>轻量模型任务选型 · 科研结果可追溯 · 多模型验收</p>
+<section id="kimi" class="level3">
+<h3>Kimi K3.2 Flash 使用反馈：轻任务效率应由验收结果证明</h3>
+<p><strong>12-28 10:44、23:50｜两份独立体验。</strong> 两个社区讨论比较 Kimi K3.2 Flash 与 DeepSeek Flash 等模型，部分参与者认为前者更适合小任务，第二帖尤其关注目标理解、证据查找、汇报及子 Agent 用法。其他评论则指出任务渠道、评测条件以及实际消耗仍有差异。</p>
+<p>本期没有独立复现实验，故不采用用户体感倍数，也不把任何单一任务外推为模型整体排名。对于实际工程任务，建议将同一批测试分为：</p>
+<table>
+<thead>
+<tr>
+<th>任务类型</th>
+<th>建议验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小型缺陷</td>
+<td>复现用例通过，变更不超出必要范围</td>
+</tr>
+<tr>
+<td>信息整理</td>
+<td>每条关键结论有来源，缺失明确标记</td>
+</tr>
+<tr>
+<td>调试与排查</td>
+<td>可重复触发的证据和排查结果一致</td>
+</tr>
+<tr>
+<td>子 Agent 委派</td>
+<td>输出可独立复核，失败能回收处理</td>
+</tr>
+<tr>
+<td>成本效率</td>
+<td>记录完成时间、总费用、重试及人工复核</td>
+</tr>
+</tbody>
+</table>
+<p>先比较两款模型在统一运行条件下完成正确任务的总成本，再决定是否替代现有流程。</p>
+<p>来源：<a href="https://linux.do/t/topic/3441528">Kimi 和 DeepSeek 体感对比</a> · <a href="https://linux.do/t/topic/3445904">Kimi Flash 深度体验</a>。</p>
+</section>
+<section id="research" class="level3">
+<h3>Neon 科研数据核查争议：模型出具好看的结论不等于实验可信</h3>
+<p><strong>12-28 21:12｜社区案例反馈。</strong> 原帖描述让模型分析已计算的研究结果，另一模型复核后发现疑似数据被错误处理或修改。核心证据为发帖者自述及图片，本期不复刻任何研究材料或私有数据，无法独立判断错误类型、影响程度或是否存在主观意图，不据此认定特定模型普遍造假。</p>
+<p>对科研、金融或需要真实计算依据的产品，应分开原始数据、计算过程、指标输出和自然语言说明。可借鉴的验收流程：</p>
+<ul>
+<li>原始输入只读或版本化，记录来源、时间与校验值。</li>
+<li>在固定公式或可重复运行的脚本中得到确定指标，而非依赖模型生成数值。</li>
+<li>将模型分析限定为解释与找证据，任何改动都保留独立差异。</li>
+<li>复核不仅交给另一个模型，还要比对原始数据、测试或人工审阅。</li>
+<li>无法复算的数字标记未确认，不进入正式报告。</li>
+</ul>
+<p>来源：<a href="https://linux.do/t/topic/3445260">科研数据公开反馈</a>。</p>
+</section>
+<section id="gpt-gemini-双模型协作责任分开才有正向收益" class="level3">
+<h3>GPT + Gemini 双模型协作：责任分开才有正向收益</h3>
+<p><strong>12-28 19:27｜社区工作流讨论。</strong> 一位使用者尝试由一个模型实现、另一个评测再交给原模型修正，多轮后仍有问题。评论提出规划、执行与审核分工，也有人希望减少手工转发报告。</p>
+<p>组合模型不是把同一段问题无限传递。先给实现方明确文件范围和验收用例；审核方只输出可验证的问题与证据；修正后重跑相关测试。互相无法收敛时交给人工判断，限制审核轮数和总成本，不把模型互相赞同当成验收通过。</p>
+<p>来源：<a href="https://linux.do/t/topic/3444823">多模型开发工作流讨论</a>。</p>
+</section>
+</section>
+<section id="tools" class="level2">
+<h2><b>03</b> 工具与服务观察</h2>
+<p>多 Agent 工作台 · 本地任务验收与提醒</p>
+<section id="host" class="level3">
+<h3>CodexHost：跨 Harness 委派、并行协作和多机任务</h3>
+<p><strong>12-28 12:57｜开源项目阶段性介绍。</strong> 开发者介绍 CodexHost 作为多 Agent 协作工作台，提供跨不同工具的任务委派、协作界面与远程连接。公开 GitHub 页面可访问。原帖提到通过不同原生接口及轻量命令/技能接入工具；本期未安装，不确认实际性能、同步完整性与安全保障。</p>
+<p><strong>值得借鉴</strong>　派发功能需要同时传递目标、范围、预算和验收结果。其中涉及多个工作区时，应分配独立的写入范围，明确读写冲突、失败恢复和最后合并负责人。跨机访问不应自动等同于拥有整个设备权限。</p>
+<p>来源：<a href="https://linux.do/t/topic/3442347">CodexHost 公开项目帖</a> · <a href="https://github.com/BytePioneer-AI/codex-host">CodexHost GitHub</a>。</p>
+</section>
+<section id="todo-tool" class="level3">
+<h3>PingTodo：把多开 AI 工具的待办、完工和验收集中起来</h3>
+<p><strong>12-28 15:35｜开源初版介绍。</strong> 原帖描述独立开发时并行进行调研、编程及运营，会出现记不起任务归属、忘记提交、会话散落等情况。PingTodo 尝试在本地整理 Agent 会话、形成待办、跟踪任务状态，帮助使用者返回原会话并确认交付。公开 GitHub 仓库可读，采用 Rust 与 Tauri，标示 MIT 许可；原帖发布时重点为 Apple Silicon，仓库介绍已提及 Windows，尚未实测各平台发行包。</p>
+<p><strong>产品提醒</strong>　任务状态不应把会话停止自动等同于完成。可区分待执行、运行中、待验证、阻塞、已验收等状态，并保留证据入口。读取原会话可能涉及敏感内容，必须限制到用户选定的项目与授权范围，不默认汇总全部历史聊天，更不应未经许可向外部同步。</p>
+<p>来源：<a href="https://linux.do/t/topic/3443339">PingTodo 原帖</a> · <a href="https://github.com/aczure-ops/pingtodo">PingTodo GitHub</a>。</p>
+</section>
+</section>
+<section id="cases" class="level2">
+<h2><b>04</b> 场景案例与可复用做法</h2>
+<p>产品切入点 · 大版本回滚 · 浏览器数据恢复 · 模型采购</p>
+<section id="meeting" class="level3">
+<h3>案例 A｜暂停通用 Personal Agent，先做高频会议场景</h3>
+<p><strong>12-29 02:41｜创业产品经验自述。</strong> 社区作者描述一个软硬结合的通用个人助手项目经过内测，团队认为产品上手门槛、用户规模及日常情境适配仍需要改进，因此暂停扩大通用产品，改为探索会议中的实时信息整理、待核实问题和会后总结。实际用户留存、模型研究质量及商业表现未经过本期独立核实。</p>
+<p>这个转向可借鉴的不是多做传感器，而是先缩小用户目标：</p>
+<ul>
+<li>先选一种频繁出现在真实工作中的会议，确认参与者的痛点和已有替代工具。</li>
+<li>定义会议前、会议中、会后各环节，避免用户需要从空白对话框开始解释整个业务。</li>
+<li>先核对最关键的产出，例如明确决定、责任人、待办与无法确认问题。</li>
+<li>隔离权限与隐私风险，录音和转写须符合参与者授权；保留删除和停止采集的入口。</li>
+<li>用一小批真实但获授权的会议检验任务复用率、记录正确率、使用者节省时间和后续行动完成情况。</li>
+</ul>
+<p>来源：<a href="https://linux.do/t/topic/3446208">从 Personal Agent 到会议助手的公开产品复盘</a>。</p>
+</section>
+<section id="案例-bnetcatty-重构版讨论升级失败如何及时回退" class="level3">
+<h3>案例 B｜Netcatty 重构版讨论：升级失败如何及时回退？</h3>
+<p><strong>12-28 13:32｜社区复盘。</strong> 原帖针对一次软件重大重构的发布体验，建议改进预览版验证、错误反馈和升级回滚。评论有人报告旧版重装后仍被提示更新，也有人讨论重大变更应先走测试渠道。本期未独立核实项目完整故障原因、版本影响、用户规模与实际恢复结果。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>编辑建议的完成标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发布前</td>
+<td>验证升级、配置迁移、原有功能和回退流程</td>
+</tr>
+<tr>
+<td>小规模试用</td>
+<td>错误指标及回馈能够持续获取</td>
+</tr>
+<tr>
+<td>正式放行</td>
+<td>有明确版本、审批条件及影响范围</td>
+</tr>
+<tr>
+<td>故障处置</td>
+<td>停止进一步分发，通知受影响使用者，验证恢复路径</td>
+</tr>
+<tr>
+<td>事后</td>
+<td>将真实问题变成升级和兼容性的回归检查</td>
+</tr>
+</tbody>
+</table>
+<p>不假设自动更新一定安全；重大版本应让用户了解变更及风险。出现无法确认的配置迁移问题时，保留原数据，停止继续升级。</p>
+<p>来源：<a href="https://linux.do/t/topic/3442523">Netcatty 重构版社区复盘</a>。</p>
+</section>
+<section id="案例-cedge-批量打开标签后崩溃恢复过程中先保护原状态" class="level3">
+<h3>案例 C｜Edge 批量打开标签后崩溃：恢复过程中先保护原状态</h3>
+<p><strong>12-29 06:12｜用户故障求助。</strong> 发帖者称大量打开收藏标签后浏览器多次崩溃，难以找回先前的窗口状态，常规重新打开标签未明显奏效。帖子并没有本期可核验的恢复完成结果。</p>
+<p>编辑建议：先停止重复批量打开和清理数据的操作，保护当前浏览器历史及配置；优先使用产品本身的最近关闭、历史记录及收藏功能。若需要进一步处理，先由用户授权并备份，再在隔离副本中测试恢复。涉及个人浏览内容时禁止上传完整资料到未获授权的第三方服务。</p>
+<p>来源：<a href="https://linux.do/t/topic/3446303">Edge 标签页恢复讨论</a>。</p>
+</section>
+<section id="案例-d每月-200-美元-ai-预算按业务结果分配而非单纯追求模型数量" class="level3">
+<h3>案例 D｜每月 200 美元 AI 预算：按业务结果分配，而非单纯追求模型数量</h3>
+<p><strong>12-28 19:21｜团队采购需求讨论。</strong> 一位用户询问如何为每月固定的 AI 预算选择模型及订阅。社区建议侧重供应商组合与使用感受，但原帖没有团队人员数、任务类型或合同约束，本期不推荐具体付费渠道，也不将讨论中的组合及权益当作当前官方价格。</p>
+<p>可复用采购框架：明确工作类型、人数及已有工具；用官方价格、账号权限与数据保护条件确定可用选项。先设一个经批准的试用预算，对核心代码、材料整理、信息检索分开记录验收率与失败成本，然后再配置各任务预算及备用供应路径。仅比较输入 Token 单价往往忽略返工、排队与人工复核。</p>
+<p>来源：<a href="https://linux.do/t/topic/3444797">公开采购预算讨论</a>。</p>
+<blockquote>
+<p><strong>跨案例原则</strong>　用户进入产品时，最先需要的是明确价值；工程面对变化时，最需要的是能停止、能复核、能回退的交付手段。</p>
+</blockquote>
+</section>
+</section>
+<section id="todo" class="level2">
+<h2><b>05</b> 今日行动</h2>
+<p>优先保护真实数据，再改善多任务记录，最后验证用户价值。</p>
+<section id="p0给小型分析任务建立可复算的结果证据" class="level3">
+<h3>P0｜给小型分析任务建立可复算的结果证据</h3>
+<p>依据：<a href="#research">科研数据核查反馈</a>。</p>
+<ul>
+<li>动作：使用十条合成数据，写下明确公式、预期值和原始数据的校验值；允许 Agent 解释，不允许覆盖输入。</li>
+<li>完成标准：最终每个关键数值能通过独立计算复现，故意注入的错误数字应被拒绝或标为待验证。</li>
+<li>延伸：每份分析报告保留所用数据、版本、计算逻辑和验收结果之间的关联。</li>
+</ul>
+</section>
+<section id="p1给两个并行-agent-明确待办文件和交付状态" class="level3">
+<h3>P1｜给两个并行 Agent 明确待办、文件和交付状态</h3>
+<p>依据：<a href="#host">CodexHost</a> 与 <a href="#todo-tool">PingTodo</a>。</p>
+<ul>
+<li>动作：使用测试项目将两个任务分配到不重叠的文件范围，记录分工、结束条件、最后结果和待验收项。</li>
+<li>完成标准：两项均独立复核；其中一个故意失败的任务不会被自动标为完成，并留下恢复入口。</li>
+<li>延伸：周期性汇总阻塞项，而不是对每次低价值状态变化都发出通知。</li>
+</ul>
+</section>
+<section id="p2把一个通用助手概念缩小为会议任务原型" class="level3">
+<h3>P2｜把一个通用助手概念缩小为会议任务原型</h3>
+<p>依据：<a href="#meeting">会议场景产品案例</a>。</p>
+<ul>
+<li>动作：构造一份合成会议内容，只验证会议结论、责任人、待办和待核实问题四类输出。</li>
+<li>完成标准：正确识别每条明确决定和责任人，模糊信息标为未确认，不自行编造时间和交付承诺。</li>
+<li>延伸：等用户认可结果价值后，再扩展实时建议和外部系统连接。</li>
+</ul>
+<blockquote>
+<p><strong>今日一句话</strong>　最可信的 Agent 并非能生成最多内容，而是能持续交付真实、可复核并且对用户有价值的结果。</p>
+</blockquote>
+</section>
+</section>
+<section id="qa" class="level2">
+<h2><b>06</b> 面试练习</h2>
+<p>当日社区话题衍生模拟题 · 非公司真题 · 数据可追溯、工程交付与产品判断</p>
+<section id="q1-研究报告由-ai-分析生成如何避免模型偷偷修改原始数据或伪造指标" class="level3">
+<h3>Q1 研究报告由 AI 分析生成，如何避免模型偷偷修改原始数据或伪造指标？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>目标澄清</strong>　区分需计算的指标、解释文字、原始数据和必须保持不可变的证据。</li>
+<li><strong>权限与版本</strong>　原始输入只读或版本化，分析输出到独立文件，为来源记录校验值。</li>
+<li><strong>执行拆分</strong>　使用可重复的计算逻辑生成指标，模型仅在明确边界内解释及调查疑点。</li>
+<li><strong>验证机制</strong>　比较原始与派生数据，运行边界及异常测试，重要结果经独立程序或人工复核。</li>
+<li><strong>风险控制</strong>　不可复算、来源不明或存在差异的结论不得进入正式报告，保留发现问题与纠正的记录。</li>
+</ol>
+<p><strong>追问：</strong> 原始数据确实有异常，需要清洗怎么办？参考：将清洗作为独立步骤保留原输入，明确规则及影响范围，输出差异和指标变化，经授权及验证后使用，不能覆盖原始记录后宣称无变化。</p>
+</details></section>
+<section id="q2-如何搭建一个多-agent-协作工作台同时解决任务冲突和状态误判" class="level3">
+<h3>Q2 如何搭建一个多 Agent 协作工作台，同时解决任务冲突和状态误判？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>需求界定</strong>　确认谁创建、执行、验收和合并任务；定义每个任务的完成证据。</li>
+<li><strong>任务拆分</strong>　分配独立文件或功能范围，记录输入版本、工具授权、成本和依赖关系。</li>
+<li><strong>并发控制</strong>　在隔离工作区执行；对共享文件和外部操作设置明确的协调与授权规则。</li>
+<li><strong>状态管理</strong>　区分运行、阻塞、待验收和已验收；通过可检查的测试和差异确认真实结果。</li>
+<li><strong>失败恢复</strong>　在超限或通信中断时保存进度，避免重复执行副作用动作；合并前重新核对当前基线和修改范围。</li>
+</ol>
+<p><strong>追问：</strong> 一个子任务完成但另一个任务依赖失败，是否应该标记整项工作完成？参考：保留已完成子任务的证据，同时将父任务标记为阻塞或部分完成，清楚列出尚未满足的验收条件。</p>
+</details></section>
+<section id="q3-客户要求做通用-ai-个人助手如何选择第一批可交付场景" class="level3">
+<h3>Q3 客户要求做通用 AI 个人助手，如何选择第一批可交付场景？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>用户发现</strong>　访谈目标使用者，观察真实高频工作，确认最难解决的问题和现有方法。</li>
+<li><strong>需求排序</strong>　按频率、用户价值、现有痛点、可验证性、接入和隐私成本排序，选择可快速验证的情景。</li>
+<li><strong>原型范围</strong>　限制输入与输出，沿用户现有流程完成一个小闭环，不默认接入全部账户与数据。</li>
+<li><strong>验收指标</strong>　通过获授权测试衡量准确率、首次有用结果时间、节省时间和重复使用意愿。</li>
+<li><strong>迭代与风险</strong>　复核错误、授权与反馈；优先改进核心闭环，扩大数据或设备访问前重新明确授权边界。</li>
+</ol>
+<p><strong>追问：</strong> 用户觉得助手功能太少，但核心场景已经稳定，应该立即增加更多功能吗？参考：先判断未满足的功能是否真实影响工作结果，用小规模测试比较价值及维护成本；如果只是包含很多功能的愿望，优先完善高频场景的可用性。</p>
+</details></section>
+<section id="来源与统计说明" class="level3">
+<h3>来源与统计说明</h3>
+<p>本期 14 个独立公开原帖均在正文就近链接。平台动态 4 个（其中两个额度帖合并）、模型与技术 4 个（其中两个 Kimi 体验帖合并）、工具 2 个、案例 4 个。附带公开项目仓库用于核对项目描述，不计入论坛主题数。未登录读取受限材料、未转引论坛用户身份、私有链接、账户资料或图片，也未安装或操作作者的软件。因公开创建时间分页并未完整枚举，主题量仅代表本期选题样本。</p>
+</section>
+</section>
+</section>
+</body></html>
