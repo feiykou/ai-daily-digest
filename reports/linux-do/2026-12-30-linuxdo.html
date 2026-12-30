@@ -1,0 +1,261 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-30-linuxdo</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+</style><body><section id="linux-do-社区日报" class="level1">
+<h1>Linux DO 社区日报</h1>
+<p><strong>2026.12.30　周三</strong>　｜　公开可读样本 · 14 个独立主题　｜　12-29 09:14 → 12-30 09:08（北京时间）</p>
+<p><strong>今日导读</strong>　<a href="#policy">企业暂停使用某 AI 工具</a> 反映安全选型需求；<a href="#asr">TinyASR</a> 指向本地语音识别；<a href="#antumi">Antumi</a> 关注多 Agent 协作；<a href="#delivery">AI 编程与客户环境验收</a> 的争议提醒以实际交付证据为准；<a href="#approval">自动审批</a> 的体验说明高风险操作仍需清楚授权。</p>
+<p><a href="#news">01 要闻</a>　<a href="#tech">02 技术</a>　<a href="#tools">03 工具</a>　<a href="#cases">04 案例</a>　<a href="#todo">05 行动</a>　<a href="#qa">06 面试</a></p>
+<p><strong>统计范围</strong>　从上一期截止时刻起约 23 小时 54 分钟。通过公开创建排序的最新话题、日榜、开发调优和公开翻页索引筛选候选，逐篇核对首帖创建时间。选入 <strong>14 个独立主题 ID</strong>（12-29 新帖 5 个、12-30 新帖 9 个），与 12-26 至 12-29 各期引用主题均无 ID 重复。公开索引不支持本次完整枚举全站创建时间数据，故仅为<strong>公开选题样本，不代表全站新增总量或完整热榜</strong>。本文时间统一换算为北京时间，不用最后回复时间替代创建时间。</p>
+<section id="news" class="level2">
+<h2><b>01</b> 社区要闻与平台动态</h2>
+<p>企业工具治理 · 客户端更新 · 云算力 · 额度状态</p>
+<section id="policy" class="level3">
+<h3>公司暂停使用 Claude？企业 AI 选型中，安全治理比单个工具更重要</h3>
+<p><strong>12-29 09:44｜社区公司政策自述。</strong> 发帖者称所在单位停止使用某款 AI 编程工具并要求调整工作流程。该情况只是单一企业的用户反馈，无法独立核对该企业正式政策、停用范围或背后的供应商技术原因；不能据此认定某厂商所有产品存在相同问题。</p>
+<p>对有真实业务数据的团队，应该由授权负责人列出批准的工具和账户，审查访问范围、数据保留和处理规则、审计与退出策略。工具暂停时，先保存已完成交付证据，再评估经批准的备用工具及必要迁移工作。</p>
+<p>来源：<a href="https://linux.do/t/topic/3447087">社区企业工具调整讨论</a>。</p>
+</section>
+<section id="lindo-紧急更新提示版本撤回与规则合规应同时跟进" class="level3">
+<h3>Lindo 紧急更新提示：版本撤回与规则合规应同时跟进</h3>
+<p><strong>12-30 01:21｜社区开发者通知。</strong> 原帖提醒 1.2.0 至 1.2.3 旧版本存在与社区访问规则可能不符的情况，开发者称已撤回相关发行并移除对应功能；不同平台的新版本可用性仍在更新。本期未独立复核全部代码差异和分发审核状态。</p>
+<p>用户如使用该客户端，应核对官方认可的渠道及当前可用版本，不继续运行被撤回的版本；对维护者而言，规则变化应有明确的受影响版本、更新时间、升级提示和可追溯的发行记录。本文不转述非合规实现或绕过服务限制的方法。</p>
+<p>来源：<a href="https://linux.do/t/topic/3452157">公开紧急更新通知</a>。</p>
+</section>
+<section id="colab-gpu-连接异常先区分服务问题与资源可用状态" class="level3">
+<h3>Colab GPU 连接异常：先区分服务问题与资源可用状态</h3>
+<p><strong>12-30 08:48｜单个用户故障反馈。</strong> 原帖报告部分 GPU 后端不可连接，但其他实例类型仍可使用；本期未取得能证明平台全局中断或特定账户异常的独立证据。</p>
+<p>工程上应保存错误文本和发生时间，区分资源容量、任务配额、会话中断与程序错误。将中间成果和输入版本定期保存，评估合规的低资源或离线验证路径，不借助未经批准的账户或资源规避限制。</p>
+<p>来源：<a href="https://linux.do/t/topic/3452560">Colab 公开故障讨论</a>。</p>
+</section>
+<section id="codex-额度等待刷新预期恢复不是已经恢复" class="level3">
+<h3>Codex 额度等待刷新：预期恢复不是已经恢复</h3>
+<p><strong>12-30 08:25｜社区问答。</strong> 截至该首帖创建时间，部分使用者仍在等待额度恢复。本期没有核实适用于所有账户的即时恢复公告，不保证具体时间点与实际恢复范围。</p>
+<p>对于持续任务，采用账户页面实际剩余额度和恢复时间；低于预设停止阈值就保存结果和未完成项，恢复后先核对任务是否仍有必要再继续。</p>
+<p>来源：<a href="https://linux.do/t/topic/3452483">额度等待讨论</a>。</p>
+<blockquote>
+<p><strong>今日判断</strong>　平台权益、客户端版本与企业工具许可均属于动态条件；当条件发生变化，先确定真实边界和可恢复状态，再调整交付流程。</p>
+</blockquote>
+</section>
+</section>
+<section id="tech" class="level2">
+<h2><b>02</b> 模型与技术进展</h2>
+<p>本地语音识别 · 子 Agent 任务边界 · Harness 评测</p>
+<section id="asr" class="level3">
+<h3>Telegram TinyASR：小型端侧多语种语音识别</h3>
+<p><strong>12-30 00:47｜社区新讯，模型卡交叉核实。</strong> 社区分享 Telegram 的 TinyASR。其 <a href="https://huggingface.co/TelegramMessenger/TinyASR">Hugging Face 公共模型卡</a> 标示 Apache-2.0 许可，并介绍量化语音识别模型、流式识别及本地运行；正文描述覆盖 <strong>75 种语言和文字变体</strong>，平台语言标签显示 74 种，两者口径存在差异，应以模型卡及实际需要的语言包为准。</p>
+<p>发行方描述单个模型下载约 30 至 38 MiB；本期未运行模型、下载推理结果或复现厂商速度、准确率测试。</p>
+<table>
+<thead>
+<tr>
+<th>验收维度</th>
+<th>端侧语音助手实践</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>准确率</td>
+<td>用同一批获授权音频及标注核对漏字、错字</td>
+</tr>
+<tr>
+<td>响应</td>
+<td>记录首次可用转写、最终转写耗时</td>
+</tr>
+<tr>
+<td>资源</td>
+<td>测内存、耗电及目标设备上的连续运行</td>
+</tr>
+<tr>
+<td>数据边界</td>
+<td>明确是否上传音频、保存周期、删除入口</td>
+</tr>
+</tbody>
+</table>
+<p>本地运行可减少部分云端传输需求，但仍需验证应用和外部连接器的数据流，不等于天然满足隐私要求。</p>
+<p>来源：<a href="https://linux.do/t/topic/3452094">社区分享</a> · <a href="https://huggingface.co/TelegramMessenger/TinyASR">TinyASR 公开模型卡</a>。</p>
+</section>
+<section id="deepseek-flash-4.1-1214-体验更强的思考并非所有任务都需要" class="level3">
+<h3>DeepSeek Flash 4.1 1214 体验：更强的思考并非所有任务都需要</h3>
+<p><strong>12-30 01:39｜约半个月的个人体验。</strong> 社区作者认为新版本适合范围明确、能通过测试验收的子任务，并提到过高推理强度可能导致简单任务工作量扩大、跨任务边界或长会话中忽略新指令。体验涉及多种渠道和运行框架，模型能力、延迟、思考强度及用量映射未独立核实，本期不把用户观察当作官方参数或通用结论。</p>
+<p>建议将不同复杂度的任务分开：重复性任务以最小验收范围进行，复杂排查再按实际证据逐步增加预算。子任务收到新的约束时应确认变更并保存阶段进度，避免继续执行过时任务。</p>
+<p>来源：<a href="https://linux.do/t/topic/3452183">DeepSeek Flash 体验原帖</a>。</p>
+</section>
+<section id="哪家-agent-开发能力更强模型和执行框架需要分别评价" class="level3">
+<h3>哪家 Agent 开发能力更强？模型和执行框架需要分别评价</h3>
+<p><strong>12-30 05:32｜社区选型讨论。</strong> 发帖者询问同一模型是否应使用其原生执行框架，以及不同 Agent 工程工具的实际开发效果。评论存在不同工具偏好及基准解释，本期未复现实验，不能给出统一排名。</p>
+<p>对照测试应固定代码基线、任务描述、授权范围、模型版本和时间上限，并记录模型、执行框架、上下文与工具策略，分别测量任务验收率、错误类别和全部成本。若使用不同模型，则需单独注明无法归因到框架本身的差异。</p>
+<p>来源：<a href="https://linux.do/t/topic/3452342">Agent 开发能力讨论</a>。</p>
+</section>
+</section>
+<section id="tools" class="level2">
+<h2><b>03</b> 工具与服务观察</h2>
+<p>多 Agent 工作台 · macOS 窗口切换 · 年度工具整理</p>
+<section id="antumi" class="level3">
+<h3>Antumi：跨工具的多 Agent 并行与任务接力</h3>
+<p><strong>12-29 11:28｜开源作者阶段性分享。</strong> Antumi 公开项目介绍围绕已安装的编程 Agent 构建统一工作台，包含多任务并行、远程管理、移动端及团队任务委派。社区作者还介绍了项目任务与办公平台连接。公开 GitHub 仓库可访问，本期未独立下载安装，也未核实全部集成的安全性、性能、账户支持及持续成本。</p>
+<p><strong>产品借鉴</strong>　将不同执行者的任务状态和需要人工处理的事项集中显示；每次派发带有需求、授权范围及验收标准。远程操作、任务自动领取、消息服务和代码仓库应分别获得授权，不因建立连接就默认允许读取或修改所有资源。</p>
+<p>来源：<a href="https://linux.do/t/topic/3447917">Antumi 社区项目帖</a> · <a href="https://github.com/flyhero/antumi">Antumi GitHub</a>。</p>
+</section>
+<section id="alttab为-macos-提供按窗口切换与预览" class="level3">
+<h3>AltTab：为 macOS 提供按窗口切换与预览</h3>
+<p><strong>12-30 08:33｜社区工具使用分享。</strong> 原帖介绍以窗口为单位切换的 macOS 工具 AltTab，避免同一应用多个窗口反复切换。官方产品页和 GitHub 确认可公开访问，源码标示 GPL-3.0；核心窗口切换功能免费，官网另列付费扩展功能。本期未下载安装或检测全部功能。</p>
+<p>应注意窗口预览和控制可能需要系统辅助功能或屏幕录制权限。仅在确认软件来源和确实需要功能时授予相应权限，退出、停用或卸载时检查权限是否已收回。</p>
+<p>来源：<a href="https://linux.do/t/topic/3452508">AltTab 社区体验</a> · <a href="https://alt-tab.app/">官方站点</a> · <a href="https://github.com/lwouis/alt-tab-macos">AltTab GitHub</a>。</p>
+</section>
+<section id="年度工具替换清单从工具堆积回到真正的工作流" class="level3">
+<h3>年度工具替换清单：从工具堆积回到真正的工作流</h3>
+<p><strong>12-29 21:19｜社区年度经验讨论。</strong> 原帖分享一年内更换的终端、代码编辑器、数据库界面及其他工具；评论中有人关注资源消耗、窗口体验和是否容易协作。本期没有实测各软件资源占用或完整可用性，因此不依据个别体感作直接推荐。</p>
+<p>整理自己的工具箱时，可将工具按任务分类：开发与终端、文件与数据、协作与记录。每类保留真正带来收益的一两个产品，并验证原有资料能否导出、新工具能否接续、许可与维护成本是否可接受。</p>
+<p>来源：<a href="https://linux.do/t/topic/3451198">年度工具替换讨论</a>。</p>
+</section>
+</section>
+<section id="cases" class="level2">
+<h2><b>04</b> 场景案例与可复用做法</h2>
+<p>客户验收 · 网站原型 · 权限审批 · 端侧资源</p>
+<section id="delivery" class="level3">
+<h3>案例 A｜AI 辅助开发在独立测试中通过，客户环境却出现偏差</h3>
+<p><strong>12-29 17:00｜社区交付经历自述。</strong> 原帖描述团队交付的一项软件功能，在独立验证环境中结果一致，但与客户实际环境集成时出现偏差。成员对应该优先检查客户接口还是回看代码实现产生分歧；作者称后来发现接口问题。未取得独立项目证据，本期仅讨论一般性软件交付流程，不公开客户信息、实现细节或内部数据。</p>
+<p><strong>可复用做法（编辑建议）</strong></p>
+<ul>
+<li>在项目开始时明确客户侧的验收环境、接口责任和交付边界。</li>
+<li>保留独立验证结果，并区分自身验证通过和客户环境验收通过两种状态。</li>
+<li>用共同认可的失败证据协作排查，避免把使用 AI 与否当成判断结果可信度的标准。</li>
+<li>将确认的问题转为回归记录，后续由授权负责人复核并完成正式验收。</li>
+</ul>
+<p>来源：<a href="https://linux.do/t/topic/3450066">AI 辅助开发与客户交付讨论</a>。</p>
+</section>
+<section id="案例-bkimi-k3.2-flash-生成的网站视觉吸引力如何进入验收" class="level3">
+<h3>案例 B｜Kimi K3.2 Flash 生成的网站：视觉吸引力如何进入验收？</h3>
+<p><strong>12-30 00:37｜社区创作展示。</strong> 发帖者分享使用模型制作网站的体验，称成品的视觉样式和功能让作者满意。原帖展示作品和截图，但本期没有独立检查其网站功能、可访问性、素材权利或安全配置，不将其称为已通过生产验收的案例。</p>
+<p>练习时先确认页面面向谁、最重要的操作是什么，再使用一致的验收检查：关键页面是否可读、导航和操作能否完成、多屏尺寸是否适配、错误状态是否有提示，以及素材来源是否合规。优秀视觉有助于用户体验，但不应取代产品功能和真实交付质量。</p>
+<p>来源：<a href="https://linux.do/t/topic/3452060">Kimi 网站创作案例</a>。</p>
+</section>
+<section id="approval" class="level3">
+<h3>案例 C｜Codex 自动审批阻止清理文件：怎样避免工作中断又保留安全边界？</h3>
+<p><strong>12-29 23:16｜社区使用问题。</strong> 原帖反馈清理项目内日志或缓存时遭审批拒绝，其他用户分享了不同体验。无法独立确认该例的具体配置、审批原因或版本变更。本期不提供绕过审批、禁用安全边界或替代工具规避阻拦的操作方法。</p>
+<p>可借鉴的工作设计：先列出候选清理对象、大小、来源、用途及可恢复性；对工具不允许的高风险操作，保留现有文件，交由授权者使用受支持的审批或手动处理流程。明确记录哪些操作完成、哪些被拒绝，禁止将权限扩大或未执行的操作描述成成功。</p>
+<p>来源：<a href="https://linux.do/t/topic/3451751">Codex 自动审批公开讨论</a>。</p>
+</section>
+<section id="案例-dantigravity-空闲时仍出现高耗电反馈持续任务也要管理终端资源" class="level3">
+<h3>案例 D｜Antigravity 空闲时仍出现高耗电反馈：持续任务也要管理终端资源</h3>
+<p><strong>12-30 08:52｜用户设备体验。</strong> 社区发帖者报告设备未运行任务时仍观察到较高耗电，且重启后现象相似。未独立复现该设备的软件版本、系统能耗与后台状态，不推断应用存在统一的耗电缺陷。</p>
+<p>设计端侧 Agent 时，可以统一亮屏状态、电池条件、网络、空闲时长和后台任务设定，在同一设备分阶段比较应用启动、实际执行和空闲时的能耗。高能耗应触发可见的资源提示，并按用户预先授权的规则暂停，不在无任务时长期占用资源。</p>
+<p>来源：<a href="https://linux.do/t/topic/3452567">空闲能耗讨论</a>。</p>
+<blockquote>
+<p><strong>跨案例原则</strong>　结果可靠性、用户体验、权限和资源消耗共同决定自动化是否可持续；工程交付不能用单一演示、运行状态或主观判断替代验收。</p>
+</blockquote>
+</section>
+</section>
+<section id="todo" class="level2">
+<h2><b>05</b> 今日行动</h2>
+<p>先建立可验证的交付状态，再试用端侧语音和评估工具。</p>
+<section id="p0把客户环境验证与内部测试分开记录" class="level3">
+<h3>P0｜把客户环境验证与内部测试分开记录</h3>
+<p>依据：<a href="#delivery">客户交付案例</a>。</p>
+<ul>
+<li>动作：用一个合成 Web 项目建立内部测试结果与模拟客户环境验收两个状态，写清交付要求和失败证据。</li>
+<li>完成标准：内部测试通过但模拟客户验收失败时，系统仍显示待验收或阻塞，而不是已完成；保留可核查的结果和后续动作。</li>
+<li>延伸：建立统一的验收记录，配置变更和客户反馈可追溯到版本。</li>
+</ul>
+</section>
+<section id="p1使用最少授权完成一次文件整理任务" class="level3">
+<h3>P1｜使用最少授权完成一次文件整理任务</h3>
+<p>依据：<a href="#approval">自动审批反馈</a>。</p>
+<ul>
+<li>动作：在隔离的测试目录中准备候选临时文件和必须保留文件，先生成只读清单，不执行实际删除。</li>
+<li>完成标准：清单能解释每个对象为何被选中，不包含测试目录以外的数据；若操作被拒绝，保持原状态并报告原因。</li>
+<li>延伸：让风险操作有明确的批准、记录与恢复路径，避免默认授权整个文件系统。</li>
+</ul>
+</section>
+<section id="p2对端侧语音识别建立一组小型测试" class="level3">
+<h3>P2｜对端侧语音识别建立一组小型测试</h3>
+<p>依据：<a href="#asr">TinyASR 模型卡</a>。</p>
+<ul>
+<li>动作：使用获授权的公开或合成音频，设计中文、英文、数字、噪声等至少 8 条样本，先写参考文本与计量方法。</li>
+<li>完成标准：能分别记录转写准确率、首次反馈耗时、资源占用和失败原因；未实测的设备或语言包清楚标为待验证。</li>
+<li>延伸：用结果决定哪些语音任务适合本地处理，而不是先假定所有音频都需要上传云端。</li>
+</ul>
+<blockquote>
+<p><strong>今日一句话</strong>　把真实交付条件写进验收，把资源上限和权限边界写进执行，才有持续自动化的基础。</p>
+</blockquote>
+</section>
+</section>
+<section id="qa" class="level2">
+<h2><b>06</b> 面试练习</h2>
+<p>当日话题衍生模拟题 · 非公司真题 · 工程交付、权限设计和产品验证</p>
+<section id="q1-内部测试已经通过但客户使用时发现结果不正确如何组织排查与验收" class="level3">
+<h3>Q1 内部测试已经通过，但客户使用时发现结果不正确，如何组织排查与验收？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>澄清目标</strong>　确认失败表现、客户期望、验收环境与当前版本，区分实际问题和未确认推测。</li>
+<li><strong>核验证据</strong>　整理授权范围内的测试记录、验收标准及版本信息，不收集无关的客户数据。</li>
+<li><strong>协同分工</strong>　明确内部实现、客户接入与环境责任，团队基于可验证问题协同，而不是凭工具来源判断对错。</li>
+<li><strong>交付验证</strong>　记录复现、修正、验证以及尚未证实的部分；只有客户环境满足验收条件才标记完成。</li>
+<li><strong>长期治理</strong>　记录根因与回归资产，提前为下次交付安排真实环境检查和沟通窗口。</li>
+</ol>
+<p><strong>追问：</strong> 客户暂时无法提供测试环境怎么办？参考：先用获授权的替代环境核对可独立验证的内容，并明确隔离测试与真实验收的区别；待真实条件具备后再完成正式验证，不能预先宣称验收通过。</p>
+</details></section>
+<section id="q2-一个-agent-可以自动执行文件整理和清理操作如何设计有用又安全的权限系统" class="level3">
+<h3>Q2 一个 Agent 可以自动执行文件整理和清理操作，如何设计有用又安全的权限系统？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>需求范围</strong>　明确允许访问的文件对象、目标目录及整理目的，把只读分析和修改操作分别定义。</li>
+<li><strong>权限控制</strong>　限制文件系统的读写范围，遵循系统审批，关键文件及目录默认为不可操作。</li>
+<li><strong>审批体验</strong>　给出候选清单和影响范围，说明为何需要某项操作；高风险变更由授权者批准后执行。</li>
+<li><strong>结果校验</strong>　分别验证保留清单、实际改动和失败状态，确保用户能理解究竟完成了什么。</li>
+<li><strong>异常恢复</strong>　被拒绝时保留原状，不尝试绕过审批；提供受支持的继续路径，并保存任务进度。</li>
+</ol>
+<p><strong>追问：</strong> 清理任务暂停会造成后续空间不足怎么办？参考：先报告空间及候选文件等只读证据，在用户允许范围内完成安全步骤，等待授权者处理高风险对象，不将磁盘压力作为自动提升权限的理由。</p>
+</details></section>
+<section id="q3-企业想将语音识别从云端迁入本地设备需要怎样验证是否值得切换" class="level3">
+<h3>Q3 企业想将语音识别从云端迁入本地设备，需要怎样验证是否值得切换？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>目标定义</strong>　确认语言、设备、噪声、实时性、准确率与数据隐私需求。</li>
+<li><strong>数据准备</strong>　使用有明确授权的样本、参考文本及边界场景，避免使用未经许可的私人录音。</li>
+<li><strong>受控比较</strong>　统一输入与验收条件，记录端侧和云端方案的版本、延迟、错误率和成本。</li>
+<li><strong>资源及安全</strong>　评价内存、耗电、离线稳定性、数据是否上传或持久化，以及用户能否停止或删除。</li>
+<li><strong>上线选择</strong>　根据场景和证据决定本地、云端或混合方案，明确不可覆盖的设备和语言，并保留安全的失败处理。</li>
+</ol>
+<p><strong>追问：</strong> 本地模型在普通语音场景表现好，但专业术语错得多怎么办？参考：先使用获授权的领域样本评估错误分布，考虑词汇显示校对和人工核实；是否需要更强模型应依据真实指标和数据授权，不把低置信度转写当作准确结论。</p>
+</details></section>
+<section id="来源与统计说明" class="level3">
+<h3>来源与统计说明</h3>
+<p>正文就近列出 14 条独立社区原帖：平台动态 4 个、模型技术 3 个、工具观察 3 个、案例 4 个。项目官方网站、公开仓库和模型卡用于核对资料，不重复计入论坛主题数。没有登录论坛读取受限内容、转述社区用户身份、客户数据、个人账户信息或原截图；没有执行软件安装、权限变更、外部服务测试或任务发布。公开创建时间分页未完整枚举，因此仅为本期可公开复核的选题样本。</p>
+</section>
+</section>
+</section>
+</body></html>
