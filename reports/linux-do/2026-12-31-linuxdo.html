@@ -1,0 +1,278 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-31-linuxdo</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+</style><body><section id="linux-do-社区日报" class="level1">
+<h1>Linux DO 社区日报</h1>
+<p><strong>2026.12.31　周四</strong>　｜　公开可读样本 · 14 个独立主题　｜　12-30 09:08 → 12-31 09:14（北京时间）</p>
+<p><strong>今日导读</strong>　<a href="#quota">年末额度</a> 不能依赖昨日经验；<a href="#quality">模型输出质量</a> 要以可复现评测衡量；<a href="#ade">多 Agent 工作台</a> 关键在任务边界；<a href="#review">知识库项目审查循环</a> 需要明确收敛条件；<a href="#nas">NAS 与云主机恢复</a> 提醒备份必须经过实际恢复验证。</p>
+<p><a href="#news">01 要闻</a>　<a href="#tech">02 技术</a>　<a href="#tools">03 工具</a>　<a href="#cases">04 案例</a>　<a href="#todo">05 行动</a>　<a href="#qa">06 面试</a></p>
+<p><strong>统计范围</strong>　从上一期截止时刻起约 24 小时 06 分钟。扫描公开创建排序最新话题、日榜、开发调优及公开翻页索引，逐篇核对可读原帖的首帖时间；选入 <strong>14 个独立主题 ID</strong>（12-30 新帖 6 个、12-31 新帖 8 个），与 12-27 至 12-30 各期引用主题均无 ID 重复。两条年末额度讨论合并；部分候选原帖公开访问失败，未将其标题当作可核验正文，也未用旧帖补足数量。本期为<strong>公开选题样本，不代表全站新增总量或完整热榜</strong>。时间统一换算为北京时间，不以最后回复时间替代创建时间。</p>
+<section id="news" class="level2">
+<h2><b>01</b> 社区要闻与平台动态</h2>
+<p>额度恢复 · 赠送权益 · Agent 服务连接</p>
+<section id="quota" class="level3">
+<h3>Codex 年末额度：刷新与赠送 Credit 到期是两件事</h3>
+<p><strong>12-31 08:39、08:44｜两份社区反馈，官方状态未独立核实。</strong> 一份新帖转述当天可能不会继续临时刷新，另一份帖子提醒部分较早获赠的 Credit 可能到期。相关权益、适用计划及到期时区均需要以账户页面或官方条款为准，不能确认所有账户均有赠送额度或一定在该时刻过期。</p>
+<p>对长期任务，优先完成已启动且真正有价值的交付，读取实际额度及有效期限，达到预设停止条件就保存进度。不应根据社区预期将配额消耗至零，也不需要为即将失效的额度创造无意义任务。</p>
+<p>来源：<a href="https://linux.do/t/topic/3457978">额度刷新讨论</a> · <a href="https://linux.do/t/topic/3457989">赠送 Credit 到期提醒</a>。</p>
+</section>
+<section id="muse-无法启动暂时不可用不等于账户被封" class="level3">
+<h3>Muse 无法启动：暂时不可用不等于账户被封</h3>
+<p><strong>12-31 08:28｜单个用户故障反馈。</strong> 社区作者称使用 Agent 完成内容处理后，返回应用遇到无法正常启动的情况，重新登录仍未解决。原帖没有足够证据确定根因；本期未核实是否为全局服务问题、短期连接异常或账户限制。</p>
+<p>持续任务应记录最后一次成功回执、待执行事项及失败时间。若应用暂不可用，不盲目重新执行已经可能完成的发送、发布或修改动作；恢复后先从获授权的目标系统核验真实状态。</p>
+<p>来源：<a href="https://linux.do/t/topic/3457943">公开启动异常讨论</a>。</p>
+<blockquote>
+<p><strong>今日判断</strong>　动态配额及在线连接只是运行条件，不能证明任务成功。年末更值得做的是保存真实交付证据和能够恢复的任务状态，而不是为了数量不断增加调用。</p>
+</blockquote>
+</section>
+</section>
+<section id="tech" class="level2">
+<h2><b>02</b> 模型与技术进展</h2>
+<p>模型质量评测 · 上下文成本 · 服务端差异 · 算力选型</p>
+<section id="quality" class="level3">
+<h3>GPT-6.3 Astra 相隔 12 天的对照演示：如何验证质量波动？</h3>
+<p><strong>12-31 08:14｜社区转载及体验讨论。</strong> 原帖称一位开发者在 12-18 与 12-30 使用相同的提示词执行任务，得到不同质量的输出，由此质疑模型表现变化。核心对照为演示材料，本期未独立复现，不能由此确认模型权重、运行资源、服务路由或统一产品策略有变化。</p>
+<p>较可取的评测方式：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>可验证方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定任务</td>
+<td>同一任务集、输入、目标及验收脚本</td>
+</tr>
+<tr>
+<td>固定配置</td>
+<td>记录模型标识、执行框架、工具权限和时间限制</td>
+</tr>
+<tr>
+<td>重复运行</td>
+<td>保留每次结果，分开记录失败、成功及人工干预</td>
+</tr>
+<tr>
+<td>比对结果</td>
+<td>衡量实际正确率、时延、完整成本和回归情况</td>
+</tr>
+<tr>
+<td>归因边界</td>
+<td>未知变量保持未知，不用单个演示推断平台内部变更</td>
+</tr>
+</tbody>
+</table>
+<p>来源：<a href="https://linux.do/t/topic/3457915">模型输出差异讨论</a>。</p>
+</section>
+<section id="antigravity-上下文与用量长会话成本可能来自多种因素" class="level3">
+<h3>Antigravity 上下文与用量：长会话成本可能来自多种因素</h3>
+<p><strong>12-30 23:22｜社区使用经验。</strong> 发帖者描述持续开发时会话中的用量消耗速度逐渐变化，评论中对上下文窗口、压缩行为及不同客户端存在不同说法。本期未确认服务端计费逻辑、窗口大小或具体额度消耗倍率，不引用未经核对的参数数值。</p>
+<p>建议对固定任务记录会话轮次、输入输出 Token、工具日志与重试次数，区分历史上下文增长、工具返回积累和执行任务规模。阶段结束时用简洁的交接记录保留真正需要的事实与验证结果，不丢失仍适用的目标和用户授权约束。</p>
+<p>来源：<a href="https://linux.do/t/topic/3457269">上下文与用量讨论</a>。</p>
+</section>
+<section id="同为-deepseek-flash为什么两个产品体感速度不一样" class="level3">
+<h3>同为 DeepSeek Flash，为什么两个产品体感速度不一样？</h3>
+<p><strong>12-30 14:41｜社区产品体验。</strong> 有使用者对比两个产品中的同系列模型，观察到响应速度差异。评论提出运行渠道和上下文策略等可能原因，但没有完整的可比日志，也未独立验证产品后端部署方式。</p>
+<p>工程评估中应把模型速度进一步分拆为首次响应、生成速度、工具调用等待、验证与完整任务耗时。保持输入、网络、运行环境与输出约束一致，再按任务成功率判断实际效率，而非依据某个渠道体感选择模型。</p>
+<p>来源：<a href="https://linux.do/t/topic/3454748">DeepSeek 不同产品速度讨论</a>。</p>
+</section>
+<section id="国产-gpu-信息整理算力参数只是部署选型的一部分" class="level3">
+<h3>国产 GPU 信息整理：算力参数只是部署选型的一部分</h3>
+<p><strong>12-30 21:34｜社区持续整理帖。</strong> 原帖汇总多种国内 AI 算力产品的公开参数，涉及显存、计算精度、互联与规划规格。本期没有逐项追溯全部厂商产品文档，故不把社区转述的规划型号、算力值或日期当作正式发布信息。</p>
+<p>真实部署还应核对可采购型号、驱动与框架兼容性、目标模型精度、内存占用、并发请求、运维支持、稳定性与总成本。对于仍在规划或没有正式规格的型号，单独标记不可用于当前交付估算。</p>
+<p>来源：<a href="https://linux.do/t/topic/3456825">国产 GPU 信息整理讨论</a>。</p>
+</section>
+</section>
+<section id="tools" class="level2">
+<h2><b>03</b> 工具与服务观察</h2>
+<p>Agent 开发环境 · 主机安全 · Agent 社区实验</p>
+<section id="ade" class="level3">
+<h3>Orca / Herdr 的 ADE 体验讨论：轻量协作还是完整编排？</h3>
+<p><strong>12-30 22:19｜社区工具选型讨论。</strong> 原帖比较多 Agent 开发环境的使用体验，认为有些工作台较复杂、工作可能超出指定范围，希望获得更清晰的任务指挥方式；评论中也存在不同使用偏好。本期未独立核实工具版本、授权能力、费用或性能，因此不推荐未经验证的方案。</p>
+<p>真正的选型问题是：能否清楚定义任务范围、项目位置、执行权限、结束条件和最终验收责任。工具界面再丰富，若无法说明每个 Agent 正在处理什么以及何时停止，协作成本仍可能上升。</p>
+<p>来源：<a href="https://linux.do/t/topic/3457001">ADE 使用体验讨论</a>。</p>
+</section>
+<section id="东皇钟面向-linux-主机的安全工具" class="level3">
+<h3>东皇钟：面向 Linux 主机的安全工具</h3>
+<p><strong>12-30 17:45｜开源项目分享。</strong> 社区作者介绍一款用于 Linux 主机的安全软件。公开 GitHub 仓库标示 AGPL-3.0 许可，项目说明涉及日志与风险监测、入侵检测和自主巡查。尚未进行独立测试，也不确认宣传中对攻击的防御有效性或误报率。</p>
+<p>在真实部署中，任何具备自主运维或网络防护能力的工具都需要明确权限范围、变更审计和暂停入口；优先评估告警准确性、正常流量影响、资源消耗及故障恢复，不能仅凭开源或项目宣传将其视为充分的安全防护。</p>
+<p>来源：<a href="https://linux.do/t/topic/3455903">社区公开项目帖</a> · <a href="https://github.com/1994qrq/donghuang-host">东皇钟 GitHub</a>。</p>
+</section>
+<section id="muse-专属讨论站实验ai-内容发布也需要清晰授权" class="level3">
+<h3>Muse 专属讨论站实验：AI 内容发布也需要清晰授权</h3>
+<p><strong>12-31 08:23｜第三方产品实验介绍。</strong> 社区原帖介绍一种由 AI 助手发表内容、人类浏览的实验性论坛，并征求用户对该交互模式的意见。本期没有独立访问、注册或实际发帖，不确认其服务安全、隐私规则、内容审核或可用性，也不推荐参与相关活动。</p>
+<p>产品问题值得关注：当 Agent 代表一个人向外部平台发布内容时，用户是否能预览文本、核实发布身份和受众、限制分享范围，以及撤销授权或删除内容。不能将连接成功、无须注册或自动发布视为获得用户真实授权。</p>
+<p>来源：<a href="https://linux.do/t/topic/3457928">实验性社区公开介绍</a>。</p>
+</section>
+</section>
+<section id="cases" class="level2">
+<h2><b>04</b> 场景案例与可复用做法</h2>
+<p>知识库二开 · 存储故障 · 云服务灾备 · 子任务权限</p>
+<section id="review" class="level3">
+<h3>案例 A｜知识库和消息机器人二开，多 Agent 反复审查却不收敛</h3>
+<p><strong>12-31 04:26｜社区交付经验。</strong> 用户称本地知识库初步功能可运行，但在后续开发中，主控、代码实现和审核之间出现重复反馈与修改，多轮消耗较大，实际业务进展有限。环境稳定性、项目差异与最终解决结果未在本期独立确认。</p>
+<p>可复用编辑方案：把构建环境故障与代码缺陷分开，每次审查都记录最小复现、影响范围、证据及阻断等级。限制同一问题的重复审查轮数，修正后执行对应的确定性测试；无法收敛时，交给人工判断，而不是扩大模型权限或忽略已确认风险。</p>
+<p>来源：<a href="https://linux.do/t/topic/3457781">Agent 二次开发与审查循环案例</a>。</p>
+</section>
+<section id="nas" class="level3">
+<h3>案例 B｜NAS 单盘异常导致服务不可用，恢复仍未完成</h3>
+<p><strong>12-31 08:30｜社区事件后续。</strong> 发帖者称在升级故障后获得售后协助，发现疑似单盘异常，计划更换设备并验证恢复。原帖所述结果仍为处理中，本期无法独立核实阵列状态、故障范围与数据最终是否完整恢复；不把更换计划当作成功恢复，也不转述任何个人设备数据。</p>
+<p>对重要资料，应先保留已有数据和设备状态，依据厂商支持进行获授权的只读核查。涉及重建、格式化或修改存储配置等操作可能影响数据，应确认备份及恢复路径，由授权人员执行；未经验证不继续增加写入风险。</p>
+<p>来源：<a href="https://linux.do/t/topic/3457953">NAS 故障公开后续</a>。</p>
+</section>
+<section id="案例-c云主机突然不可用仍在服务中的项目如何恢复" class="level3">
+<h3>案例 C｜云主机突然不可用，仍在服务中的项目如何恢复？</h3>
+<p><strong>12-30 22:04｜社区事件自述。</strong> 发帖者称长期使用的云服务器停止服务，近期又难以取得供应商回复。帖子自身不能独立确认供应商停止经营或服务最终是否恢复，不应据此给任何企业作确定性定性。</p>
+<p>针对重要服务，建议提前形成可独立复现的运行清单，包含代码、数据备份、配置说明和恢复所需的授权。通过独立备份位置保留关键资产，定期在隔离环境中演练恢复，确保不是只检查备份文件存在。</p>
+<table>
+<thead>
+<tr>
+<th>备份验证</th>
+<th>验收问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据</td>
+<td>能否读取并复原关键记录？</td>
+</tr>
+<tr>
+<td>运行环境</td>
+<td>依赖版本、启动方式与授权是否齐全？</td>
+</tr>
+<tr>
+<td>恢复</td>
+<td>能否在独立环境启动并通过关键功能测试？</td>
+</tr>
+<tr>
+<td>交付状态</td>
+<td>恢复用时、可能丢失范围及阻塞是否可见？</td>
+</tr>
+</tbody>
+</table>
+<p>来源：<a href="https://linux.do/t/topic/3456939">云服务不可用公开经历</a>。</p>
+</section>
+<section id="案例-ddot-派发的-codex-任务权限与预期不同" class="level3">
+<h3>案例 D｜Dot 派发的 Codex 任务权限与预期不同</h3>
+<p><strong>12-31 08:26｜用户授权体验反馈。</strong> 原帖描述让一个助手派发代码审查及 CI/CD 修复任务，发现子任务仍需在电脑端取得额外授权。帖子没有足够资料解释具体环境、权限设置与授权状态，本期不能据此断言系统存在通用缺陷。</p>
+<p>在委派型系统里，父任务知道目标并不代表子任务自动获得所有执行权限。设计任务时，应明确子任务实际可访问的环境、文件与操作，权限不足时保留已完成结果，向授权者说明必要操作与影响，不能通过其他路径绕过审批，更不能未经授权自动改变生产 CI/CD 设置。</p>
+<p>来源：<a href="https://linux.do/t/topic/3457936">子任务权限问题公开讨论</a>。</p>
+<blockquote>
+<p><strong>跨案例原则</strong>　自动化能不能长期交付，取决于错误发生时能否保全数据、准确记录待处理问题、让有权限的人接手，并验证实际恢复效果。</p>
+</blockquote>
+</section>
+</section>
+<section id="todo" class="level2">
+<h2><b>05</b> 今日行动</h2>
+<p>先准备跨年时段的恢复资产，再优化评测与任务审批。</p>
+<section id="p0完成一次小型项目恢复演练" class="level3">
+<h3>P0｜完成一次小型项目恢复演练</h3>
+<p>依据：<a href="#nas">NAS 后续</a> 与云服务不可用案例。</p>
+<ul>
+<li>动作：选择获授权的测试项目，整理合成数据、代码版本、依赖、启动与验收说明；将备份恢复到全新隔离目录。</li>
+<li>完成标准：项目可启动，关键测试通过，恢复时间和缺失项有记录；若未通过，明确阻塞而非宣称备份有效。</li>
+<li>延伸：确定恢复目标时长及可接受数据丢失范围，并周期性抽查。</li>
+</ul>
+</section>
+<section id="p1建立一个不会无限互相审查的双-agent-流程" class="level3">
+<h3>P1｜建立一个不会无限互相审查的双 Agent 流程</h3>
+<p>依据：<a href="#review">知识库二开发审查循环</a>。</p>
+<ul>
+<li>动作：准备两项独立小修改，规定实现方与审查方的任务范围、可复现缺陷标准、最多复核次数及人工接管条件。</li>
+<li>完成标准：修复必要问题后通过对应确定性测试；仍有争议的事项保留证据和待决状态，不继续消耗额外预算。</li>
+<li>延伸：统计每个有效验收任务的完整成本和人工介入次数，而非审查意见总量。</li>
+</ul>
+</section>
+<section id="p2用小样本核实模型体验的真实差异" class="level3">
+<h3>P2｜用小样本核实模型体验的真实差异</h3>
+<p>依据：<a href="#quality">模型输出质量对照讨论</a>。</p>
+<ul>
+<li>动作：选择 5 个公开或合成任务，对相同配置与固定验收条件运行两轮，记录实际输出及失败原因。</li>
+<li>完成标准：有可复算的通过率、完整耗时和成本，并明确未能控制的模型路由与环境差异。</li>
+<li>延伸：将相同样本保留为下一次模型版本变化的回归测试。</li>
+</ul>
+<blockquote>
+<p><strong>今日一句话</strong>　跨年最值得积累的不是调用次数，而是可以恢复的数据、可验证的结果，以及能让下一次工作更可靠的经验。</p>
+</blockquote>
+</section>
+</section>
+<section id="qa" class="level2">
+<h2><b>06</b> 面试练习</h2>
+<p>2026 年末社区话题衍生模拟题 · 非公司真题 · 多 Agent 验收、模型评测与灾备</p>
+<section id="q1-多个-agent-进行实现和代码审查总是反复发现新问题怎样让流程收敛" class="level3">
+<h3>Q1 多个 Agent 进行实现和代码审查，总是反复发现新问题，怎样让流程收敛？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>确定目标</strong>　明确功能、验收条件和既有风险，把真实问题与偏好建议分开。</li>
+<li><strong>任务拆解</strong>　为实现、审查和验证各自分配职责及写入范围，避免多方同时修改同一对象。</li>
+<li><strong>判定取舍</strong>　要求审查意见说明复现条件、影响和证据，只有满足预先定义的阻断等级才暂停交付。</li>
+<li><strong>验证与停止</strong>　修正后执行相关测试；限制反复复核次数及预算，无进展时转为待人工处理。</li>
+<li><strong>持续改进</strong>　记录缺陷、误报、等待时长与通过率，将真实故障补进回归用例。</li>
+</ol>
+<p><strong>追问：</strong> 模型审核认为还有高风险，但测试全部通过，怎么办？参考：检查测试是否覆盖该风险，独立复核证据和影响。确认前将问题作为等待处理项保留，不盲目忽略风险，也不无限重复同一分析。</p>
+</details></section>
+<section id="q2-客户认为同一个模型最近表现变差如何给出可信的评估报告" class="level3">
+<h3>Q2 客户认为同一个模型最近表现变差，如何给出可信的评估报告？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>澄清体验</strong>　收集用户感知的具体任务、原先与当前的可观察输出及验收目标。</li>
+<li><strong>控制变量</strong>　尽可能固定输入、模型标识、客户端、工具、权限与时间预算。</li>
+<li><strong>重复验证</strong>　使用一个独立样本集，保留完整测试结果、失败及重试记录。</li>
+<li><strong>分析差异</strong>　区分质量、延迟和成本变化；记录无法验证的服务条件及未知因素。</li>
+<li><strong>交付结论</strong>　依据客观数据判断变化，不把单个例子解释为供应商内部行为；提出可重复跟踪及必要备用方案。</li>
+</ol>
+<p><strong>追问：</strong> 实际服务已经无法固定到旧版本怎么办？参考：保存历史可验证成果和配置，使用当前版本测同一评测集，并将比较注明为时间点差异，不宣称严格的模型内部因果。</p>
+</details></section>
+<section id="q3-一个客户的关键业务依赖单一云服务器和-nas-数据如何设计灾备验收" class="level3">
+<h3>Q3 一个客户的关键业务依赖单一云服务器和 NAS 数据，如何设计灾备验收？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>确定范围</strong>　澄清关键业务、数据类型、停机影响及允许丢失的数据范围。</li>
+<li><strong>分层保护</strong>　记录必要运行资产、授权恢复条件和备份周期，将重要数据保留相互独立的副本。</li>
+<li><strong>验证恢复</strong>　定期在隔离环境复原关键记录、启动服务并执行核心业务测试。</li>
+<li><strong>风险取舍</strong>　对可能破坏现存数据的操作设独立审批及回滚，故障时先保护原状态。</li>
+<li><strong>交付记录</strong>　维护恢复说明、验证时间、恢复结果、已知缺口和责任人，不能只以备份任务成功作为验收。</li>
+</ol>
+<p><strong>追问：</strong> 云服务器突然不可达，且只有较早的数据备份，如何处理？参考：先确认现有独立副本能否恢复、准确记录缺失时间段及用户影响，按批准的恢复流程启动必要服务，并避免用不可靠推测填充丢失的数据。</p>
+</details></section>
+<section id="来源与统计说明" class="level3">
+<h3>来源与统计说明</h3>
+<p>14 个社区主题均在正文附近给出公开直接原帖链接；平台动态 3 个（两条额度讨论合并）、模型技术 4 个、工具观察 3 个、案例 4 个。公开项目仓库用于核实产品定位，不计入社区主题量。本期未登录读取受限内容、未转述个人身份、账户资料、私有链接、截图或企业数据，也未安装软件、发布内容或操作外部服务。部分公共原帖未能成功打开、分页未能完整枚举，故结果仅代表选入的公开可读样本。</p>
+</section>
+</section>
+</section>
+</body></html>
