@@ -1,0 +1,212 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2027-01-01-linuxdo</title><style>*{box-sizing:border-box}
+body{margin:auto;background:#edf2fa;color:#283449;font:16px/1.8 system-ui,sans-serif;max-width:870px;padding:24px;--c:#2558cb}
+section{padding:36px;background:white;margin-bottom:24px;border-radius:20px;overflow-wrap:anywhere}
+section.level1{padding:0;background:transparent}
+h1{font-size:42px;margin:0;color:#173573}
+h2,h3{line-height:1.4;color:#142033;margin:0}
+h2{border-bottom:2px solid var(--c);padding-bottom:15px;font-size:26px}
+h2 b{background:var(--c);color:white;padding:7px 10px;border-radius:11px;margin-right:12px}
+h2+p{color:#647088;font-size:14px}
+#tech{--c:#7137ce}
+#tools{--c:#00798a}
+#cases{--c:#bf5205}
+#todo{--c:#087943}
+#qa{--c:#be1761}
+a,strong,#qa h3{color:var(--c)}
+a{text-underline-offset:4px}
+section.level3{padding:18px 0;border-top:1px solid #dde4ee;margin:0;border-radius:0}
+blockquote,#tools .level3,#cases .level3,#qa .level3,#todo .level3 p:nth-of-type(2){background:color-mix(in srgb,var(--c) 5%,white);padding:16px;border-radius:12px;margin:16px 0;border:0;border-left:4px solid var(--c)}
+p{margin:12px 0}
+ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--c);font-weight:bold}
+.level1>p:last-of-type{position:sticky;top:0;background:#edf2fa;padding:10px 0;font-weight:bold;z-index:2}
+.level2{scroll-margin-top:100px}
+#qa summary{cursor:pointer;font-weight:bold;color:var(--c)}
+@media(max-width:600px){body{padding:12px;font-size:15px}
+section{padding:17px}
+h1{font-size:32px}
+h2{font-size:21px}
+h3{font-size:18px}
+.level1>p:last-of-type{font-size:14px}
+}
+@media print{body{padding:0;background:white;font-size:11pt}
+.level2{break-before:page}
+.level3{break-inside:avoid}
+.level1>p:last-of-type{position:static}
+}
+
+.level3{scroll-margin-top:110px}table{display:block;overflow:auto}th,td{padding:6px}img{max-width:100%}
+</style><body><section id="linux-do-社区日报" class="level1">
+<h1>Linux DO 社区日报</h1>
+<p><strong>2027.01.01　周五 · 元旦</strong>　｜　公开可读样本 · 18 个独立主题　｜　2026-12-31 09:14 → 2027-01-01 09:15（北京时间）</p>
+<p><strong>今日导读</strong>　<a href="#outage">L 站跨年故障</a>：从库失效暴露容错问题；<a href="#cobot">DSH CoBot</a>：编排原生 Agent 能力；<a href="#shop">电商店铺 Agent</a>：执行和经营责任分开；<a href="#grok">Grok Token 效率</a>：用任务成功成本而非单项消耗比较模型。</p>
+<p><a href="#news">01 要闻</a>　<a href="#tech">02 技术</a>　<a href="#tools">03 工具</a>　<a href="#cases">04 案例</a>　<a href="#todo">05 行动</a>　<a href="#qa">06 面试</a></p>
+<p><strong>统计范围</strong>　以上一期实际截止时间为起点，读取 Linux DO 公开最新、热帖及开发调优等索引后，逐篇核对独立原帖首帖创建时间（页面 UTC 转北京时间）。入选样本 <strong>18 个，12 月 31 日新增 9 个、1 月 1 日新增 9 个</strong>；不是全站新增量，也不代表各栏目声量。跨年回复活跃但旧首帖不纳入；仅据公开文字做摘要，不转贴用户截图或账号信息。</p>
+<section id="news" class="level2">
+<h2><b>01</b> 社区要闻与平台动态</h2>
+<p>站务公告 · 额度反馈 · 软件行为</p>
+<section id="outage" class="level3">
+<h3>站务｜思前想后，这锅还是得机房来背</h3>
+<p>12 月 31 日北京时间 09:48，社区官方公告确认此前出现服务短时不可用，排查指向一台数据库从库故障，且 Discourse 主从逻辑存在不足。公告称已临时摘除异常节点，待与机房排查后再上线。这是站方陈述，尚无完整根因复盘或具体恢复时长。</p>
+<p><strong>启发：</strong> 依赖失效不应该演变成整个服务不可用；读库健康检查、摘除策略、回归验证是三项不同工作。<a href="https://linux.do/t/topic/3458137">社区公告</a></p>
+</section>
+<section id="额度之前-pro-200-额度减半送的额度真的清零了" class="level3">
+<h3>额度｜之前 Pro 200 额度减半送的额度真的清零了</h3>
+<p>元旦早上，一篇用户反馈称赠送额度归零；另一篇发布于北京时间 08:00 的帖子预计当日还有重置。两者说的是不同额度维度，不能合并为统一的官方政策。建议分别记录订阅周期、额外积分、短窗口限制及实际请求是否成功，不因预计重置而扩大并发。</p>
+<p><a href="https://linux.do/t/topic/3463302">赠送额度反馈</a> · <a href="https://linux.do/t/topic/3463216">重置倒计时讨论</a></p>
+</section>
+<section id="额度gemini-今天还会不会重置" class="level3">
+<h3>额度｜Gemini 今天还会不会重置</h3>
+<p>公开讨论表达了新年额度恢复的期待，但回复中也有尚未看到恢复的体验。没有足够证据证明普遍重置、时间或适用范围。将运营猜测与自己的面板状态分开，避免围绕未经确认的时间安排关键任务。<a href="https://linux.do/t/topic/3463266">讨论原帖</a></p>
+</section>
+<section id="软件行为workbuddy-的系统集成引发用户反馈" class="level3">
+<h3>软件行为｜WorkBuddy 的系统集成引发用户反馈</h3>
+<p>有用户描述设备出现新的系统菜单项，并怀疑默认打开方式受影响。公开帖无法独立确认更改的来源，也不足以推断软件存在统一行为。对具有桌面权限的 Agent，应记录系统变更并支持明确授权、撤销与卸载恢复；使用前后可在隔离测试环境对照配置，不收集私人文件。<a href="https://linux.do/t/topic/3462894">原帖</a></p>
+<blockquote>
+<p><strong>今日判断：</strong> 跨年并没有改变可靠性原则。先核实状态、控制权限、准备降级路径，再追求可用额度和功能吞吐。</p>
+</blockquote>
+</section>
+</section>
+<section id="tech" class="level2">
+<h2><b>02</b> 模型与技术进展</h2>
+<p>Token 效率 · 多语言提示 · ASR 训练 · 上下文管理</p>
+<section id="grok" class="level3">
+<h3>Grok 5 Token 效率大幅提升？与 6.3 Astra 的比较仍然需要同口径</h3>
+<p>有用户公布两种模型不同推理档位的 Token 消耗对照，认为 Astra 更省。原帖不足以确认样本任务、工具调用和最终质量的等价性，不能升级成普遍的性能结论。实际评估应固定相同代码和验收测试，记录整次请求成本、总耗时、通过率及重复执行方差；按单个任务完成成本比较。<a href="https://linux.do/t/topic/3463286">讨论原帖</a></p>
+</section>
+<section id="佬们-英语提示词真的会更好些吗" class="level3">
+<h3>佬们 英语提示词真的会更好些吗</h3>
+<p>用户提出中英文表达是否会影响任务效果；回复看法不一致。建议用同义的 10 个任务做配对比较，同时固定模型、系统提示、输出约束和温度等条件。语言清晰度与任务能力是两件事，不能只凭单轮感觉判断。<a href="https://linux.do/t/topic/3463256">讨论原帖</a></p>
+</section>
+<section id="第-3-轮-dklyasr-模型训练数据和评估比训练量更关键" class="level3">
+<h3>第 3 轮 dklyASR 模型训练：数据和评估比训练量更关键</h3>
+<p>项目发起者在元旦北京时间 07:39 发布训练计划，自述计划采用超过千小时的多语言语音、约 8 万步监督训练，并提及数据与算力约束。计划不等于训练已经结束，更不等于完成了识别效果评测。数据需来源可追溯、许可清晰、按说话人隔离训练测试集；按语言比较 WER（词错误率）或 CER（字错误率），而不只看汇总指标。<a href="https://linux.do/t/topic/3463186">训练计划</a></p>
+</section>
+<section id="claude-在不同客户端有多少差距" class="level3">
+<h3>Claude 在不同客户端有多少差距</h3>
+<p>原帖询问桌面和 CLI 在相同模型下的实际体验差异，以及额度临界时任务结束的行为。回复属于经验分享，不是官方保障。客户端的工具权限、上下文、系统提示和会话终止机制都可能构成变量；分开测试“聊天”和“改仓库”两类任务，避免错误归因给基础模型。<a href="https://linux.do/t/topic/3462364">讨论原帖</a></p>
+</section>
+<section id="t3-code-中-claude-上下文压缩阈值" class="level3">
+<h3>T3 CODE 中 Claude 上下文压缩阈值</h3>
+<p>用户反映压缩频繁并询问缓存期。评论对具体默认阈值以及缓存策略的解释存在差异，不应直接采用匿名配置值。可用日志跟踪压缩前后输入 Token、缓存读写量、任务关键信息保留率；预留输出空间，并把长期任务的验收条件存进可恢复的结构化清单。<a href="https://linux.do/t/topic/3462001">讨论原帖</a></p>
+</section>
+</section>
+<section id="tools" class="level2">
+<h2><b>03</b> 工具与服务观察</h2>
+<p>MCP 配置 · Agent 调度 · 可穿戴客户端 · AI 终端</p>
+<section id="cobot" class="level3">
+<h3>DSH CoBot｜DeepSeek Harness 的多 Bot 协作个人助手插件</h3>
+<p>项目发布帖介绍了基于 DSH 原生会话与 Git 工作树的插件。其设计让调度层组织任务、选择模型、安排并行协作，并提供主动跟进和长期记忆等功能。作者声明 MIT 开源，实际项目质量本期未做独立测试。</p>
+<p><strong>适合观察：</strong> 把任务状态和权限固化为确定性的流程；让模型负责理解需求与规划。先从两个互不共享写入路径的小任务试用，验证依赖、独立工作区、人工审批及停止机制，不直接接入生产连接器。<a href="https://linux.do/t/topic/3461929">项目原帖</a></p>
+</section>
+<section id="mcp-prism-v0.3.0多客户端配置转换与检查" class="level3">
+<h3>MCP Prism v0.3.0｜多客户端配置转换与检查</h3>
+<p>发布帖称新版本支持跨多种 AI 客户端的 MCP 配置转换，并增加常见服务模板和检查功能；声明为本地工作台、MIT 源码。价值在于减少人工重复配置。任何自动转换后的配置都应核对目标客户端版本、环境变量占位和实际权限；配置格式正确不代表运行安全，不能上传真实凭据测试。<a href="https://linux.do/t/topic/3462591">版本介绍</a></p>
+</section>
+<section id="walnx-do适用于-wear-os-的-linux-do-客户端" class="level3">
+<h3>Walnx Do｜适用于 Wear OS 的 Linux DO 客户端</h3>
+<p>实验性第三方手表客户端，发布帖介绍了小屏幕浏览、消息通知、搜索、Compose Markdown 渲染以及表冠滚动等设计，目前仍处于预发布阶段。适合研究上下文敏感操作的渐进呈现；可穿戴设备不应默认暴露通知正文、私密内容或敏感操作。<a href="https://linux.do/t/topic/3462468">项目原帖</a></p>
+</section>
+<section id="pebrel终端原生看图公式渲染与重复内容折叠" class="level3">
+<h3>Pebrel｜终端原生看图、公式渲染与重复内容折叠</h3>
+<p>项目介绍称 2.7.3 增强图片和 Markdown/LaTeX 输出、语法高亮和重复信息折叠，适合 AI CLI 与长日志场景。作者公开源码；实际性能和跨平台兼容本期未测。终端不只是文字列表，也应支持把证据与命令输出关联起来。保留完整原始日志供排障，折叠应可展开回溯。<a href="https://linux.do/t/topic/3462292">项目原帖</a></p>
+</section>
+</section>
+<section id="cases" class="level2">
+<h2><b>04</b> 场景案例与可复用做法</h2>
+<p>电商运营 · 共享算力 · 开源产品 · 工具选型</p>
+<section id="shop" class="level3">
+<h3>01 电商小老板求教：AI 运营店铺到底该干到哪一步？</h3>
+<p><strong>痛点：</strong> 小型电商团队的重复执行任务耗费精力，但流量、转化、客诉等经营后果不能由 Agent 自行承担。</p>
+<p><strong>原帖经历：</strong> 用户将任务拆分、数据查询和重复操作分给不同助手，保留花费、价格及客户沟通等高影响动作的人工批准。其对自动化执行有正向体验，但市场结果仍待改进，不是已有经营增长的成功案例。</p>
+<p><strong>可复用：</strong> 编辑建议先做只读数据归集，后做批量建议和人工复核；对获准的低风险动作设置数量上限、回滚及每日审计。通过分组小流量试验观察转化、退款、人工用时及异常率，不单纯比较自动操作数。<a href="https://linux.do/t/topic/3460609">场景原帖</a></p>
+</section>
+<section id="共享服务器无权限隔离远程跑编程-agent-怎样保护账户额度" class="level3">
+<h3>02 共享服务器无权限隔离，远程跑编程 Agent 怎样保护账户额度？</h3>
+<p><strong>痛点：</strong> 共享计算环境缺少可靠的用户隔离，运行 Agent 可能将个人认证与消耗暴露给其他操作者。</p>
+<p><strong>原帖与建议：</strong> 讨论提出把代码开发及 Agent 凭据保留在可信本地环境，远端承担经授权的计算工作。若服务器没有可靠隔离、管理者也不支持新增独立账户，不应以藏文件或猜测权限代替安全边界。</p>
+<p><strong>验收：</strong> 开发环境与计算环境分离；远程执行仅使用管理方允许的身份和目录，并能证明不向远端持久化个人 AI 凭据。发生未授权访问时，停止任务并撤销受影响认证。<a href="https://linux.do/t/topic/3462399">场景原帖</a></p>
+</section>
+<section id="这个项目能继续做吗" class="level3">
+<h3>03 这个项目能继续做吗？</h3>
+<p><strong>痛点：</strong> 新建站系统计划采用插件化路线，但项目投入与需求规模尚未明确。帖子讨论了定位、生态、反馈渠道；未给出真实用户数、付费或留存证据。</p>
+<p><strong>编辑方案：</strong> 用一个明确定义的目标用户和一项端到端建站任务取代“大而全”的插件平台。先找 3 位真实试用者，观察能否自行完成任务、是否愿意再用，而不是凭收藏数判断 PMF。保留停止标准和每周投入限制。<a href="https://linux.do/t/topic/3462687">原帖</a></p>
+</section>
+<section id="年最后一天我的软件工具大总结" class="level3">
+<h3>04 2026 年最后一天：我的软件工具大总结</h3>
+<p>用户整理了文件管理、任务管理、编辑、笔记、终端等工具；其取舍倾向可用性、轻量和体验。也反映有些替换在复制粘贴、唤醒等高频细节上不尽如人意。年度推荐属于主观体验，不是性能排行榜。</p>
+<p><strong>可复用：</strong> 设 5 项核心工作流，保留原工具可回退，用同样任务执行一周。记录成功率、耗时、资源峰值、异常恢复和迁移成本。只有真正减少摩擦才值得全面迁移。<a href="https://linux.do/t/topic/3459740">年度总结</a></p>
+<blockquote>
+<p><strong>方法提炼：</strong> 先定义可交付工作，再建立权限和验收边界。工具选型、Agent 扩展和模型更换都是可逆试验；生产结果必须有独立验证。</p>
+</blockquote>
+</section>
+</section>
+<section id="todo" class="level2">
+<h2><b>05</b> 今日行动</h2>
+<p>按优先级排列 · 最小实验 · 可验证结果</p>
+<section id="p0-为个人-agent-写一张权限矩阵" class="level3">
+<h3>P0　为个人 Agent 写一张权限矩阵</h3>
+<p><strong>依据：</strong> <a href="#shop">电商案例</a> 与社区共享服务器讨论。用虚拟电商样本列出只读查询、建议、待人工审核、高风险不可自动执行四类操作；明确任务预算和异常停止条件。</p>
+<p><strong>完成标准：</strong> 至少列 8 个具体动作；每个动作都有权限类别、审批方、日志字段及失败处置。用三条模拟越权请求证明会拒绝或要求人工批准。无需连接真实店铺。</p>
+</section>
+<section id="p1-做一个两任务-agent-并行试验" class="level3">
+<h3>P1　做一个两任务 Agent 并行试验</h3>
+<p><strong>依据：</strong> <a href="#cobot">DSH CoBot</a> 的原生任务编排思路。选择两个没有共享写路径的合成任务，分别放入独立目录；设置依赖、总预算和明确的验收清单。</p>
+<p><strong>完成标准：</strong> 两个任务输出互不覆盖、都有独立测试结果；其中一个失败后另一任务仍能给出结果或有原因暂停；形成一份合并检查清单。</p>
+</section>
+<section id="p2-建立最小模型评估表" class="level3">
+<h3>P2　建立最小模型评估表</h3>
+<p><strong>依据：</strong> <a href="#grok">Grok 对比</a> 和中英文提示讨论。挑 5 个不含真实客户信息的任务，固定提示、工具和验收，比较两种模型或两种语言表达。</p>
+<p><strong>完成标准：</strong> 每个任务记录正确性、重试数、耗时、Token 和失败原因；不能获得计费数据则标为未测，不补估数。</p>
+<blockquote>
+<p><strong>今日一句话：</strong> 新年最值得升级的是可复用的交付约束，而不仅是模型版本和额度。</p>
+</blockquote>
+</section>
+</section>
+<section id="qa" class="level2">
+<h2><b>06</b> 面试练习</h2>
+<p>可靠性 · Agent 产品 · 质量评估　｜　基于今日公开信息编写的模拟题，非公司真题</p>
+<section id="q1-社区依赖的一台读副本突然不可用如何避免全部请求受影响" class="level3">
+<h3>Q1　社区依赖的一台读副本突然不可用，如何避免全部请求受影响？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>澄清影响</strong>　确认读写路径、错误率及延迟变化，判断故障是否仅限单节点或涉及复制延迟、连接池或主库。</li>
+<li><strong>故障隔离</strong>　由健康检测与断路器摘除异常读副本；保留必要的读写一致性，避免无边界重试。</li>
+<li><strong>降级取舍</strong>　在主库容量不足时降低非必要读流量，允许经业务确认的只读缓存或暂时停用非核心查询。</li>
+<li><strong>验证恢复</strong>　在测试环境模拟相似依赖故障，验证关键读取、写入一致性、服务延迟和重试放大率。</li>
+<li><strong>复盘控制</strong>　制定节点恢复准入、监控、流量缓升及回滚进度，报告中明确未知根因而非过早宣布解决。</li>
+</ol>
+<p><strong>追问：</strong> 主库只能承受当前读流量的一半怎么办？</p>
+<p><strong>参考回应：</strong> 优先保障写入和关键读请求，按业务重要性限流，使用经过批准的缓存或只读降级路径。将容量恢复与根因排查并行，不把所有读流量直接迁到主库。</p>
+</details></section>
+<section id="q2-一个小企业想让多-agent-接管日常经营你如何给出可交付的一周方案" class="level3">
+<h3>Q2　一个小企业想让多 Agent 接管日常经营，你如何给出可交付的一周方案？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>目标界定</strong>　找真实操作者梳理重复任务，确定最需要省时间且风险低的环节；先衡量当前人工用时和错误。</li>
+<li><strong>权限分层</strong>　只读、建议、执行、审批分别建角色；明确改价、扣费、客户沟通等动作的人工授权。</li>
+<li><strong>最小闭环</strong>　优先交付可复核的数据汇总与异常预警；用任务队列跟踪状态，以确定性规则保证幂等和终止。</li>
+<li><strong>业务验收</strong>　对照真实基线，记录准确率、操作成功率、人工节约时间及异常；经营指标单独做试验，不以执行量代替增长。</li>
+<li><strong>风险治理</strong>　保存必要审计事件，隔离认证，限制任务量，支持人工接管、停机和恢复；敏感数据按最小范围访问。</li>
+</ol>
+<p><strong>追问：</strong> 老板希望第二周全自动调价并自动给所有客户发消息，如何处理？</p>
+<p><strong>参考回应：</strong> 说明调价与外部沟通的不可逆影响。先验证建议准确性，再限目录、限对象、限数量地申请人工确认试点；只有明确授权、结果可追踪和回滚成立才扩大范围。</p>
+</details></section>
+<section id="q3-新模型宣称-token-消耗减少怎样证明它适合迁移现有-agent" class="level3">
+<h3>Q3　新模型宣称 Token 消耗减少，怎样证明它适合迁移现有 Agent？</h3><details open><summary>参考回答与追问</summary>
+<ol type="1">
+<li><strong>澄清收益</strong>　区分成本、速度、安全性、任务成功率和工具调用能力，确定不可下降的关键指标。</li>
+<li><strong>样本设计</strong>　独立选择常见、长上下文、异常输入、工具失败及中文场景，避免只挑成功的短任务。</li>
+<li><strong>控制变量</strong>　固定任务、数据、工具权限、输出要求和可比推理设置；每组多次执行，记录实际价格与缓存。</li>
+<li><strong>质量门槛</strong>　自动验收加人工抽查，比较每成功任务总成本、P95 耗时以及重试和上下文丢失情况。</li>
+<li><strong>灰度和退出</strong>　先投入低风险需求，达到预定门槛后逐步放量；保留旧模型回退与可归因日志，不因低 Token 消耗而牺牲结果。</li>
+</ol>
+<p><strong>追问：</strong> 新模型平均成本降低但失败率上升，怎么办？</p>
+<p><strong>参考回应：</strong> 将重试和人工返工计入每个成功任务的成本，对核心任务设置硬质量门槛。可以仅将低影响、高重复任务迁到新模型，其余保留原模型；若优势不足则暂停迁移。</p>
+</details></section>
+<section id="来源与统计说明" class="level3">
+<h3>来源与统计说明</h3>
+<p>仅纳入 2026-12-31 09:14 至 2027-01-01 09:15（北京时间）内创建且在公开网页可读的 18 个独立主题；昨日 9、今日 9。公开最新、热帖与开发调优索引的分页和排序非完整创建时间清单，因此本期只是一份编辑筛选样本，不进行全站增幅估算或访问受限内容复述。各条就近链接原帖，公共帖子内展示的账号与截图未转载。时间以首帖创建时间为准，跨日回帖不另计主题。项目介绍、体验、计划与官方站务公告已区分，编辑建议不代表已经实施或获得效果。</p>
+</section>
+</section>
+</section>
+</body></html>
